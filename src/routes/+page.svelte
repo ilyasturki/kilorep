@@ -114,5 +114,6 @@
 	<footer class="text-sm text-ink-faint">
 		<a href={repo} class="underline decoration-2 underline-offset-2">Source on GitHub</a>, MIT
 		licensed.
+		<a href="/privacy" class="underline decoration-2 underline-offset-2">Privacy</a>
 	</footer>
 </main>

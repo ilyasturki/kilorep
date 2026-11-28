@@ -152,5 +152,9 @@
 				<Button href={openHref} variant="secondary">Sign in with a password</Button>
 			{/if}
 		</div>
+
+		<p class="mt-4 text-center text-sm text-ink-faint">
+			<a href="/privacy" class="underline underline-offset-4 hover:text-ink">Privacy</a>
+		</p>
 	</div>
 </main>
