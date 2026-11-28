@@ -2,6 +2,7 @@
 	import '../app.css';
 	import { Tooltip } from 'bits-ui';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import { loadAnalytics } from '$lib/app/analytics';
 	import { shortcutsReady, wireShortcuts } from '$lib/app/launcher';
 	import favicon from '$lib/assets/favicon.svg';
 	import { closesOverlay } from '$lib/nav/go';
@@ -14,6 +15,7 @@
 	$effect(() => wireHardwareBack());
 	$effect(() => wireNativeFeel());
 	$effect(() => wireShortcuts());
+	$effect(() => loadAnalytics());
 
 	beforeNavigate((navigation) => {
 		if (closesOverlay(navigation.type, navigation.delta ?? null)) {

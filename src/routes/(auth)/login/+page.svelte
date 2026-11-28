@@ -94,7 +94,12 @@
 			</div>
 
 			{#if data.google}
-				<Button href={googleStartUrl({ redirectTo: destination })} variant="commit" compact>
+				<Button
+					href={googleStartUrl({ redirectTo: destination })}
+					variant="commit"
+					compact
+					data-umami-event="continue_with_google"
+				>
 					<GoogleLogo size={20} />
 					Continue with Google
 				</Button>
