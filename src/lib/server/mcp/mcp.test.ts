@@ -153,8 +153,8 @@ type Weights = {
 	entries: { date: string; kg: number; average7: number; version: number }[];
 };
 
-/** A live MCP connection over the same transport the route builds, handshake and all. */
-async function connect(): Promise<Send> {
+// Stateless, as the route is: a server and a transport per request, never reused.
+async function post(body: unknown): Promise<Response> {
 	const server = buildServer(db, userId);
 	const transport = new WebStandardStreamableHTTPServerTransport({
 		sessionIdGenerator: undefined,
@@ -163,10 +163,8 @@ async function connect(): Promise<Send> {
 
 	await server.connect(transport);
 
-	let nextId = 1;
-
-	async function post(body: unknown): Promise<Response> {
-		const response = await transport.handleRequest(
+	try {
+		return await transport.handleRequest(
 			new Request('http://kilorep.test/api/mcp', {
 				method: 'POST',
 				headers: {
@@ -176,9 +174,14 @@ async function connect(): Promise<Send> {
 				body: JSON.stringify(body)
 			})
 		);
-
-		return response;
+	} finally {
+		await server.close();
 	}
+}
+
+/** A live MCP connection over the same transport the route builds, handshake and all. */
+async function connect(): Promise<Send> {
+	let nextId = 1;
 
 	const send = async <T>(method: string, params?: unknown): Promise<T> => {
 		const response = await post({ jsonrpc: '2.0', id: nextId++, method, params: params ?? {} });
