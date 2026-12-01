@@ -75,7 +75,7 @@ test.describe('creating a custom exercise', () => {
 		await searchField(sheet).fill('tate press');
 		await sheet.getByRole('button', { name: /^Create “tate press”/u }).click();
 
-		await sheet.getByRole('button', { name: 'Variant of' }).click();
+		await sheet.getByRole('combobox', { name: 'Variant of' }).click();
 		await page.getByRole('option', { name: 'Bench Press', exact: true }).click();
 
 		await expect(sheet.getByRole('radio', { name: 'Barbell', exact: true })).toBeChecked();
