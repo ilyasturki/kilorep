@@ -333,16 +333,16 @@ describe('reorder', () => {
 	});
 });
 
+function pair(): Template {
+	const template = blankTemplate('t1', 100);
+
+	plan(template, 'cable-fly', 3);
+	plan(template, 'lateral-raise', 3);
+
+	return template;
+}
+
 describe('planning supersets', () => {
-	function pair(): Template {
-		const template = blankTemplate('t1', 100);
-
-		plan(template, 'cable-fly', 3);
-		plan(template, 'lateral-raise', 3);
-
-		return template;
-	}
-
 	test('joining moves the exercise in and takes its entry with it', () => {
 		const template = pair();
 
@@ -499,14 +499,14 @@ function restOf(template: Template): number | null | undefined {
 	return template.entries[0].exercises[0].restSeconds;
 }
 
+function withBench(): Template {
+	const template = blankTemplate('t1', 100);
+	plan(template, 'bench-press', 3);
+
+	return template;
+}
+
 describe('planned rest', () => {
-	function withBench(): Template {
-		const template = blankTemplate('t1', 100);
-		plan(template, 'bench-press', 3);
-
-		return template;
-	}
-
 	test('a fresh exercise plans no rest of its own', () => {
 		expect(restOf(withBench())).toBeUndefined();
 	});
@@ -556,17 +556,17 @@ function restsOf(template: Template): (number | null | undefined)[] {
 	return template.entries[0].exercises.map((exercise) => exercise.restSeconds);
 }
 
+function paired(): Template {
+	const template = blankTemplate('t1', 100);
+
+	plan(template, 'cable-fly', 3);
+	plan(template, 'lateral-raise', 3);
+	joinEntry(template, 'cable-fly-entry', 'lateral-raise-node');
+
+	return template;
+}
+
 describe('a superset rests once per round', () => {
-	function paired(): Template {
-		const template = blankTemplate('t1', 100);
-
-		plan(template, 'cable-fly', 3);
-		plan(template, 'lateral-raise', 3);
-		joinEntry(template, 'cable-fly-entry', 'lateral-raise-node');
-
-		return template;
-	}
-
 	test('one duration is written on every leg', () => {
 		const template = paired();
 
@@ -627,19 +627,19 @@ function legsOf(template: Template): string[][] {
 	return template.entries.map((entry) => entry.exercises.map((exercise) => exercise.exerciseId));
 }
 
+function trio(): Template {
+	const template = blankTemplate('t1', 100);
+
+	plan(template, 'cable-fly', 3);
+	plan(template, 'lateral-raise', 3);
+	plan(template, 'pec-deck', 2);
+	joinEntry(template, 'cable-fly-entry', 'lateral-raise-node');
+	joinEntry(template, 'cable-fly-entry', 'pec-deck-node');
+
+	return template;
+}
+
 describe('leaving a superset', () => {
-	function trio(): Template {
-		const template = blankTemplate('t1', 100);
-
-		plan(template, 'cable-fly', 3);
-		plan(template, 'lateral-raise', 3);
-		plan(template, 'pec-deck', 2);
-		joinEntry(template, 'cable-fly-entry', 'lateral-raise-node');
-		joinEntry(template, 'cable-fly-entry', 'pec-deck-node');
-
-		return template;
-	}
-
 	test('one leg steps out behind the entry and the rest stay joined', () => {
 		const template = trio();
 		setPlannedReps(template, 'lateral-raise-set-1', 15);
@@ -667,17 +667,17 @@ describe('leaving a superset', () => {
 	});
 });
 
+function pushDay(): Template {
+	const template = blankTemplate('t1', 100);
+	template.name = 'Push day';
+	plan(template, 'bench-press', 2);
+	plan(template, 'cable-fly', 1);
+	setPlannedReps(template, 'bench-press-set-1', 8);
+
+	return template;
+}
+
 describe('copy-on-start', () => {
-	function pushDay(): Template {
-		const template = blankTemplate('t1', 100);
-		template.name = 'Push day';
-		plan(template, 'bench-press', 2);
-		plan(template, 'cable-fly', 1);
-		setPlannedReps(template, 'bench-press-set-1', 8);
-
-		return template;
-	}
-
 	test('the workout mirrors the tree with everything unlogged', () => {
 		const workout = startFrom(pushDay(), 5000, mint('w'));
 
@@ -1023,32 +1023,32 @@ describe('optional exercises', () => {
 	});
 });
 
+function made(): Template {
+	const workout = freshWorkout(0);
+
+	workout.entries[1].exercises.push({
+		id: 'we-dip',
+		exerciseId: 'dip',
+		optional: true,
+		restSeconds: 90,
+		sets: [
+			{
+				id: 'dip-1',
+				type: 'normal',
+				plannedReps: null,
+				weight: 10,
+				reps: 9,
+				rpe: 8,
+				completed: true
+			}
+		]
+	});
+	workout.entries[2].exercises[0].grip = 'rope';
+
+	return templateFrom(workout, 'new', 500, mint('p'));
+}
+
 describe('a plan from a workout', () => {
-	function made(): Template {
-		const workout = freshWorkout(0);
-
-		workout.entries[1].exercises.push({
-			id: 'we-dip',
-			exerciseId: 'dip',
-			optional: true,
-			restSeconds: 90,
-			sets: [
-				{
-					id: 'dip-1',
-					type: 'normal',
-					plannedReps: null,
-					weight: 10,
-					reps: 9,
-					rpe: 8,
-					completed: true
-				}
-			]
-		});
-		workout.entries[2].exercises[0].grip = 'rope';
-
-		return templateFrom(workout, 'new', 500, mint('p'));
-	}
-
 	test('the shape comes across, supersets included', () => {
 		const template = made();
 

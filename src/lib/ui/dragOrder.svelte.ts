@@ -315,13 +315,17 @@ export class DragOrder {
 				const edge = this.#height / 2;
 
 				while (target > 0 && centre - edge <= centres[target - 1] - HYSTERESIS) {
-					[work[target - 1], work[target]] = [work[target], work[target - 1]];
+					const neighbour = work[target - 1];
+					work[target - 1] = work[target];
+					work[target] = neighbour;
 					target -= 1;
 					centres = this.#centres(work);
 				}
 
 				while (target < work.length - 1 && centre + edge >= centres[target + 1] + HYSTERESIS) {
-					[work[target + 1], work[target]] = [work[target], work[target + 1]];
+					const neighbour = work[target + 1];
+					work[target + 1] = work[target];
+					work[target] = neighbour;
 					target += 1;
 					centres = this.#centres(work);
 				}

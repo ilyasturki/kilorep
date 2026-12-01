@@ -904,12 +904,12 @@ describe('a movement that carries the body', () => {
 	});
 });
 
-describe('bodyweight', () => {
-	const rising = (): WireRecord[] =>
-		Array.from({ length: 10 }, (_, index) =>
-			weighIn(`2026-08-${String(index + 1).padStart(2, '0')}`, 80 + index)
-		);
+const rising = (): WireRecord[] =>
+	Array.from({ length: 10 }, (_, index) =>
+		weighIn(`2026-08-${String(index + 1).padStart(2, '0')}`, 80 + index)
+	);
 
+describe('bodyweight', () => {
 	test('reports the series oldest first, with the latest weigh-in named', async () => {
 		seed(...rising());
 
@@ -1307,20 +1307,20 @@ describe('writing a plan', () => {
 	});
 });
 
-describe('reordering the rotation', () => {
-	function rotation(...names: string[]): void {
-		seed(
-			...names.map((name, index) =>
-				plan({
-					id: name.toLowerCase(),
-					name,
-					exercises: ['bench-press'],
-					order: 1000 * (index + 1)
-				})
-			)
-		);
-	}
+function rotation(...names: string[]): void {
+	seed(
+		...names.map((name, index) =>
+			plan({
+				id: name.toLowerCase(),
+				name,
+				exercises: ['bench-press'],
+				order: 1000 * (index + 1)
+			})
+		)
+	);
+}
 
+describe('reordering the rotation', () => {
 	test('states the whole order once and writes it as one change', async () => {
 		rotation('A', 'B', 'C', 'D', 'E');
 

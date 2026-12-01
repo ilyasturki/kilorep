@@ -51,10 +51,9 @@ function row(page: Page, title: RegExp | string): ReturnType<Page['getByRole']> 
 
 test('a minted token comes with a Claude Code line that reaches MCP', async ({
 	page,
-	account,
+	account: _account,
 	request
 }) => {
-	void account;
 	await page.goto('/settings');
 	await page.getByRole('button', { name: 'NEW', exact: true }).click();
 	const sheet = page.getByRole('dialog', { name: 'New API token' });
@@ -100,8 +99,7 @@ for (const [build, baseURL] of [
 	test.describe(`${build} build`, () => {
 		test.use({ baseURL });
 
-		test('About states the app version and the server’s', async ({ page, account }) => {
-			void account;
+		test('About states the app version and the server’s', async ({ page, account: _account }) => {
 			await page.goto('/settings');
 			const item = (text: string): ReturnType<Page['getByRole']> =>
 				page.getByRole('main').getByRole('listitem').filter({ hasText: text });
@@ -115,8 +113,7 @@ for (const [build, baseURL] of [
 test.describe('app build', () => {
 	test.use({ baseURL: APP_URL });
 
-	test('a token renamed from the phone keeps its new name', async ({ page, token }) => {
-		void token;
+	test('a token renamed from the phone keeps its new name', async ({ page, token: _token }) => {
 		await page.goto('/settings');
 		await row(page, /^e2e api /u).click();
 

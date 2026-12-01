@@ -52,8 +52,10 @@ function shownDay(day: string): string {
 
 test.use({ seeded: true });
 
-test('Export JSON hands over one dated backup of everything', async ({ page, account }) => {
-	void account;
+test('Export JSON hands over one dated backup of everything', async ({
+	page,
+	account: _account
+}) => {
 	const download = await exportJson(page);
 
 	expect(download.suggestedFilename()).toMatch(new RegExp(`^kilorep-${DAY}\\.json$`, 'u'));
@@ -66,8 +68,10 @@ test('Export JSON hands over one dated backup of everything', async ({ page, acc
 	expect(kinds).toContain('bodyweight');
 });
 
-test('Export CSV hands over two files, sets and body weight', async ({ page, account }) => {
-	void account;
+test('Export CSV hands over two files, sets and body weight', async ({
+	page,
+	account: _account
+}) => {
 	await page.goto('/settings');
 
 	const downloads: Download[] = [];
@@ -109,9 +113,8 @@ test('Export CSV hands over two files, sets and body weight', async ({ page, acc
 
 test('importing a backup the device already holds brings nothing new', async ({
 	page,
-	account
+	account: _account
 }) => {
-	void account;
 	const download = await exportJson(page);
 
 	await importFile(page, await download.path());
@@ -124,8 +127,11 @@ test('importing a backup the device already holds brings nothing new', async ({
 	).toBeVisible();
 });
 
-test('a backup restores whole into an emptied app', async ({ page, account, browser }) => {
-	void account;
+test('a backup restores whole into an emptied app', async ({
+	page,
+	account: _account,
+	browser
+}) => {
 	const download = await exportJson(page);
 	const backup = JSON.parse(await text(download)) as Exported;
 

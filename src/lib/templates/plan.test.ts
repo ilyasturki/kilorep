@@ -249,18 +249,18 @@ describe('rest as a plan shows it', () => {
 	});
 });
 
+function sets(exerciseId: string, count: number): Planned {
+	const lifted = leg(exerciseId);
+
+	lifted.exercise.sets = Array.from({ length: count }, (_, i) => ({
+		id: `${exerciseId}-${i}`,
+		plannedReps: null
+	}));
+
+	return lifted;
+}
+
 describe('roundsLabel', () => {
-	function sets(exerciseId: string, count: number): Planned {
-		const lifted = leg(exerciseId);
-
-		lifted.exercise.sets = Array.from({ length: count }, (_, i) => ({
-			id: `${exerciseId}-${i}`,
-			plannedReps: null
-		}));
-
-		return lifted;
-	}
-
 	test('a ragged superset runs as many rounds as its longest leg', () => {
 		expect(roundsLabel([sets('bench-press', 3), sets('cable-fly', 4)])).toBe('4 rounds');
 	});

@@ -1057,19 +1057,19 @@ function legsOf(workout: Workout): string[][] {
 	return workout.entries.map((e) => e.exercises.map((x) => x.id));
 }
 
+function trio(): Workout {
+	const workout = superset(freshWorkout(0));
+
+	workout.entries[1].exercises.push({
+		id: 'we-c',
+		exerciseId: 'lateral-raise',
+		sets: [openSet('c-1'), openSet('c-2')]
+	});
+
+	return workout;
+}
+
 describe('leaveEntry', () => {
-	function trio(): Workout {
-		const workout = superset(freshWorkout(0));
-
-		workout.entries[1].exercises.push({
-			id: 'we-c',
-			exerciseId: 'lateral-raise',
-			sets: [openSet('c-1'), openSet('c-2')]
-		});
-
-		return workout;
-	}
-
 	test('one leg steps out and the others stay joined', () => {
 		const workout = trio();
 
@@ -1161,24 +1161,24 @@ describe('addRound', () => {
 	});
 });
 
+function warmedTrio(): Workout {
+	const workout = superset(freshWorkout(0));
+	const [a, b] = workout.entries[1].exercises;
+
+	b.sets.unshift(Object.assign(openSet('b-w'), { type: 'warmup' as const }));
+	a.sets.unshift(Object.assign(openSet('a-w'), { type: 'warmup' as const }));
+	workout.entries[1].exercises.push({
+		id: 'we-c',
+		exerciseId: 'lateral-raise',
+		sets: [openSet('c-1')]
+	});
+
+	return workout;
+}
+
 describe('round order', () => {
-	function trio(): Workout {
-		const workout = superset(freshWorkout(0));
-		const [a, b] = workout.entries[1].exercises;
-
-		b.sets.unshift(Object.assign(openSet('b-w'), { type: 'warmup' as const }));
-		a.sets.unshift(Object.assign(openSet('a-w'), { type: 'warmup' as const }));
-		workout.entries[1].exercises.push({
-			id: 'we-c',
-			exerciseId: 'lateral-raise',
-			sets: [openSet('c-1')]
-		});
-
-		return workout;
-	}
-
 	test('warmups lead in leg order, then one set of each leg per round', () => {
-		expect(idsOf(trio()).slice(5)).toEqual([
+		expect(idsOf(warmedTrio()).slice(5)).toEqual([
 			'a-w',
 			'b-w',
 			'a-1',
@@ -1191,7 +1191,7 @@ describe('round order', () => {
 	});
 
 	test('reordering the legs reorders every round, logged ones included', () => {
-		const workout = trio();
+		const workout = warmedTrio();
 		commitSet(workout, 'a-1', 20, 12);
 		commitSet(workout, 'b-1', 30, 10);
 
@@ -1223,7 +1223,7 @@ describe('round order', () => {
 	});
 
 	test('the cursor walks the rounds the way they are listed', () => {
-		const workout = trio();
+		const workout = warmedTrio();
 		const walked: string[] = [];
 
 		for (

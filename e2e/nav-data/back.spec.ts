@@ -85,9 +85,8 @@ for (const via of ['‹', 'system'] as const) {
 	test.describe(`back by ${via}`, () => {
 		test('a workout opened from Progress walks back to History, then Progress', async ({
 			page,
-			account
+			account: _account
 		}) => {
-			void account;
 			await page.goto('/progress');
 			await page.getByRole('link', { name: /^Training frequency /u }).click();
 			await page.waitForURL('**/history');
@@ -102,8 +101,10 @@ for (const via of ['‹', 'system'] as const) {
 			await backTo(page, via, '/progress');
 		});
 
-		test('a session started from a plan walks back to its editor', async ({ page, account }) => {
-			void account;
+		test('a session started from a plan walks back to its editor', async ({
+			page,
+			account: _account
+		}) => {
 			await page.goto('/plan/templates');
 			await page
 				.getByRole('main')
@@ -119,9 +120,8 @@ for (const via of ['‹', 'system'] as const) {
 
 		test('an exercise viewed mid-session walks back into the session', async ({
 			page,
-			account
+			account: _account
 		}) => {
-			void account;
 			await startPlan(page, 'Pull Day');
 			await page.getByRole('button', { name: 'Deadlift options' }).click();
 			await page
@@ -139,9 +139,8 @@ for (const via of ['‹', 'system'] as const) {
 
 		test('"Add to this workout" walks back to the list it was found in', async ({
 			page,
-			account
+			account: _account
 		}) => {
-			void account;
 			await startPlan(page, 'Pull Day');
 			await backTo(page, via, '/train');
 			await page.getByRole('link', { name: 'Plan', exact: true }).click();
@@ -164,8 +163,7 @@ for (const via of ['‹', 'system'] as const) {
 			await backTo(page, via, '/plan/exercises');
 		});
 
-		test('a deleted workout is never walked back into', async ({ page, account }) => {
-			void account;
+		test('a deleted workout is never walked back into', async ({ page, account: _account }) => {
 			await page.goto('/progress');
 			await page.getByRole('link', { name: /^Training frequency /u }).click();
 			await page
@@ -191,8 +189,7 @@ for (const via of ['‹', 'system'] as const) {
 			expect(at(page)).not.toBe(deleted);
 		});
 
-		test('a deleted plan is never walked back into', async ({ page, account }) => {
-			void account;
+		test('a deleted plan is never walked back into', async ({ page, account: _account }) => {
 			await page.goto('/plan/templates');
 			await page
 				.getByRole('main')
@@ -216,8 +213,10 @@ for (const via of ['‹', 'system'] as const) {
 			}
 		});
 
-		test('Weight opened from a running session walks back into it', async ({ page, account }) => {
-			void account;
+		test('Weight opened from a running session walks back into it', async ({
+			page,
+			account: _account
+		}) => {
 			await startPlan(page, 'Pull Day');
 			await pushFromApp(page, '/bodyweight');
 
@@ -226,9 +225,8 @@ for (const via of ['‹', 'system'] as const) {
 
 		test('a finished session walks back to its record, History, then Train', async ({
 			page,
-			account
+			account: _account
 		}) => {
-			void account;
 			await startPlan(page, 'Pull Day');
 			await logSet(page);
 			await finishOnRecord(page);
@@ -240,9 +238,8 @@ for (const via of ['‹', 'system'] as const) {
 
 		test('a session finished from the plan editor walks back to the editor', async ({
 			page,
-			account
+			account: _account
 		}) => {
-			void account;
 			await page.goto('/plan/templates');
 			await page
 				.getByRole('main')
@@ -261,9 +258,8 @@ for (const via of ['‹', 'system'] as const) {
 
 		test('History after a finish still walks to the origin once reloaded', async ({
 			page,
-			account
+			account: _account
 		}) => {
-			void account;
 			await startPlan(page, 'Pull Day');
 			await logSet(page);
 			await finishOnRecord(page);
@@ -279,8 +275,7 @@ for (const via of ['‹', 'system'] as const) {
 			await backTo(page, via, '/train');
 		});
 
-		test('a finished workout, deleted, never comes back', async ({ page, account }) => {
-			void account;
+		test('a finished workout, deleted, never comes back', async ({ page, account: _account }) => {
 			await startPlan(page, 'Pull Day');
 			await logSet(page);
 			const id = await finishOnRecord(page);
@@ -310,8 +305,7 @@ for (const via of ['‹', 'system'] as const) {
 	});
 }
 
-test('FINISH draws the record without History on the way', async ({ page, account }) => {
-	void account;
+test('FINISH draws the record without History on the way', async ({ page, account: _account }) => {
 	const titles = await watch(page, 'title');
 
 	await startPlan(page, 'Pull Day');
@@ -325,9 +319,8 @@ test('FINISH draws the record without History on the way', async ({ page, accoun
 
 test('History opened cold walks to the origin it names, or else up to Progress', async ({
 	page,
-	account
+	account: _account
 }) => {
-	void account;
 	await page.goto('/history?from=%2Fplan%2Ftemplates%2Fseed-template-pull');
 	await expect(
 		page
@@ -349,9 +342,8 @@ test('History opened cold walks to the origin it names, or else up to Progress',
 
 test('a tab root offers no back, unless it was glanced at from a running session', async ({
 	page,
-	account
+	account: _account
 }) => {
-	void account;
 	const bar = page.getByRole('banner').getByRole('link', { name: 'Back', exact: true });
 
 	for (const tab of ['/train', '/plan/templates', '/progress', '/bodyweight', '/settings']) {
@@ -368,8 +360,7 @@ test('a tab root offers no back, unless it was glanced at from a running session
 test(
 	'every back slides like a pop, the ones that replace included',
 	{ tag: '@phone' },
-	async ({ page, account }) => {
-		void account;
+	async ({ page, account: _account }) => {
 		const slides = await watch(page, 'slide');
 
 		await page.goto('/progress');
@@ -398,8 +389,7 @@ test(
 test(
 	'‹ with the ⋮ menu open closes it and goes back within two clicks',
 	{ tag: '@desk' },
-	async ({ page, account }) => {
-		void account;
+	async ({ page, account: _account }) => {
 		await page.goto('/history');
 		await page
 			.getByRole('main')
@@ -423,10 +413,10 @@ test(
 		await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 		await expect(menu).toBeHidden();
 
-		const once = await page.waitForURL('**/history', { timeout: 2000 }).then(
-			() => true,
-			() => false
-		);
+		const once = await page
+			.waitForURL('**/history', { timeout: 2000 })
+			.then(() => true)
+			.catch(() => false);
 		test
 			.info()
 			.annotations.push({ type: '‹ over a menu', description: once ? 'one click' : 'two' });

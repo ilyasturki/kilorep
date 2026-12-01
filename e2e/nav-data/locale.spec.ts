@@ -10,8 +10,7 @@ test.use({ seeded: true });
 test.describe('on a French device', () => {
 	test.use({ locale: 'fr-FR' });
 
-	test('Weight reads its numbers with a comma', async ({ page, account }) => {
-		void account;
+	test('Weight reads its numbers with a comma', async ({ page, account: _account }) => {
 		await page.goto('/bodyweight');
 		const main = page.getByRole('main');
 
@@ -32,8 +31,10 @@ test.describe('on a French device', () => {
 		).toBeVisible();
 	});
 
-	test('History and a record date the French way, in English words', async ({ page, account }) => {
-		void account;
+	test('History and a record date the French way, in English words', async ({
+		page,
+		account: _account
+	}) => {
 		await page.goto('/history');
 		await expect(
 			page
@@ -54,30 +55,34 @@ test.describe('on a French device', () => {
 		await expect(page.getByRole('main').getByText('9,5', { exact: true }).first()).toBeVisible();
 	});
 
-	test('a weight typed with the comma keeps it', { tag: '@phone' }, async ({ page, account }) => {
-		void account;
-		await startPlan(page, 'Pull Day');
-		const kg = page.getByRole('textbox', { name: 'kg' });
-		await expect(kg).toHaveValue(new RegExp(`^${DECIMAL}$|^\\d+$`, 'u'));
+	test(
+		'a weight typed with the comma keeps it',
+		{ tag: '@phone' },
+		async ({ page, account: _account }) => {
+			await startPlan(page, 'Pull Day');
+			const kg = page.getByRole('textbox', { name: 'kg' });
+			await expect(kg).toHaveValue(new RegExp(`^${DECIMAL}$|^\\d+$`, 'u'));
 
-		await kg.fill('82,5');
-		await kg.blur();
-		await expect(kg).toHaveValue('82,5');
+			await kg.fill('82,5');
+			await kg.blur();
+			await expect(kg).toHaveValue('82,5');
 
-		await page.getByRole('textbox', { name: 'reps' }).fill('5');
-		await page.getByRole('button', { name: 'Log set', exact: true }).click();
-		await expect(page.getByRole('button', { name: 'set logged 82,5 kg × 5 Logged' })).toBeVisible();
+			await page.getByRole('textbox', { name: 'reps' }).fill('5');
+			await page.getByRole('button', { name: 'Log set', exact: true }).click();
+			await expect(
+				page.getByRole('button', { name: 'set logged 82,5 kg × 5 Logged' })
+			).toBeVisible();
 
-		await kg.fill('80.5');
-		await kg.blur();
-		await expect(kg).toHaveValue('80,5');
-	});
+			await kg.fill('80.5');
+			await kg.blur();
+			await expect(kg).toHaveValue('80,5');
+		}
+	);
 
 	test(
 		'the desk ledger offers its weights with a comma',
 		{ tag: '@desk' },
-		async ({ page, account }) => {
-			void account;
+		async ({ page, account: _account }) => {
 			await startPlan(page, 'Pull Day');
 			await expect(
 				page
@@ -93,8 +98,7 @@ test.describe('back on an English device', () => {
 	test.describe('in Britain', () => {
 		test.use({ locale: 'en-GB' });
 
-		test('dates read day first', async ({ page, account }) => {
-			void account;
+		test('dates read day first', async ({ page, account: _account }) => {
 			await page.goto('/bodyweight');
 			await expect(
 				page
@@ -116,8 +120,7 @@ test.describe('back on an English device', () => {
 	test.describe('in the US', () => {
 		test.use({ locale: 'en-US' });
 
-		test('dates read month first', async ({ page, account }) => {
-			void account;
+		test('dates read month first', async ({ page, account: _account }) => {
 			await page.goto('/history');
 			await expect(
 				page

@@ -102,6 +102,15 @@ describe('history across grips', () => {
 	});
 });
 
+const bench = (startedAt: number, ...weights: number[]): FinishedWorkout =>
+	workout(
+		startedAt,
+		leg(
+			'bench-press',
+			weights.map((weight) => ({ weight, reps: 5 }))
+		)
+	);
+
 describe('historyFrom', () => {
 	it('recalls the exercise’s last session whatever the grip it was done with', () => {
 		const history = historyFrom(
@@ -115,15 +124,6 @@ describe('historyFrom', () => {
 		expect(history['pull-up']).toEqual([{ weight: 0, reps: 10, rpe: null, grip: 'underhand' }]);
 		expect(history['pull-up#underhand']).toBeUndefined();
 	});
-
-	const bench = (startedAt: number, ...weights: number[]): FinishedWorkout =>
-		workout(
-			startedAt,
-			leg(
-				'bench-press',
-				weights.map((weight) => ({ weight, reps: 5 }))
-			)
-		);
 
 	it('fills the sets last time never reached from the latest session that did', () => {
 		const history = historyFrom(

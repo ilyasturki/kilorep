@@ -501,15 +501,16 @@ export type SeedContent = {
 	bodyweight: SeedBodyweight[];
 };
 
+const finish = (plan: Plan, workout: Workout): FinishedWorkout =>
+	Object.assign(workout, { finishedAt: workout.startedAt + DURATIONS[plan.id] * MINUTE });
+
 export function seedContent(now: number): SeedContent {
 	const days = trainingDays(now, BLOCK + 1);
 	const [legacyDay, ...blockDays] = days;
 
-	const workouts: FinishedWorkout[] = [];
-	const finish = (plan: Plan, workout: Workout): FinishedWorkout =>
-		Object.assign(workout, { finishedAt: workout.startedAt + DURATIONS[plan.id] * MINUTE });
-
-	workouts.push(finish(UPPER, workoutOf(UPPER, 'seed-workout-00', legacyDay, 0)));
+	const workouts: FinishedWorkout[] = [
+		finish(UPPER, workoutOf(UPPER, 'seed-workout-00', legacyDay, 0))
+	];
 
 	for (const [index, startedAt] of blockDays.entries()) {
 		const plan = ROTATION[index % ROTATION.length];

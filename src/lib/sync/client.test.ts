@@ -323,18 +323,24 @@ describe('what sync has to say for itself', () => {
 	});
 });
 
+async function planted(): Promise<Store> {
+	const singleton = await getStore();
+
+	await singleton.wipe(userId);
+	await singleton.finishWorkout(lift(), 1000);
+
+	return singleton;
+}
+
+async function emptied(): Promise<void> {
+	const singleton = await getStore();
+
+	await singleton.wipe(userId);
+}
+
 // These drive the module's own scheduling, so they run against the singleton store
 // `drain` reaches for rather than the isolated one the exchange tests hand in.
 describe('when sync comes back for another go', () => {
-	async function planted(): Promise<Store> {
-		const singleton = await getStore();
-
-		await singleton.wipe(userId);
-		await singleton.finishWorkout(lift(), 1000);
-
-		return singleton;
-	}
-
 	it('drops a debounced sync when the account leaves', async () => {
 		await planted();
 
@@ -390,12 +396,6 @@ describe('when sync comes back for another go', () => {
 
 		expect(fetched.mock.calls.length).toBeGreaterThan(first);
 	});
-
-	async function emptied(): Promise<void> {
-		const singleton = await getStore();
-
-		await singleton.wipe(userId);
-	}
 
 	it('lines up a pull the server did not answer, with nothing to send', async () => {
 		await emptied();

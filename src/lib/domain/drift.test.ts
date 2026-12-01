@@ -426,16 +426,16 @@ describe('a swapped slot', () => {
 	});
 });
 
+function swappedKeeping(done: number): { template: Template; workout: Workout } {
+	const template = laidOut([slot('squat')], [slot('leg-curl')]);
+	const workout = ran([lift('squat', 3, { done })], [lift('leg-curl')]);
+
+	replaceExercise(workout, 'w-x0-0', 'hack-squat', 'keep', mint);
+
+	return { template, workout };
+}
+
 describe('a swap made by the picker', () => {
-	function swappedKeeping(done: number): { template: Template; workout: Workout } {
-		const template = laidOut([slot('squat')], [slot('leg-curl')]);
-		const workout = ran([lift('squat', 3, { done })], [lift('leg-curl')]);
-
-		replaceExercise(workout, 'w-x0-0', 'hack-squat', 'keep', mint);
-
-		return { template, workout };
-	}
-
 	test('keeping the logged sets, the two legs are the one slot done', () => {
 		const { template, workout } = swappedKeeping(1);
 		const drift = driftFrom(workout, template, known);

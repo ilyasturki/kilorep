@@ -12,10 +12,10 @@ export function drawerSlop(): Handlers {
 	let start: { x: number; y: number } | null = null;
 
 	return {
-		onpointerdown(event) {
+		onpointerdown(event): void {
 			start = { x: event.clientX, y: event.clientY };
 		},
-		onpointerup(event) {
+		onpointerup(event): void {
 			const still =
 				start !== null && Math.hypot(event.clientX - start.x, event.clientY - start.y) <= SLOP;
 

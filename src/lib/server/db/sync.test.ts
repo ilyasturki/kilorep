@@ -186,7 +186,7 @@ describe('beside another connection', () => {
 
 		return {
 			beside,
-			settle: () => {
+			settle: (): void => {
 				if (!written) {
 					insertUser(script, 'other@example.com', null, null);
 				}

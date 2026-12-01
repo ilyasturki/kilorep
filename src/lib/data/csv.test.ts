@@ -51,6 +51,33 @@ describe('a CSV field', () => {
 	});
 });
 
+const pulls = (id: string, date: string): FinishedWorkout => ({
+	id,
+	templateId: 'pull',
+	startedAt: at(date),
+	finishedAt: at(date),
+	entries: [
+		{
+			id: `${id}-e1`,
+			exercises: [
+				{
+					id: `${id}-p`,
+					exerciseId: 'pull-up',
+					sets: [done(`${id}-1`, 10, 6, { grip: 'underhand' }), done(`${id}-2`, 0, 8)]
+				}
+			]
+		},
+		{
+			id: `${id}-e2`,
+			exercises: [{ id: `${id}-u`, exerciseId: 'push-up', sets: [done(`${id}-3`, 0, 20)] }]
+		},
+		{
+			id: `${id}-e3`,
+			exercises: [{ id: `${id}-b`, exerciseId: 'bench-press', sets: [done(`${id}-4`, 80, 5)] }]
+		}
+	]
+});
+
 describe('the sets CSV', () => {
 	it('heads every column and ends every row with CRLF', () => {
 		const csv = setsCsv([], [], [], catalogById);
@@ -113,33 +140,6 @@ describe('the sets CSV', () => {
 	});
 
 	it('adds the body a set carried, from the weigh-in in force that day', () => {
-		const pulls = (id: string, date: string): FinishedWorkout => ({
-			id,
-			templateId: 'pull',
-			startedAt: at(date),
-			finishedAt: at(date),
-			entries: [
-				{
-					id: `${id}-e1`,
-					exercises: [
-						{
-							id: `${id}-p`,
-							exerciseId: 'pull-up',
-							sets: [done(`${id}-1`, 10, 6, { grip: 'underhand' }), done(`${id}-2`, 0, 8)]
-						}
-					]
-				},
-				{
-					id: `${id}-e2`,
-					exercises: [{ id: `${id}-u`, exerciseId: 'push-up', sets: [done(`${id}-3`, 0, 20)] }]
-				},
-				{
-					id: `${id}-e3`,
-					exercises: [{ id: `${id}-b`, exerciseId: 'bench-press', sets: [done(`${id}-4`, 80, 5)] }]
-				}
-			]
-		});
-
 		const plan: Template = { id: 'pull', name: 'Pull', createdAt: 0, entries: [] };
 
 		const weighIns = [

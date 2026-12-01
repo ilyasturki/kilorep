@@ -9,7 +9,7 @@ import { DEVICE_REDIRECT, GOOGLE_CLAIM_PATH } from './routes.ts';
 function base64url(bytes: Uint8Array): string {
 	const binary = String.fromCodePoint(...bytes);
 
-	return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/u, '');
+	return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/[=]+$/u, '');
 }
 
 function newVerifier(): string {

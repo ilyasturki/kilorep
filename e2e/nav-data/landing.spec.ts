@@ -44,8 +44,7 @@ test('a pasted link previews with a title, a description and a screenshot', asyn
 	expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
 
-test('a signed-in browser skips the landing for Train', async ({ page, account }) => {
-	void account;
+test('a signed-in browser skips the landing for Train', async ({ page, account: _account }) => {
 	await page.goto('/');
 	await page.waitForURL('**/train');
 

@@ -61,6 +61,14 @@ const workout = (startedAt: number, exerciseId: string, sets: WorkoutSet[]): Wor
 	entries: [{ id: 'e', exercises: [{ id: 'x', exerciseId, sets }] }]
 });
 
+function pulls(startedAt: number, grip: string, weight: number, reps: number): FinishedWorkout {
+	const done: WorkoutSet = set(weight, reps);
+
+	done.grip = grip;
+
+	return Object.assign(workout(startedAt, 'pull-up', [done]), { finishedAt: startedAt + 1 });
+}
+
 describe('recentPrs', () => {
 	test('a PR set inside the window makes the card', () => {
 		const prs = recentPrs(
@@ -106,14 +114,6 @@ describe('recentPrs', () => {
 	});
 
 	test('a grip never tried before is no first-ever session: the exercise’s best is beaten', () => {
-		function pulls(startedAt: number, grip: string, weight: number, reps: number): FinishedWorkout {
-			const done: WorkoutSet = set(weight, reps);
-
-			done.grip = grip;
-
-			return Object.assign(workout(startedAt, 'pull-up', [done]), { finishedAt: startedAt + 1 });
-		}
-
 		const sessions = sessionsByExercise(
 			[pulls(10, 'underhand', 10, 6), pulls(90, 'overhand', 12.5, 3)],
 			catalogById
@@ -138,6 +138,11 @@ describe('recentPrs', () => {
 		expect(prs.map((pr) => pr.exerciseId)).toEqual(['deadlift', 'squat']);
 	});
 });
+
+const two = (date: number): PastSession[] => [
+	session(date, [[50, 5]]),
+	session(date + 1, [[50, 5]])
+];
 
 describe('mainLifts', () => {
 	test('ranked by sessions inside the window', () => {
@@ -187,11 +192,6 @@ describe('mainLifts', () => {
 	});
 
 	test('caps at count, most-trained first', () => {
-		const two = (date: number): PastSession[] => [
-			session(date, [[50, 5]]),
-			session(date + 1, [[50, 5]])
-		];
-
 		const lifts = mainLifts({ a: two(60), b: two(62), c: two(64), d: two(66) }, 50, one, bare, 3);
 
 		expect(lifts).toHaveLength(3);

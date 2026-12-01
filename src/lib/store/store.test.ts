@@ -264,6 +264,9 @@ describe('workouts', () => {
 	});
 });
 
+const ran = (id: string, startedAt: number, templateId: string | null): Workout =>
+	Object.assign(workout(id, startedAt, 'bench-press', []), { templateId });
+
 describe('plan offers', () => {
 	it('an answer is remembered per plan, and the planless one apart from them all', async () => {
 		await store.answerOffer('t1', 'w1', 100);
@@ -295,9 +298,6 @@ describe('plan offers', () => {
 	});
 
 	it('the latest session is found per plan, and overall', async () => {
-		const ran = (id: string, startedAt: number, templateId: string | null): Workout =>
-			Object.assign(workout(id, startedAt, 'bench-press', []), { templateId });
-
 		await store.finishWorkout(ran('a1', 100, 'a'), 150);
 		await store.finishWorkout(ran('a2', 300, 'a'), 350);
 		await store.finishWorkout(ran('free', 400, null), 450);
@@ -868,29 +868,29 @@ describe('past sessions', () => {
 	});
 });
 
-describe('frequent exercises', () => {
-	function session(id: string, startedAt: number, exerciseIds: string[], done = true): Workout {
-		return {
-			id,
-			templateId: null,
-			startedAt,
-			entries: exerciseIds.map((exerciseId, i) => ({
-				id: `${id}-entry-${i}`,
-				exercises: [
-					{
-						id: `${id}-node-${i}`,
-						exerciseId,
-						sets: [set({ weight: 80, reps: 8, completed: done }, `${id}-set-${i}`)]
-					}
-				]
-			}))
-		};
-	}
+function sessionWith(id: string, startedAt: number, exerciseIds: string[], done = true): Workout {
+	return {
+		id,
+		templateId: null,
+		startedAt,
+		entries: exerciseIds.map((exerciseId, i) => ({
+			id: `${id}-entry-${i}`,
+			exercises: [
+				{
+					id: `${id}-node-${i}`,
+					exerciseId,
+					sets: [set({ weight: 80, reps: 8, completed: done }, `${id}-set-${i}`)]
+				}
+			]
+		}))
+	};
+}
 
+describe('frequent exercises', () => {
 	it('ranks by how many sessions hold the exercise, most first', async () => {
-		await store.finishWorkout(session('w1', 100, ['bench-press', 'cable-fly']), 150);
-		await store.finishWorkout(session('w2', 200, ['bench-press', 'pec-deck']), 250);
-		await store.finishWorkout(session('w3', 300, ['bench-press']), 350);
+		await store.finishWorkout(sessionWith('w1', 100, ['bench-press', 'cable-fly']), 150);
+		await store.finishWorkout(sessionWith('w2', 200, ['bench-press', 'pec-deck']), 250);
+		await store.finishWorkout(sessionWith('w3', 300, ['bench-press']), 350);
 
 		expect(frequentFrom(await store.listWorkouts(), catalogById)).toEqual([
 			'bench-press',
@@ -900,8 +900,8 @@ describe('frequent exercises', () => {
 	});
 
 	it('breaks a tie towards the more recent', async () => {
-		await store.finishWorkout(session('w1', 100, ['cable-fly']), 150);
-		await store.finishWorkout(session('w2', 200, ['pec-deck']), 250);
+		await store.finishWorkout(sessionWith('w1', 100, ['cable-fly']), 150);
+		await store.finishWorkout(sessionWith('w2', 200, ['pec-deck']), 250);
 
 		expect(frequentFrom(await store.listWorkouts(), catalogById)).toEqual([
 			'pec-deck',
@@ -910,8 +910,8 @@ describe('frequent exercises', () => {
 	});
 
 	it('counts an exercise performed twice in one session once', async () => {
-		await store.finishWorkout(session('w1', 100, ['bench-press', 'bench-press']), 150);
-		await store.finishWorkout(session('w2', 200, ['cable-fly']), 250);
+		await store.finishWorkout(sessionWith('w1', 100, ['bench-press', 'bench-press']), 150);
+		await store.finishWorkout(sessionWith('w2', 200, ['cable-fly']), 250);
 
 		expect(frequentFrom(await store.listWorkouts(), catalogById)).toEqual([
 			'cable-fly',
@@ -920,17 +920,20 @@ describe('frequent exercises', () => {
 	});
 
 	it('ignores an exercise nothing was completed on', async () => {
-		await store.finishWorkout(session('w1', 100, ['bench-press'], false), 150);
-		await store.finishWorkout(session('w2', 200, ['cable-fly']), 250);
+		await store.finishWorkout(sessionWith('w1', 100, ['bench-press'], false), 150);
+		await store.finishWorkout(sessionWith('w2', 200, ['cable-fly']), 250);
 
 		expect(frequentFrom(await store.listWorkouts(), catalogById)).toEqual(['cable-fly']);
 	});
 
 	it('looks ten sessions back and no further', async () => {
-		await store.finishWorkout(session('w0', 100, ['cable-fly']), 150);
+		await store.finishWorkout(sessionWith('w0', 100, ['cable-fly']), 150);
 
 		for (let i = 1; i <= 10; i += 1) {
-			await store.finishWorkout(session(`w${i}`, 100 + i * 100, ['bench-press']), 150 + i * 100);
+			await store.finishWorkout(
+				sessionWith(`w${i}`, 100 + i * 100, ['bench-press']),
+				150 + i * 100
+			);
 		}
 
 		expect(frequentFrom(await store.listWorkouts(), catalogById)).toEqual(['bench-press']);
@@ -941,7 +944,7 @@ describe('frequent exercises', () => {
 	});
 
 	it('caps the shelf', async () => {
-		await store.finishWorkout(session('w1', 100, ['a', 'b', 'c']), 150);
+		await store.finishWorkout(sessionWith('w1', 100, ['a', 'b', 'c']), 150);
 
 		expect(frequentFrom(await store.listWorkouts(), catalogById, 2)).toEqual(['a', 'b']);
 	});

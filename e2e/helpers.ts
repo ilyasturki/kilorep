@@ -306,11 +306,11 @@ export async function finger(page: Page): Promise<Finger> {
 	}
 
 	return {
-		async down(point) {
+		async down(point): Promise<void> {
 			where = point;
 			await send('mousePressed', point, 1);
 		},
-		async move(to, ms = 300) {
+		async move(to, ms = 300): Promise<void> {
 			const from = where;
 			const steps = Math.max(1, Math.round(ms / FRAME_MS));
 
@@ -323,12 +323,12 @@ export async function finger(page: Page): Promise<Finger> {
 				await send('mouseMoved', where, 1);
 			}
 		},
-		async up() {
+		async up(): Promise<void> {
 			at += FRAME_MS / 1000;
 			await send('mouseReleased', where, 0);
 			await cdp.detach();
 		},
-		async tap(point, roll) {
+		async tap(point, roll): Promise<void> {
 			const rolled = { x: point.x + roll.x, y: point.y + roll.y };
 
 			const pressed = send('mousePressed', point, 1);

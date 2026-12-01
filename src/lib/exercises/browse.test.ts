@@ -142,6 +142,9 @@ describe('similarTo', () => {
 	});
 });
 
+const family = (exercise: Exercise): string[] =>
+	[...idsOf(kin(pool, exercise)), exercise.id].toSorted();
+
 describe('kin', () => {
 	test('a parent lists its children', () => {
 		expect(idsOf(kin(pool, bench))).toEqual(['close-grip-bench', 'incline-bench']);
@@ -152,9 +155,6 @@ describe('kin', () => {
 	});
 
 	test('the same family whichever member is asked', () => {
-		const family = (exercise: Exercise): string[] =>
-			[...idsOf(kin(pool, exercise)), exercise.id].toSorted();
-
 		expect(family(incline)).toEqual(family(closeGrip));
 		expect(family(incline)).toEqual(family(bench));
 	});

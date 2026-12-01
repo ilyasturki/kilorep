@@ -200,7 +200,9 @@ export function moveExercise<E extends { id: string }>(
 			return false;
 		}
 
-		[entry.exercises[at], entry.exercises[to]] = [entry.exercises[to], entry.exercises[at]];
+		const moved = entry.exercises[at];
+		entry.exercises[at] = entry.exercises[to];
+		entry.exercises[to] = moved;
 
 		return true;
 	}
