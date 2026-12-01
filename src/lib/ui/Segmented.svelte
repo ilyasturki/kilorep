@@ -22,7 +22,7 @@
 <script lang="ts">
 	import { Toolbar } from 'bits-ui';
 
-	import { press } from '$lib/ui/press';
+	import { press } from '#lib/ui/press.ts';
 
 	// `Toolbar`, not `ToggleGroup`: a toggle item spreads `role="radio"` and swallows Enter,
 	// both of which break the real anchors this renders.

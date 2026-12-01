@@ -1,30 +1,30 @@
 <script lang="ts">
-	import { weightStep } from '$lib/domain/exercise';
-	import type { Arms, SetCursor } from '$lib/domain/workout';
-	import { loadUnitLabel, setFigures } from '$lib/exercises/label';
-	import Card from '$lib/styleguide/Card.svelte';
-	import Frame from '$lib/styleguide/Frame.svelte';
-	import Spec from '$lib/styleguide/Spec.svelte';
+	import { weightStep } from '#lib/domain/exercise.ts';
+	import type { Arms, SetCursor } from '#lib/domain/workout.ts';
+	import { loadUnitLabel, setFigures } from '#lib/exercises/label.ts';
+	import Card from '#lib/styleguide/Card.svelte';
+	import Frame from '#lib/styleguide/Frame.svelte';
+	import Spec from '#lib/styleguide/Spec.svelte';
 	import {
 		bench,
 		incline,
 		liveWorkout,
 		sessionHistory,
 		supersetWorkout
-	} from '$lib/styleguide/fixtures';
-	import Button from '$lib/ui/Button.svelte';
-	import { caption } from '$lib/styleguide/chrome';
-	import ActiveSet from '$lib/workout/ActiveSet.svelte';
-	import ArmsField from '$lib/workout/ArmsField.svelte';
-	import ExerciseBlock from '$lib/workout/ExerciseBlock.svelte';
-	import GripField from '$lib/workout/GripField.svelte';
-	import LiveLedger from '$lib/workout/LiveLedger.svelte';
-	import LiveTray from '$lib/workout/LiveTray.svelte';
-	import RestChip from '$lib/workout/RestChip.svelte';
-	import SwipeRow from '$lib/workout/SwipeRow.svelte';
-	import { entriesWithMeta } from '$lib/workout/groups';
-	import { restTimer } from '$lib/workout/rest.svelte';
-	import { catalogById } from '$lib/catalog';
+	} from '#lib/styleguide/fixtures.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { caption } from '#lib/styleguide/chrome.ts';
+	import ActiveSet from '#lib/workout/ActiveSet.svelte';
+	import ArmsField from '#lib/workout/ArmsField.svelte';
+	import ExerciseBlock from '#lib/workout/ExerciseBlock.svelte';
+	import GripField from '#lib/workout/GripField.svelte';
+	import LiveLedger from '#lib/workout/LiveLedger.svelte';
+	import LiveTray from '#lib/workout/LiveTray.svelte';
+	import RestChip from '#lib/workout/RestChip.svelte';
+	import SwipeRow from '#lib/workout/SwipeRow.svelte';
+	import { entriesWithMeta } from '#lib/workout/groups.ts';
+	import { restTimer } from '#lib/workout/rest.svelte.ts';
+	import { catalogById } from '#lib/catalog.ts';
 
 	type Props = { onoptions: (anchor: HTMLElement) => void };
 

@@ -31,7 +31,7 @@
 <script lang="ts">
 	import type { ClassValue } from 'svelte/elements';
 
-	import { illustrationFor } from '$lib/exercises/illustration';
+	import { illustrationFor } from '#lib/exercises/illustration.ts';
 
 	type Props = { id: string; name: string; grip?: string | null; class?: ClassValue };
 

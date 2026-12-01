@@ -1,8 +1,8 @@
 import { App } from '@capacitor/app';
 import { goto } from '$app/navigation';
 
-import { remove } from '$lib/app/capacitor';
-import { shortcutRoute } from '$lib/app/shortcuts';
+import { remove } from '#lib/app/capacitor.ts';
+import { shortcutRoute } from '#lib/app/shortcuts.ts';
 
 let pending: string | null = null;
 

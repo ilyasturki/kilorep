@@ -1,6 +1,6 @@
-import { lastDoneByTemplate } from '$lib/domain/rotation';
-import { getStore } from '$lib/store/store';
-import { RECORDS_DEP } from '$lib/sync/client';
+import { lastDoneByTemplate } from '#lib/domain/rotation.ts';
+import { getStore } from '#lib/store/store.ts';
+import { RECORDS_DEP } from '#lib/sync/client.ts';
 
 import type { PageLoad } from './$types';
 

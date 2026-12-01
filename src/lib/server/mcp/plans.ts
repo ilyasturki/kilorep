@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/server';
 
-import type { Template, TemplateMark } from '$lib/domain/template';
-import { isArchived, isBlank, ranksFor, startable, templateRank } from '$lib/domain/template';
-import { nextUp } from '$lib/domain/rotation';
+import type { Template, TemplateMark } from '#lib/domain/template.ts';
+import { isArchived, isBlank, ranksFor, startable, templateRank } from '#lib/domain/template.ts';
+import { nextUp } from '#lib/domain/rotation.ts';
 
 import type { Tools } from './context.ts';
 import { VERSION, failed, iso, refused, reply } from './format.ts';

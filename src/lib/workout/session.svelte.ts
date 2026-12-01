@@ -1,4 +1,4 @@
-import { settleGrip } from '$lib/domain/grip';
+import { settleGrip } from '#lib/domain/grip.ts';
 import {
 	addExercise as insertExercise,
 	addRound as appendRound,
@@ -28,11 +28,11 @@ import {
 	splitEntry,
 	supersetWith,
 	untouched
-} from '$lib/domain/workout';
-import type { Arms, History, SetType, SwapMode, Workout } from '$lib/domain/workout';
-import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-import type { Pick } from '$lib/exercises/picker';
-import type { LastGrips } from '$lib/store/derive';
+} from '#lib/domain/workout.ts';
+import type { Arms, History, SetType, SwapMode, Workout } from '#lib/domain/workout.ts';
+import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+import type { Pick } from '#lib/exercises/picker.ts';
+import type { LastGrips } from '#lib/store/derive.ts';
 
 export type Resume = {
 	workout: Workout;

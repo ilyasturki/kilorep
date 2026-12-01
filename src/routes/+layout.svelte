@@ -2,13 +2,13 @@
 	import '../app.css';
 	import { Tooltip } from 'bits-ui';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import { loadAnalytics } from '$lib/app/analytics';
-	import { shortcutsReady, wireShortcuts } from '$lib/app/launcher';
-	import favicon from '$lib/assets/favicon.svg';
-	import { closesOverlay } from '$lib/nav/go';
-	import { syncSystemBack, wireHardwareBack } from '$lib/nav/hardware-back';
-	import { recordEntry } from '$lib/nav/stack.svelte';
-	import { wireNativeFeel } from '$lib/ui/native';
+	import { loadAnalytics } from '#lib/app/analytics.ts';
+	import { shortcutsReady, wireShortcuts } from '#lib/app/launcher.ts';
+	import favicon from '#lib/assets/favicon.svg';
+	import { closesOverlay } from '#lib/nav/go.ts';
+	import { syncSystemBack, wireHardwareBack } from '#lib/nav/hardware-back.ts';
+	import { recordEntry } from '#lib/nav/stack.svelte.ts';
+	import { wireNativeFeel } from '#lib/ui/native.ts';
 
 	let { children } = $props();
 
@@ -18,7 +18,11 @@
 	$effect(() => loadAnalytics());
 
 	beforeNavigate((navigation) => {
-		if (closesOverlay(navigation.type, navigation.delta ?? null)) {
+		if (navigation.shallow && navigation.type === 'goto') {
+			return;
+		}
+
+		if (closesOverlay(navigation.type, navigation.type === 'popstate' ? navigation.delta : null)) {
 			navigation.cancel();
 		}
 	});
@@ -28,6 +32,10 @@
 	// first of these is also the moment a launcher shortcut can finally be honoured — a cold
 	// start from one arrives before the router exists to send anywhere.
 	afterNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') {
+			return;
+		}
+
 		recordEntry(navigation.type);
 		syncSystemBack();
 		shortcutsReady();

@@ -1,4 +1,4 @@
-import { EASE_SMALL, smallMs } from '$lib/ui/motion';
+import { EASE_SMALL, smallMs } from '#lib/ui/motion.ts';
 
 type Pending = {
 	node: HTMLElement;

@@ -1,9 +1,9 @@
-import { DAY_MS, countedDays, midnightsBetween } from '$lib/format/when';
-import { dateFormat } from '$lib/format/locale';
-import type { Exercise } from '$lib/domain/exercise';
-import type { Template } from '$lib/domain/template';
-import type { Workout } from '$lib/domain/workout';
-import { exercisesLabel, setsLabel, templateTitle } from '$lib/templates/plan';
+import { DAY_MS, countedDays, midnightsBetween } from '#lib/format/when.ts';
+import { dateFormat } from '#lib/format/locale.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import type { Template } from '#lib/domain/template.ts';
+import type { Workout } from '#lib/domain/workout.ts';
+import { exercisesLabel, setsLabel, templateTitle } from '#lib/templates/plan.ts';
 
 export function workoutTitle(
 	workout: Workout,

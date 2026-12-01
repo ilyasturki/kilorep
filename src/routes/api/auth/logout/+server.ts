@@ -1,7 +1,7 @@
-import { revokeToken } from '$lib/server/auth/accounts';
-import { SESSION_COOKIE } from '$lib/server/auth/session';
-import { getDatabase } from '$lib/server/db/client';
-import { requireCredential } from '$lib/server/http/guards';
+import { revokeToken } from '#lib/server/auth/accounts.ts';
+import { SESSION_COOKIE } from '#lib/server/auth/session.ts';
+import { getDatabase } from '#lib/server/db/client.ts';
+import { requireCredential } from '#lib/server/http/guards.ts';
 
 import type { RequestHandler } from './$types';
 

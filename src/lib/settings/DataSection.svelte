@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { dateFormat } from '$lib/format/locale';
-	import { invalidateAll } from '$app/navigation';
+	import { dateFormat } from '#lib/format/locale.ts';
+	import { refreshAll } from '$app/navigation';
 
-	import { REFUSALS, backupName, backupOf, readBackup } from '$lib/data/backup';
-	import type { BackupSummary } from '$lib/data/backup';
-	import { bodyweightCsv, csvNames, setsCsv } from '$lib/data/csv';
-	import { deliver } from '$lib/data/deliver';
-	import Section from '$lib/settings/Section.svelte';
-	import { getStore } from '$lib/store/store';
-	import type { ImportOutcome, StoreContents } from '$lib/store/store';
-	import { syncSoon } from '$lib/sync/client';
-	import Button from '$lib/ui/Button.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import { activeWorkout } from '$lib/workout/active.svelte';
+	import { REFUSALS, backupName, backupOf, readBackup } from '#lib/data/backup.ts';
+	import type { BackupSummary } from '#lib/data/backup.ts';
+	import { bodyweightCsv, csvNames, setsCsv } from '#lib/data/csv.ts';
+	import { deliver } from '#lib/data/deliver.ts';
+	import Section from '#lib/settings/Section.svelte';
+	import { getStore } from '#lib/store/store.ts';
+	import type { ImportOutcome, StoreContents } from '#lib/store/store.ts';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import { activeWorkout } from '#lib/workout/active.svelte.ts';
 
 	let { userId }: { userId: string | null } = $props();
 
@@ -181,7 +181,7 @@
 
 			done = outcomeLine(outcome);
 
-			await invalidateAll();
+			await refreshAll();
 
 			if (userId !== null && outcome.written > 0) {
 				syncSoon(userId);

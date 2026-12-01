@@ -1,11 +1,11 @@
-import { catalog } from '$lib/catalog';
-import type { Catalog, CustomDraft } from '$lib/domain/custom';
-import { isCustomRecord, newCustomId, withCustoms } from '$lib/domain/custom';
-import type { Exercise } from '$lib/domain/exercise';
-import type { Store } from '$lib/store/store';
-import { getStore } from '$lib/store/store';
-import { onPulled, syncSoon } from '$lib/sync/client';
-import type { WireRecord } from '$lib/sync/protocol';
+import { catalog } from '#lib/catalog.ts';
+import type { Catalog, CustomDraft } from '#lib/domain/custom.ts';
+import { isCustomRecord, newCustomId, withCustoms } from '#lib/domain/custom.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import type { Store } from '#lib/store/store.ts';
+import { getStore } from '#lib/store/store.ts';
+import { onPulled, syncSoon } from '#lib/sync/client.ts';
+import type { WireRecord } from '#lib/sync/protocol.ts';
 
 class CatalogHolder {
 	public current: Catalog = $state.raw(withCustoms(catalog, []));

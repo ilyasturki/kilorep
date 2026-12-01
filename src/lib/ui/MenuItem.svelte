@@ -12,8 +12,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { DropdownMenu } from 'bits-ui';
-	import Button from '$lib/ui/Button.svelte';
-	import { coarsePointer } from '$lib/ui/pointer';
+	import Button from '#lib/ui/Button.svelte';
+	import { coarsePointer } from '#lib/ui/pointer.ts';
 
 	type Props = {
 		destructive?: boolean;

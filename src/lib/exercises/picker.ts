@@ -1,9 +1,9 @@
-import type { Equipment, Exercise, Muscle } from '$lib/domain/exercise';
-import { settleGrip } from '$lib/domain/grip';
-import { normalize, searchExercises } from '$lib/domain/search';
-import { GRIP_ALIASES } from '$lib/exercises/aliases';
-import { sections } from '$lib/exercises/browse';
-import type { Family } from '$lib/exercises/browse';
+import type { Equipment, Exercise, Muscle } from '#lib/domain/exercise.ts';
+import { settleGrip } from '#lib/domain/grip.ts';
+import { normalize, searchExercises } from '#lib/domain/search.ts';
+import { GRIP_ALIASES } from '#lib/exercises/aliases.ts';
+import { sections } from '#lib/exercises/browse.ts';
+import type { Family } from '#lib/exercises/browse.ts';
 
 export type PickerFilters = {
 	query: string;

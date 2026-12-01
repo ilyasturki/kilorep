@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { card, caption } from '$lib/styleguide/chrome';
+	import { card, caption } from '#lib/styleguide/chrome.ts';
 
 	type Props = {
 		/** The component's own name, spelled the way it is imported. */

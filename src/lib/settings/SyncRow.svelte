@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { syncedWhen } from '$lib/format/when';
-	import { getStore } from '$lib/store/store';
-	import { readSyncState, syncPromptly } from '$lib/sync/client';
-	import { syncState } from '$lib/settings/sync.svelte';
-	import type { SyncStall } from '$lib/sync/status';
-	import { healsItself } from '$lib/sync/status';
-	import ListRow from '$lib/ui/ListRow.svelte';
+	import { syncedWhen } from '#lib/format/when.ts';
+	import { getStore } from '#lib/store/store.ts';
+	import { readSyncState, syncPromptly } from '#lib/sync/client.ts';
+	import { syncState } from '#lib/settings/sync.svelte.ts';
+	import type { SyncStall } from '#lib/sync/status.ts';
+	import { healsItself } from '#lib/sync/status.ts';
+	import ListRow from '#lib/ui/ListRow.svelte';
 
 	type Props = {
 		// The signed-in account, when the session probe reached the server.

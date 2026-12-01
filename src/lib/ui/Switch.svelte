@@ -2,7 +2,7 @@
 	import type { ClassValue } from 'svelte/elements';
 	import { Switch } from 'bits-ui';
 
-	import { press } from '$lib/ui/press';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		label: string;

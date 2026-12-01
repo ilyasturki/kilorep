@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 
-	import Button from '$lib/ui/Button.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import Textarea from '$lib/ui/Textarea.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import Textarea from '#lib/ui/Textarea.svelte';
 
 	type Props = {
 		open?: boolean;

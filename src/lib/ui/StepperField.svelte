@@ -1,6 +1,12 @@
 <script lang="ts" module>
-	import { decimal } from '$lib/format/locale';
-	import { isEntryDraft, isWholeDraft, parseEntry, parseWhole, settle } from '$lib/domain/workout';
+	import { decimal } from '#lib/format/locale.ts';
+	import {
+		isEntryDraft,
+		isWholeDraft,
+		parseEntry,
+		parseWhole,
+		settle
+	} from '#lib/domain/workout.ts';
 
 	/**
 	 * How far one tap on an arm travels: a number where the ladder is uniform, a function
@@ -42,10 +48,10 @@
 
 <script lang="ts">
 	import type { ClassValue } from 'svelte/elements';
-	import { tapHold } from '$lib/ui/feedback';
-	import { coarsePointer } from '$lib/ui/pointer';
-	import { press } from '$lib/ui/press';
-	import Ruler from '$lib/ui/Ruler.svelte';
+	import { tapHold } from '#lib/ui/feedback.ts';
+	import { coarsePointer } from '#lib/ui/pointer.ts';
+	import { press } from '#lib/ui/press.ts';
+	import Ruler from '#lib/ui/Ruler.svelte';
 
 	type Props = {
 		value: number | null;

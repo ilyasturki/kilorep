@@ -5,8 +5,8 @@
 	import { goto, invalidate } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { applyDrift } from '$lib/domain/drift';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { applyDrift } from '#lib/domain/drift.ts';
 	import {
 		addExercise,
 		drawableMark,
@@ -27,49 +27,49 @@
 		splitEntry,
 		startFrom,
 		supersetWith
-	} from '$lib/domain/template';
-	import { firstUncompleted } from '$lib/domain/workout';
-	import type { Pick } from '$lib/exercises/picker';
-	import { fillAppBar } from '$lib/nav/bar.svelte';
-	import { barIcon } from '$lib/nav/chrome';
-	import { addressOf } from '$lib/nav/entries';
-	import { leave } from '$lib/nav/go';
-	import { restSettings } from '$lib/settings/rest.svelte';
-	import { syncSoon } from '$lib/sync/client';
-	import MarkPickerSheet from '$lib/templates/MarkPickerSheet.svelte';
+	} from '#lib/domain/template.ts';
+	import { firstUncompleted } from '#lib/domain/workout.ts';
+	import type { Pick } from '#lib/exercises/picker.ts';
+	import { fillAppBar } from '#lib/nav/bar.svelte.ts';
+	import { barIcon } from '#lib/nav/chrome.ts';
+	import { addressOf } from '#lib/nav/entries.ts';
+	import { leave } from '#lib/nav/go.ts';
+	import { restSettings } from '#lib/settings/rest.svelte.ts';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import MarkPickerSheet from '#lib/templates/MarkPickerSheet.svelte';
 	import {
 		entryRest,
 		plannedEntries,
 		planDefaultRest,
 		planMeta,
 		roundsLabel
-	} from '$lib/templates/plan';
-	import type { Planned } from '$lib/templates/plan';
-	import PlanCard from '$lib/templates/PlanCard.svelte';
-	import PlanLedger from '$lib/templates/PlanLedger.svelte';
-	import PlanOffer from '$lib/templates/PlanOffer.svelte';
-	import PlanOptionsMenu from '$lib/templates/PlanOptionsMenu.svelte';
-	import PlanRestField from '$lib/templates/PlanRestField.svelte';
-	import TemplateMark from '$lib/templates/TemplateMark.svelte';
-	import { activeWorkout, SESSION_DEP } from '$lib/workout/active.svelte';
-	import ExercisePickerSheet from '$lib/workout/ExercisePickerSheet.svelte';
-	import { entryOf, legLetter, legOf, shelfOf } from '$lib/workout/groups';
-	import AddRow from '$lib/ui/AddRow.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import { DragOrder, SETTLE } from '$lib/ui/dragOrder.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import TipButton from '$lib/ui/TipButton.svelte';
-	import { deskViewport } from '$lib/ui/viewport';
-	import Archive from '$lib/ui/icons/Archive.svelte';
-	import ArrowCounterClockwise from '$lib/ui/icons/ArrowCounterClockwise.svelte';
-	import ArrowsMerge from '$lib/ui/icons/ArrowsMerge.svelte';
-	import ClockCounterClockwise from '$lib/ui/icons/ClockCounterClockwise.svelte';
-	import DotsSixVertical from '$lib/ui/icons/DotsSixVertical.svelte';
-	import Plus from '$lib/ui/icons/Plus.svelte';
-	import Stack from '$lib/ui/icons/Stack.svelte';
-	import StackPlus from '$lib/ui/icons/StackPlus.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
+	} from '#lib/templates/plan.ts';
+	import type { Planned } from '#lib/templates/plan.ts';
+	import PlanCard from '#lib/templates/PlanCard.svelte';
+	import PlanLedger from '#lib/templates/PlanLedger.svelte';
+	import PlanOffer from '#lib/templates/PlanOffer.svelte';
+	import PlanOptionsMenu from '#lib/templates/PlanOptionsMenu.svelte';
+	import PlanRestField from '#lib/templates/PlanRestField.svelte';
+	import TemplateMark from '#lib/templates/TemplateMark.svelte';
+	import { activeWorkout, SESSION_DEP } from '#lib/workout/active.svelte.ts';
+	import ExercisePickerSheet from '#lib/workout/ExercisePickerSheet.svelte';
+	import { entryOf, legLetter, legOf, shelfOf } from '#lib/workout/groups.ts';
+	import AddRow from '#lib/ui/AddRow.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import { DragOrder, SETTLE } from '#lib/ui/dragOrder.svelte.ts';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import TipButton from '#lib/ui/TipButton.svelte';
+	import { deskViewport } from '#lib/ui/viewport.ts';
+	import Archive from '#lib/ui/icons/Archive.svelte';
+	import ArrowCounterClockwise from '#lib/ui/icons/ArrowCounterClockwise.svelte';
+	import ArrowsMerge from '#lib/ui/icons/ArrowsMerge.svelte';
+	import ClockCounterClockwise from '#lib/ui/icons/ClockCounterClockwise.svelte';
+	import DotsSixVertical from '#lib/ui/icons/DotsSixVertical.svelte';
+	import Plus from '#lib/ui/icons/Plus.svelte';
+	import Stack from '#lib/ui/icons/Stack.svelte';
+	import StackPlus from '#lib/ui/icons/StackPlus.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
 
 	import type { PageProps } from './$types';
 

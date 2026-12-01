@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { session } from '$lib/api/auth';
-	import { AFTER_LOGIN } from '$lib/api/redirect';
-	import favicon from '$lib/assets/favicon.svg';
-	import Button from '$lib/ui/Button.svelte';
+	import { session } from '#lib/api/auth.ts';
+	import { AFTER_LOGIN } from '#lib/api/redirect.ts';
+	import favicon from '#lib/assets/favicon.svg';
+	import Button from '#lib/ui/Button.svelte';
 
 	const pillars = [
 		{
@@ -37,7 +37,7 @@
 			return;
 		}
 
-		await goto(AFTER_LOGIN, { replaceState: true });
+		await goto(AFTER_LOGIN, { replace: true });
 	});
 </script>
 

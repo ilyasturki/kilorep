@@ -1,10 +1,10 @@
-import type { Exercise, LoadMode } from '$lib/domain/exercise';
-import { bodyweightShareOf, setLabel as plainSetLabel } from '$lib/domain/load';
-import type { PastSession } from '$lib/domain/stats';
-import { bestSet } from '$lib/domain/stats';
-import type { PerformedSet } from '$lib/domain/workout';
-import { decimal } from '$lib/format/locale';
-import { formatSince } from '$lib/history/label';
+import type { Exercise, LoadMode } from '#lib/domain/exercise.ts';
+import { bodyweightShareOf, setLabel as plainSetLabel } from '#lib/domain/load.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import { bestSet } from '#lib/domain/stats.ts';
+import type { PerformedSet } from '#lib/domain/workout.ts';
+import { decimal } from '#lib/format/locale.ts';
+import { formatSince } from '#lib/history/label.ts';
 
 const LOAD_MODE_NOTES: Record<LoadMode, string> = {
 	total: '',

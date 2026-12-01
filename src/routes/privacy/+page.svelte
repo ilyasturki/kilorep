@@ -1,5 +1,5 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.svg';
 
 	const contact = 'me@ilyasturki.com';
 	const link = 'underline decoration-2 underline-offset-2 text-ink';

@@ -217,7 +217,7 @@
 		},
 		{
 			// The root layout is the one file that owns the global stylesheet, and
-			// `src/app.css` sits above `src/routes/` by SvelteKit's layout. `$lib` cannot
+			// `src/app.css` sits above `src/routes/` by SvelteKit's layout. `#lib` cannot
 			// reach it and moving the file would break the framework contract, so the
 			// relative parent import is correct here and nowhere else.
 			"files": ["src/routes/+layout.svelte"],
@@ -247,7 +247,7 @@
 		},
 		{
 			// The server. Node by definition — it is the one place in this repo that is
-			// never bundled for a browser or a WebView, and `$lib/server` is a boundary
+			// never bundled for a browser or a WebView, and `#lib/server` is a boundary
 			// SvelteKit enforces at build time.
 			"files": ["src/lib/server/**", "src/hooks.server.ts", "scripts/**"],
 			"env": { "node": true, "browser": false },
@@ -327,7 +327,7 @@
 		{
 			// The one test tree outside `src/`, because its subject is: `scripts/seed/`
 			// is dev tooling, reached by `node scripts/…` and by nothing the app bundles,
-			// so it has no `$lib` alias and gets none — an alias into it is an invitation
+			// so it has no `#lib` import and gets none — an alias into it is an invitation
 			// to import seed data from a screen. That leaves the parent-relative import
 			// the only way in, and the rule's three suggestions all make it worse: moving
 			// the file puts a test in the script tree, injecting the dependency means the

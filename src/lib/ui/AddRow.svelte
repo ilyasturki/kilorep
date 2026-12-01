@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 
-	import Plus from '$lib/ui/icons/Plus.svelte';
-	import { press } from '$lib/ui/press';
+	import Plus from '#lib/ui/icons/Plus.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Mark = Component<{ size?: number; class?: string }>;
 

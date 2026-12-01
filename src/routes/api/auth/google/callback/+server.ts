@@ -1,17 +1,17 @@
 import { redirect } from '@sveltejs/kit';
 
-import { resolveGoogleIdentity } from '$lib/server/auth/accounts';
-import { issueCode } from '$lib/server/auth/device-codes';
-import type { IdentityProblem } from '$lib/server/auth/google';
-import { callbackUri, exchangeCode } from '$lib/server/auth/google';
-import { takeHandshake } from '$lib/server/auth/handshake';
-import { SESSION_COOKIE, sessionCookieOptions, startWebSession } from '$lib/server/auth/session';
-import { registrationOpen } from '$lib/server/config';
-import { getDatabase } from '$lib/server/db/client';
-import { requireGoogleClient } from '$lib/server/http/guards';
-import { notify } from '$lib/server/notify';
-import { DEVICE_REDIRECT } from '$lib/api/routes';
-import { resolveRedirect } from '$lib/api/redirect';
+import { resolveGoogleIdentity } from '#lib/server/auth/accounts.ts';
+import { issueCode } from '#lib/server/auth/device-codes.ts';
+import type { IdentityProblem } from '#lib/server/auth/google.ts';
+import { callbackUri, exchangeCode } from '#lib/server/auth/google.ts';
+import { takeHandshake } from '#lib/server/auth/handshake.ts';
+import { SESSION_COOKIE, sessionCookieOptions, startWebSession } from '#lib/server/auth/session.ts';
+import { registrationOpen } from '#lib/server/config.ts';
+import { getDatabase } from '#lib/server/db/client.ts';
+import { requireGoogleClient } from '#lib/server/http/guards.ts';
+import { notify } from '#lib/server/notify.ts';
+import { DEVICE_REDIRECT } from '#lib/api/routes.ts';
+import { resolveRedirect } from '#lib/api/redirect.ts';
 
 import type { RequestHandler } from './$types';
 
@@ -23,7 +23,7 @@ function refusalTo(origin: string, device: boolean): (message: string) => never 
 			redirect(303, base);
 		}
 
-		redirect(303, `${base}?error=${encodeURIComponent(message)}`);
+		redirect(303, `${base}?error=${encodeURIComponent(message)}`, { external: [DEVICE_REDIRECT] });
 	};
 }
 
@@ -91,7 +91,9 @@ export const GET: RequestHandler = async ({ url, cookies, locals }) => {
 	if (challenge !== undefined) {
 		const issued = issueCode(db, resolution.user.id, challenge);
 
-		redirect(303, `${DEVICE_REDIRECT}?code=${encodeURIComponent(issued)}`);
+		redirect(303, `${DEVICE_REDIRECT}?code=${encodeURIComponent(issued)}`, {
+			external: [DEVICE_REDIRECT]
+		});
 	}
 
 	const { token } = startWebSession(db, resolution.user.id, locals.credential);

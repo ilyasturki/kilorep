@@ -1,18 +1,18 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { cancelRestEnd, scheduleRestEnd } from '$lib/notify/rest';
-import type { RestState } from '$lib/store/store';
-import { tapAlarm } from '$lib/ui/feedback';
+import { cancelRestEnd, scheduleRestEnd } from '#lib/notify/rest.ts';
+import type { RestState } from '#lib/store/store.ts';
+import { tapAlarm } from '#lib/ui/feedback.ts';
 
 import { restTimer } from './rest.svelte.ts';
 
 const saveRest = vi.hoisted(() => vi.fn<(state: RestState) => Promise<void>>());
 
-vi.mock('$lib/store/store', () => ({ getStore: vi.fn().mockResolvedValue({ saveRest }) }));
+vi.mock('#lib/store/store.ts', () => ({ getStore: vi.fn().mockResolvedValue({ saveRest }) }));
 
-vi.mock('$lib/notify/rest', () => ({ scheduleRestEnd: vi.fn(), cancelRestEnd: vi.fn() }));
+vi.mock('#lib/notify/rest.ts', () => ({ scheduleRestEnd: vi.fn(), cancelRestEnd: vi.fn() }));
 
-vi.mock('$lib/ui/feedback', () => ({ tapAlarm: vi.fn() }));
+vi.mock('#lib/ui/feedback.ts', () => ({ tapAlarm: vi.fn() }));
 
 const BENCH = { exerciseId: 'bench-press', seconds: 120, name: 'Bench Press' };
 

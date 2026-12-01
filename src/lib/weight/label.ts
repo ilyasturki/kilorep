@@ -1,7 +1,7 @@
-import { daysBetween } from '$lib/domain/bodyweight';
-import type { RangeStats } from '$lib/domain/bodyweight';
-import { dateFormat, numberFormat } from '$lib/format/locale';
-import { countedDays } from '$lib/format/when';
+import { daysBetween } from '#lib/domain/bodyweight.ts';
+import type { RangeStats } from '#lib/domain/bodyweight.ts';
+import { dateFormat, numberFormat } from '#lib/format/locale.ts';
+import { countedDays } from '#lib/format/when.ts';
 
 // UTC throughout: `Date.parse` reads a date-only string as UTC midnight, so a
 // local-time format would print the day before in negative-offset zones.

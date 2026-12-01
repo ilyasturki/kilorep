@@ -1,4 +1,4 @@
-import { easeMedium, mediumMs } from '$lib/ui/motion';
+import { easeMedium, mediumMs } from '#lib/ui/motion.ts';
 
 export function scrollParent(node: HTMLElement): HTMLElement {
 	let current: HTMLElement | null = node;

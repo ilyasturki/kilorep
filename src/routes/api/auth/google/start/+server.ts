@@ -1,9 +1,14 @@
 import { redirect } from '@sveltejs/kit';
 
-import { authorizationUrl, callbackUri, newSecret } from '$lib/server/auth/google';
-import { setHandshake } from '$lib/server/auth/handshake';
-import { requireGoogleClient } from '$lib/server/http/guards';
-import { resolveRedirect } from '$lib/api/redirect';
+import {
+	AUTHORIZATION_ORIGIN,
+	authorizationUrl,
+	callbackUri,
+	newSecret
+} from '#lib/server/auth/google.ts';
+import { setHandshake } from '#lib/server/auth/handshake.ts';
+import { requireGoogleClient } from '#lib/server/http/guards.ts';
+import { resolveRedirect } from '#lib/api/redirect.ts';
 
 import type { RequestHandler } from './$types';
 
@@ -27,6 +32,7 @@ export const GET: RequestHandler = ({ url, cookies }) => {
 			redirectUri: callbackUri(url.origin),
 			state,
 			verifier
-		})
+		}),
+		{ external: [AUTHORIZATION_ORIGIN] }
 	);
 };

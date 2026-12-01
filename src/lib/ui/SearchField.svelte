@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { ClassValue, HTMLInputAttributes } from 'svelte/elements';
-	import MagnifyingGlass from '$lib/ui/icons/MagnifyingGlass.svelte';
-	import { press } from '$lib/ui/press';
+	import MagnifyingGlass from '#lib/ui/icons/MagnifyingGlass.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = Omit<HTMLInputAttributes, 'value' | 'class' | 'type'> & {
 		label: string;

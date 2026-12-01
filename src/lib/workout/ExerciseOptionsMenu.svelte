@@ -1,23 +1,23 @@
 <script lang="ts">
-	import { hasGrips, settleGrip } from '$lib/domain/grip';
-	import { exerciseHref } from '$lib/exercises/link';
-	import type { Group } from '$lib/workout/groups';
-	import GripField from '$lib/workout/GripField.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import ArrowFatDown from '$lib/ui/icons/ArrowFatDown.svelte';
-	import ArrowFatUp from '$lib/ui/icons/ArrowFatUp.svelte';
-	import ArrowElbowDownRight from '$lib/ui/icons/ArrowElbowDownRight.svelte';
-	import ArrowsDownUp from '$lib/ui/icons/ArrowsDownUp.svelte';
-	import ArrowsLeftRight from '$lib/ui/icons/ArrowsLeftRight.svelte';
-	import ArrowsMerge from '$lib/ui/icons/ArrowsMerge.svelte';
-	import ArrowsSplit from '$lib/ui/icons/ArrowsSplit.svelte';
-	import Eye from '$lib/ui/icons/Eye.svelte';
-	import Fire from '$lib/ui/icons/Fire.svelte';
-	import Pencil from '$lib/ui/icons/Pencil.svelte';
-	import RowsPlusBottom from '$lib/ui/icons/RowsPlusBottom.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
+	import { hasGrips, settleGrip } from '#lib/domain/grip.ts';
+	import { exerciseHref } from '#lib/exercises/link.ts';
+	import type { Group } from '#lib/workout/groups.ts';
+	import GripField from '#lib/workout/GripField.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import ArrowFatDown from '#lib/ui/icons/ArrowFatDown.svelte';
+	import ArrowFatUp from '#lib/ui/icons/ArrowFatUp.svelte';
+	import ArrowElbowDownRight from '#lib/ui/icons/ArrowElbowDownRight.svelte';
+	import ArrowsDownUp from '#lib/ui/icons/ArrowsDownUp.svelte';
+	import ArrowsLeftRight from '#lib/ui/icons/ArrowsLeftRight.svelte';
+	import ArrowsMerge from '#lib/ui/icons/ArrowsMerge.svelte';
+	import ArrowsSplit from '#lib/ui/icons/ArrowsSplit.svelte';
+	import Eye from '#lib/ui/icons/Eye.svelte';
+	import Fire from '#lib/ui/icons/Fire.svelte';
+	import Pencil from '#lib/ui/icons/Pencil.svelte';
+	import RowsPlusBottom from '#lib/ui/icons/RowsPlusBottom.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
 
 	type Props = {
 		open?: boolean;

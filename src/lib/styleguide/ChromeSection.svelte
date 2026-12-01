@@ -1,22 +1,22 @@
 <script lang="ts">
-	import AppBar from '$lib/nav/AppBar.svelte';
-	import BackLink from '$lib/nav/BackLink.svelte';
-	import { createAppBarSlot } from '$lib/nav/bar.svelte';
-	import { barIcon } from '$lib/nav/chrome';
-	import Section from '$lib/settings/Section.svelte';
-	import RestDurationField from '$lib/settings/RestDurationField.svelte';
-	import Card from '$lib/styleguide/Card.svelte';
-	import Frame from '$lib/styleguide/Frame.svelte';
-	import Spec from '$lib/styleguide/Spec.svelte';
-	import { caption, chromeButton } from '$lib/styleguide/chrome';
-	import Badge from '$lib/ui/Badge.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import MiniStepper from '$lib/ui/MiniStepper.svelte';
-	import Switch from '$lib/ui/Switch.svelte';
-	import TipButton from '$lib/ui/TipButton.svelte';
-	import Archive from '$lib/ui/icons/Archive.svelte';
-	import More from '$lib/ui/icons/More.svelte';
+	import AppBar from '#lib/nav/AppBar.svelte';
+	import BackLink from '#lib/nav/BackLink.svelte';
+	import { createAppBarSlot } from '#lib/nav/bar.svelte.ts';
+	import { barIcon } from '#lib/nav/chrome.ts';
+	import Section from '#lib/settings/Section.svelte';
+	import RestDurationField from '#lib/settings/RestDurationField.svelte';
+	import Card from '#lib/styleguide/Card.svelte';
+	import Frame from '#lib/styleguide/Frame.svelte';
+	import Spec from '#lib/styleguide/Spec.svelte';
+	import { caption, chromeButton } from '#lib/styleguide/chrome.ts';
+	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import MiniStepper from '#lib/ui/MiniStepper.svelte';
+	import Switch from '#lib/ui/Switch.svelte';
+	import TipButton from '#lib/ui/TipButton.svelte';
+	import Archive from '#lib/ui/icons/Archive.svelte';
+	import More from '#lib/ui/icons/More.svelte';
 
 	// The bar reads its title out of context rather than a prop, so the sheet has to stand in
 	// for the layout that normally provides it.

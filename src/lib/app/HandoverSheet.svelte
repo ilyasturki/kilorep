@@ -1,7 +1,7 @@
 <script lang="ts">
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 
 	type Props = {
 		open?: boolean;

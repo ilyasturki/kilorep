@@ -1,6 +1,13 @@
-import { addressOf, behindOf, entriesAfter, HISTORY_INDEX, stepOf } from '$lib/nav/entries';
+import {
+	addressOf,
+	behindOf,
+	entriesAfter,
+	HISTORY_INDEX,
+	HISTORY_METADATA,
+	stepOf
+} from '#lib/nav/entries.ts';
 
-import type { EnterReason, Entries } from '$lib/nav/entries';
+import type { EnterReason, Entries } from '#lib/nav/entries.ts';
 
 const KEY = 'kilorep:entries';
 
@@ -41,11 +48,17 @@ function enterReason(): EnterReason {
 function indexNow(): number | null {
 	const state: unknown = history.state;
 
-	if (typeof state !== 'object' || state === null || !(HISTORY_INDEX in state)) {
+	if (typeof state !== 'object' || state === null || !(HISTORY_METADATA in state)) {
 		return null;
 	}
 
-	const index = state[HISTORY_INDEX];
+	const metadata: unknown = state[HISTORY_METADATA];
+
+	if (typeof metadata !== 'object' || metadata === null || !(HISTORY_INDEX in metadata)) {
+		return null;
+	}
+
+	const index = metadata[HISTORY_INDEX];
 
 	return typeof index === 'number' ? index : null;
 }
@@ -72,7 +85,7 @@ export function recordEntry(type: string): void {
 	stack.behind = behindOf(entries, index);
 }
 
-/** Re-reads the entry on screen after a shallow `replaceState` rewrote its address. */
+/** Re-reads the entry on screen after a shallow `goto` rewrote its address. */
 export function restamp(): void {
 	recordEntry('replace');
 }

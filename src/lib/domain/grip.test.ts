@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import type { Exercise } from '$lib/domain/exercise';
+import type { Exercise } from '#lib/domain/exercise.ts';
 import { gripLabel, hasGrips, historyKey, musclesOf, settleGrip } from './grip.ts';
 
 const pushdown: Exercise = {

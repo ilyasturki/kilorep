@@ -1,8 +1,8 @@
-import { bodyweightId, localDateOf } from '$lib/domain/bodyweight';
-import { CUSTOM_EXERCISE_PREFIX, CUSTOM_GRIP_PREFIX } from '$lib/domain/custom';
-import type { StoreContents } from '$lib/store/store';
-import type { RecordKind, WireRecord } from '$lib/sync/protocol';
-import { isShape, isWireRecord } from '$lib/sync/protocol';
+import { bodyweightId, localDateOf } from '#lib/domain/bodyweight.ts';
+import { CUSTOM_EXERCISE_PREFIX, CUSTOM_GRIP_PREFIX } from '#lib/domain/custom.ts';
+import type { StoreContents } from '#lib/store/store.ts';
+import type { RecordKind, WireRecord } from '#lib/sync/protocol.ts';
+import { isShape, isWireRecord } from '#lib/sync/protocol.ts';
 
 const BACKUP_KIND = 'kilorep-backup';
 

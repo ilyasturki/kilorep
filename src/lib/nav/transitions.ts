@@ -1,14 +1,14 @@
-import type { OnNavigate } from '@sveltejs/kit';
 import { tick } from 'svelte';
 import { prefersReducedMotion } from 'svelte/motion';
 import { onNavigate } from '$app/navigation';
 
-import { tabRoots } from '$lib/nav/bar.svelte';
-import { retreatingTo } from '$lib/nav/go';
-import { classifyMove } from '$lib/nav/move';
-import { coarsePointer } from '$lib/ui/pointer';
+import { tabRoots } from '#lib/nav/bar.svelte.ts';
+import { retreatingTo } from '#lib/nav/go.ts';
+import { classifyMove } from '#lib/nav/move.ts';
+import { coarsePointer } from '#lib/ui/pointer.ts';
 
-import type { Direction } from '$lib/nav/move';
+import type { OnNavigate } from '$app/navigation';
+import type { Direction } from '#lib/nav/move.ts';
 
 function outsideShell(pathname: string): boolean {
 	return pathname === '/' || pathname === '/login' || pathname.startsWith('/dev');
@@ -84,13 +84,18 @@ function navigationMove(navigation: OnNavigate): Direction | undefined {
 	return classifyMove({
 		from: a,
 		to: b,
-		delta: navigation.delta ?? (back ? -1 : undefined),
+		delta:
+			(navigation.type === 'popstate' ? navigation.delta : undefined) ?? (back ? -1 : undefined),
 		tabRoots: tabRoots()
 	});
 }
 
 export function slideNavigation(): void {
 	onNavigate(async (navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') {
+			return;
+		}
+
 		if (!slidingWanted()) {
 			return;
 		}

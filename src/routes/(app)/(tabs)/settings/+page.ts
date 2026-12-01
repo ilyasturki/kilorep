@@ -1,5 +1,5 @@
-import { googleEnabled, listTokens } from '$lib/api/auth';
-import { DEFAULT_SERVER, apiBase } from '$lib/api/client';
+import { googleEnabled, listTokens } from '#lib/api/auth.ts';
+import { DEFAULT_SERVER, apiBase } from '#lib/api/client.ts';
 
 import type { PageLoad } from './$types';
 

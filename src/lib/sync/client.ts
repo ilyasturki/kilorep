@@ -1,6 +1,6 @@
-import { ApiError, NO_SERVER, request } from '$lib/api/client';
-import type { Store } from '$lib/store/store';
-import { getStore } from '$lib/store/store';
+import { ApiError, NO_SERVER, request } from '#lib/api/client.ts';
+import type { Store } from '#lib/store/store.ts';
+import { getStore } from '#lib/store/store.ts';
 
 import type { SyncResponse, WireRecord } from './protocol.ts';
 import { MAX_PUSH } from './protocol.ts';

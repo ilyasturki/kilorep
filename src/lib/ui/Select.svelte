@@ -10,13 +10,13 @@
 	import type { ClassValue } from 'svelte/elements';
 	import { fade } from 'svelte/transition';
 	import { Select } from 'bits-ui';
-	import Field from '$lib/ui/Field.svelte';
-	import SheetHeader from '$lib/ui/SheetHeader.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import Check from '$lib/ui/icons/Check.svelte';
-	import { mediumMs } from '$lib/ui/motion';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import { wideViewport } from '$lib/ui/viewport';
+	import Field from '#lib/ui/Field.svelte';
+	import SheetHeader from '#lib/ui/SheetHeader.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import Check from '#lib/ui/icons/Check.svelte';
+	import { mediumMs } from '#lib/ui/motion.ts';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import { wideViewport } from '#lib/ui/viewport.ts';
 
 	type Props = {
 		label: string;

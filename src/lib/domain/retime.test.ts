@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { localDateOf } from '$lib/domain/bodyweight';
-import { lastedOf, momentOf, retime, timeOf } from '$lib/domain/retime';
-import type { Span } from '$lib/domain/retime';
+import { localDateOf } from '#lib/domain/bodyweight.ts';
+import { lastedOf, momentOf, retime, timeOf } from '#lib/domain/retime.ts';
+import type { Span } from '#lib/domain/retime.ts';
 
 const MINUTE = 60_000;
 

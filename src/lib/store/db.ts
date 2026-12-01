@@ -1,7 +1,7 @@
 import type { DBSchema, IDBPDatabase } from 'idb';
 import { openDB } from 'idb';
 
-import type { WireRecord } from '$lib/sync/protocol';
+import type { WireRecord } from '#lib/sync/protocol.ts';
 
 export type StoredRecord = WireRecord & { dirty: boolean };
 

@@ -1,7 +1,5 @@
-import { json } from '@sveltejs/kit';
-
-import { googleClient } from '$lib/server/config';
+import { googleClient } from '#lib/server/config.ts';
 
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = () => json({ enabled: googleClient() !== undefined });
+export const GET: RequestHandler = () => Response.json({ enabled: googleClient() !== undefined });

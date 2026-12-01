@@ -1,6 +1,6 @@
 import { ApiError, NO_SERVER, apiBase, request, setDeviceToken } from './client.ts';
 import { GOOGLE_ENABLED_PATH, GOOGLE_START_PATH } from './routes.ts';
-import { dateFormat } from '$lib/format/locale';
+import { dateFormat } from '#lib/format/locale.ts';
 
 export type Account = {
 	id: string;

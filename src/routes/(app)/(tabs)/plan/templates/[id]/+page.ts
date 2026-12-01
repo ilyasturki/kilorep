@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 
-import { blankTemplate } from '$lib/domain/template';
-import { getStore } from '$lib/store/store';
-import { offerStands } from '$lib/templates/offer';
+import { blankTemplate } from '#lib/domain/template.ts';
+import { getStore } from '#lib/store/store.ts';
+import { offerStands } from '#lib/templates/offer.ts';
 
 import type { PageLoad } from './$types';
 

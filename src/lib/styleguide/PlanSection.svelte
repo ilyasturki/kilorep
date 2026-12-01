@@ -1,25 +1,25 @@
 <script lang="ts">
-	import { catalogById } from '$lib/catalog';
+	import { catalogById } from '#lib/catalog.ts';
 	import {
 		moveEntry,
 		setEntryRest,
 		setExerciseReps,
 		setPlannedReps,
 		setSetCount
-	} from '$lib/domain/template';
-	import Card from '$lib/styleguide/Card.svelte';
-	import Frame from '$lib/styleguide/Frame.svelte';
-	import Spec from '$lib/styleguide/Spec.svelte';
-	import { caption } from '$lib/styleguide/chrome';
-	import { bench, driftedWorkout, marks, pushTemplate } from '$lib/styleguide/fixtures';
-	import PlanCard from '$lib/templates/PlanCard.svelte';
-	import PlanLedger from '$lib/templates/PlanLedger.svelte';
-	import PlanRestField from '$lib/templates/PlanRestField.svelte';
-	import PlanOffer from '$lib/templates/PlanOffer.svelte';
-	import TemplateMark from '$lib/templates/TemplateMark.svelte';
-	import { restSettings } from '$lib/settings/rest.svelte';
-	import { entryRest, plannedEntries, planDefaultRest } from '$lib/templates/plan';
-	import { legLetter } from '$lib/workout/groups';
+	} from '#lib/domain/template.ts';
+	import Card from '#lib/styleguide/Card.svelte';
+	import Frame from '#lib/styleguide/Frame.svelte';
+	import Spec from '#lib/styleguide/Spec.svelte';
+	import { caption } from '#lib/styleguide/chrome.ts';
+	import { bench, driftedWorkout, marks, pushTemplate } from '#lib/styleguide/fixtures.ts';
+	import PlanCard from '#lib/templates/PlanCard.svelte';
+	import PlanLedger from '#lib/templates/PlanLedger.svelte';
+	import PlanRestField from '#lib/templates/PlanRestField.svelte';
+	import PlanOffer from '#lib/templates/PlanOffer.svelte';
+	import TemplateMark from '#lib/templates/TemplateMark.svelte';
+	import { restSettings } from '#lib/settings/rest.svelte.ts';
+	import { entryRest, plannedEntries, planDefaultRest } from '#lib/templates/plan.ts';
+	import { legLetter } from '#lib/workout/groups.ts';
 
 	type Props = { onoptions: (anchor: HTMLElement) => void };
 

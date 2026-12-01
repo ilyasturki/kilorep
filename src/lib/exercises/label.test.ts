@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { bestLabel, ordinal, setFigures, setLabel } from '$lib/exercises/label';
+import { catalogById } from '#lib/catalog.ts';
+import { bestLabel, ordinal, setFigures, setLabel } from '#lib/exercises/label.ts';
 
 describe('setLabel', () => {
 	test('a loaded lift prints what was on the bar', () => {

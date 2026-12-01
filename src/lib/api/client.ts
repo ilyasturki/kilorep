@@ -166,7 +166,8 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
 
 	const headers = new Headers();
 
-	if (body !== undefined) {
+	// SvelteKit refuses a cross-origin mutation that carries no Content-Type, body or not.
+	if (body !== undefined || method !== 'GET') {
 		headers.set('content-type', 'application/json');
 	}
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { freshWorkout, history } from '$lib/domain/fixture';
+import { catalogById } from '#lib/catalog.ts';
+import { freshWorkout, history } from '#lib/domain/fixture.ts';
 import {
 	addExercise,
 	addExerciseTo,
@@ -44,7 +44,7 @@ import {
 	supersetWith,
 	tally,
 	untouched
-} from '$lib/domain/workout';
+} from '#lib/domain/workout.ts';
 import type {
 	History,
 	Prefill,
@@ -53,8 +53,8 @@ import type {
 	Workout,
 	WorkoutExercise,
 	WorkoutSet
-} from '$lib/domain/workout';
-import type { Exercise } from '$lib/domain/exercise';
+} from '#lib/domain/workout.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
 
 // The real entries, so the grip axis a hint is keyed by is the one the app would read.
 function metaOf(cursor: SetCursor): Exercise | undefined {

@@ -1,7 +1,7 @@
-import type { PlanChange, PlanSwap } from '$lib/domain/drift';
-import type { Exercise } from '$lib/domain/exercise';
-import { gripLabel } from '$lib/domain/grip';
-import type { Workout } from '$lib/domain/workout';
+import type { PlanChange, PlanSwap } from '#lib/domain/drift.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { gripLabel } from '#lib/domain/grip.ts';
+import type { Workout } from '#lib/domain/workout.ts';
 
 type Lookup = (exerciseId: string) => Exercise | undefined;
 

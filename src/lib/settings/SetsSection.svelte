@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { RestDefaultPreference } from '$lib/domain/preference';
-	import Section from '$lib/settings/Section.svelte';
-	import { exertionScale } from '$lib/settings/exertion.svelte';
-	import { restSettings } from '$lib/settings/rest.svelte';
-	import RestDurationField from '$lib/settings/RestDurationField.svelte';
-	import { getStore } from '$lib/store/store';
-	import { syncSoon } from '$lib/sync/client';
-	import Chip from '$lib/ui/Chip.svelte';
-	import ChipGroup from '$lib/ui/ChipGroup.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Switch from '$lib/ui/Switch.svelte';
+	import type { RestDefaultPreference } from '#lib/domain/preference.ts';
+	import Section from '#lib/settings/Section.svelte';
+	import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+	import { restSettings } from '#lib/settings/rest.svelte.ts';
+	import RestDurationField from '#lib/settings/RestDurationField.svelte';
+	import { getStore } from '#lib/store/store.ts';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import Chip from '#lib/ui/Chip.svelte';
+	import ChipGroup from '#lib/ui/ChipGroup.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Switch from '#lib/ui/Switch.svelte';
 
 	let { userId }: { userId: string | null } = $props();
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { kin, sections, similarTo } from '$lib/exercises/browse';
-import type { Equipment, Exercise, Muscle, Pattern } from '$lib/domain/exercise';
+import { kin, sections, similarTo } from '#lib/exercises/browse.ts';
+import type { Equipment, Exercise, Muscle, Pattern } from '#lib/domain/exercise.ts';
 
 function ex(
 	id: string,

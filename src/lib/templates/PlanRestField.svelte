@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { MAX_REST_SECONDS, restLabel } from '$lib/domain/rest';
-	import { restSettings } from '$lib/settings/rest.svelte';
-	import { steppedRest } from '$lib/templates/plan';
-	import type { PlanRest } from '$lib/templates/plan';
-	import { press } from '$lib/ui/press';
-	import ArrowCounterClockwise from '$lib/ui/icons/ArrowCounterClockwise.svelte';
-	import BellSlash from '$lib/ui/icons/BellSlash.svelte';
+	import { MAX_REST_SECONDS, restLabel } from '#lib/domain/rest.ts';
+	import { restSettings } from '#lib/settings/rest.svelte.ts';
+	import { steppedRest } from '#lib/templates/plan.ts';
+	import type { PlanRest } from '#lib/templates/plan.ts';
+	import { press } from '#lib/ui/press.ts';
+	import ArrowCounterClockwise from '#lib/ui/icons/ArrowCounterClockwise.svelte';
+	import BellSlash from '#lib/ui/icons/BellSlash.svelte';
 
 	type Props = {
 		rest: PlanRest;

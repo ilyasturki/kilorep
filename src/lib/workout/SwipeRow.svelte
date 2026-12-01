@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { decimal } from '$lib/format/locale';
-	import ArrowCounterClockwise from '$lib/ui/icons/ArrowCounterClockwise.svelte';
-	import Check from '$lib/ui/icons/Check.svelte';
-	import More from '$lib/ui/icons/More.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
-	import SetMark from '$lib/ui/SetMark.svelte';
-	import type { SetStatus } from '$lib/ui/SetMark.svelte';
-	import { tapTick } from '$lib/ui/feedback';
-	import { mediumMs } from '$lib/ui/motion';
-	import { coarsePointer } from '$lib/ui/pointer';
-	import { press, SLOP } from '$lib/ui/press';
+	import { decimal } from '#lib/format/locale.ts';
+	import ArrowCounterClockwise from '#lib/ui/icons/ArrowCounterClockwise.svelte';
+	import Check from '#lib/ui/icons/Check.svelte';
+	import More from '#lib/ui/icons/More.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
+	import SetMark from '#lib/ui/SetMark.svelte';
+	import type { SetStatus } from '#lib/ui/SetMark.svelte';
+	import { tapTick } from '#lib/ui/feedback.ts';
+	import { mediumMs } from '#lib/ui/motion.ts';
+	import { coarsePointer } from '#lib/ui/pointer.ts';
+	import { press, SLOP } from '#lib/ui/press.ts';
 
 	type Props = {
 		status: SetStatus;

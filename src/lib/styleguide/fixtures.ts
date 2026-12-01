@@ -1,17 +1,22 @@
 // One session, one plan and one lifter's numbers, so every app specimen on the sheet is
-// describing the same afternoon. Built on `$lib/domain/fixture` — the shape the tests already
+// describing the same afternoon. Built on `#lib/domain/fixture.ts` — the shape the tests already
 // agree on — rather than a second set of invented records that could drift from it.
 
-import { catalogById } from '$lib/catalog';
-import type { BodyweightEntry } from '$lib/domain/bodyweight';
-import { freshWorkout } from '$lib/domain/fixture';
-import type { PastSession } from '$lib/domain/stats';
-import { startFrom } from '$lib/domain/template';
-import type { Template, TemplateExercise, TemplateMark, TemplateSet } from '$lib/domain/template';
-import { commitSet, joinEntry } from '$lib/domain/workout';
-import type { Workout } from '$lib/domain/workout';
+import { catalogById } from '#lib/catalog.ts';
+import type { BodyweightEntry } from '#lib/domain/bodyweight.ts';
+import { freshWorkout } from '#lib/domain/fixture.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import { startFrom } from '#lib/domain/template.ts';
+import type {
+	Template,
+	TemplateExercise,
+	TemplateMark,
+	TemplateSet
+} from '#lib/domain/template.ts';
+import { commitSet, joinEntry } from '#lib/domain/workout.ts';
+import type { Workout } from '#lib/domain/workout.ts';
 
-export { history as sessionHistory } from '$lib/domain/fixture';
+export { history as sessionHistory } from '#lib/domain/fixture.ts';
 
 /** A Wednesday evening, so nothing on the sheet renders a different "today" per reload. */
 export const NOW = Date.UTC(2026, 7, 26, 18, 24);

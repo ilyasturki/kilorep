@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import type { Exercise } from '$lib/domain/exercise';
-import type { Workout } from '$lib/domain/workout';
-import { changeLabel, changesLine, offerStands, swapLabel } from '$lib/templates/offer';
+import { catalogById } from '#lib/catalog.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import type { Workout } from '#lib/domain/workout.ts';
+import { changeLabel, changesLine, offerStands, swapLabel } from '#lib/templates/offer.ts';
 
 const lookup = (id: string): Exercise | undefined => catalogById[id];
 

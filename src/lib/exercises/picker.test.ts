@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalog, catalogById, FOLDED } from '$lib/catalog';
-import type { Exercise } from '$lib/domain/exercise';
-import { gripsOf, settleGrip } from '$lib/domain/grip';
-import { normalize } from '$lib/domain/search';
-import { GRIP_ALIASES } from '$lib/exercises/aliases';
-import type { Family } from '$lib/exercises/browse';
-import { gripNamed, pickerGroups, pickOf, shownExercises } from '$lib/exercises/picker';
-import type { PickerGroup } from '$lib/exercises/picker';
+import { catalog, catalogById, FOLDED } from '#lib/catalog.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { gripsOf, settleGrip } from '#lib/domain/grip.ts';
+import { normalize } from '#lib/domain/search.ts';
+import { GRIP_ALIASES } from '#lib/exercises/aliases.ts';
+import type { Family } from '#lib/exercises/browse.ts';
+import { gripNamed, pickerGroups, pickOf, shownExercises } from '#lib/exercises/picker.ts';
+import type { PickerGroup } from '#lib/exercises/picker.ts';
 
 function familyOf(groups: PickerGroup[], id: string): Family | undefined {
 	return groups.flatMap((group) => group.families).find((family) => family.parent.id === id);

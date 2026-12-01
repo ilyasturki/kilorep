@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
 
-	import BackLink from '$lib/nav/BackLink.svelte';
-	import { appBarSlot, backTo, isActive, navTabs } from '$lib/nav/bar.svelte';
-	import { stack } from '$lib/nav/stack.svelte';
-	import RestChip from '$lib/workout/RestChip.svelte';
-	import { restTimer } from '$lib/workout/rest.svelte';
+	import BackLink from '#lib/nav/BackLink.svelte';
+	import { appBarSlot, backTo, isActive, navTabs } from '#lib/nav/bar.svelte.ts';
+	import { stack } from '#lib/nav/stack.svelte.ts';
+	import RestChip from '#lib/workout/RestChip.svelte';
+	import { restTimer } from '#lib/workout/rest.svelte.ts';
 
 	const slot = appBarSlot();
 

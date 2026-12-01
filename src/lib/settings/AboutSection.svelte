@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { serverVersion } from '$lib/api/client';
-	import Section from '$lib/settings/Section.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
+	import { serverVersion } from '#lib/api/client.ts';
+	import Section from '#lib/settings/Section.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
 
 	type Props = {
 		server: string | null;

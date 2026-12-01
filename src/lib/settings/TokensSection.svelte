@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { dateFormat } from '$lib/format/locale';
-	import { invalidateAll } from '$app/navigation';
+	import { dateFormat } from '#lib/format/locale.ts';
+	import { refreshAll } from '$app/navigation';
 
-	import { createToken, renameToken, revokeToken } from '$lib/api/auth';
-	import { ApiError, apiBase } from '$lib/api/client';
-	import { claudeCommand, mcpServersJson } from '$lib/settings/mcp';
-	import Section from '$lib/settings/Section.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Input from '$lib/ui/Input.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
+	import { createToken, renameToken, revokeToken } from '#lib/api/auth.ts';
+	import { ApiError, apiBase } from '#lib/api/client.ts';
+	import { claudeCommand, mcpServersJson } from '#lib/settings/mcp.ts';
+	import Section from '#lib/settings/Section.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Input from '#lib/ui/Input.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 
-	import type { PublicToken } from '$lib/api/auth';
+	import type { PublicToken } from '#lib/api/auth.ts';
 
 	type Props = {
 		tokens: PublicToken[];
@@ -58,7 +58,7 @@
 			createOpen = false;
 			label = '';
 
-			await invalidateAll();
+			await refreshAll();
 		} catch (error) {
 			labelError = error instanceof ApiError ? error.message : 'could not create the token';
 		}
@@ -116,7 +116,7 @@
 			await renameToken(held.id, trimmed);
 			heldOpen = false;
 
-			await invalidateAll();
+			await refreshAll();
 		} catch (error) {
 			renameError = error instanceof ApiError ? error.message : 'could not rename the token';
 		}
@@ -138,7 +138,7 @@
 
 		try {
 			await revokeToken(revoking.id);
-			await invalidateAll();
+			await refreshAll();
 		} catch (error) {
 			revokeError = error instanceof ApiError ? error.message : 'could not revoke the token';
 		}

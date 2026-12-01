@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { freshWorkout } from '$lib/domain/fixture';
+import { freshWorkout } from '#lib/domain/fixture.ts';
 import {
 	DEFAULT_REST_SECONDS,
 	MAX_REST_SECONDS,
@@ -18,8 +18,8 @@ import {
 	settleRestSeconds,
 	snapRestSeconds,
 	startingRest
-} from '$lib/domain/rest';
-import type { RestSettings } from '$lib/domain/rest';
+} from '#lib/domain/rest.ts';
+import type { RestSettings } from '#lib/domain/rest.ts';
 import {
 	addRound,
 	addWarmup,
@@ -27,8 +27,8 @@ import {
 	markSet,
 	setSetType,
 	supersetWith
-} from '$lib/domain/workout';
-import type { Workout } from '$lib/domain/workout';
+} from '#lib/domain/workout.ts';
+import type { Workout } from '#lib/domain/workout.ts';
 
 function settings(over: Partial<RestSettings> = {}): RestSettings {
 	return Object.assign(defaultRestSettings(), over);

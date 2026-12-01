@@ -1,11 +1,11 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 
-import { getDatabase } from '$lib/server/db/client';
-import { syncExchange } from '$lib/server/db/sync';
-import { readJsonBody } from '$lib/server/http/body';
-import { requireCredential } from '$lib/server/http/guards';
-import type { SyncRequest, WireRecord } from '$lib/sync/protocol';
-import { MAX_PUSH, isWireRecord } from '$lib/sync/protocol';
+import { getDatabase } from '#lib/server/db/client.ts';
+import { syncExchange } from '#lib/server/db/sync.ts';
+import { readJsonBody } from '#lib/server/http/body.ts';
+import { requireCredential } from '#lib/server/http/guards.ts';
+import type { SyncRequest, WireRecord } from '#lib/sync/protocol.ts';
+import { MAX_PUSH, isWireRecord } from '#lib/sync/protocol.ts';
 
 import type { RequestHandler } from './$types';
 
@@ -43,5 +43,5 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	const body = await readJsonBody(request);
 	const sync: SyncRequest = { watermark: readWatermark(body), push: readPush(body) };
 
-	return json(syncExchange(getDatabase(), user.id, sync));
+	return Response.json(syncExchange(getDatabase(), user.id, sync));
 };

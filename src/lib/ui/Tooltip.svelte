@@ -12,9 +12,9 @@
 	import type { Snippet } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
 	import { Popover, Tooltip } from 'bits-ui';
-	import Info from '$lib/ui/icons/Info.svelte';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import { coarsePointer } from '$lib/ui/pointer';
+	import Info from '#lib/ui/icons/Info.svelte';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import { coarsePointer } from '#lib/ui/pointer.ts';
 
 	type Props = {
 		text: string;

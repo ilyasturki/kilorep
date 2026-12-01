@@ -7,16 +7,16 @@
 	import { flip } from 'svelte/animate';
 	import { prefersReducedMotion } from 'svelte/motion';
 
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { drawableMark } from '$lib/domain/template';
-	import type { Template } from '$lib/domain/template';
-	import { trainedWhen } from '$lib/history/label';
-	import { planCounts, planLine, templateTitle } from '$lib/templates/plan';
-	import TemplateMark from '$lib/templates/TemplateMark.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import { DragOrder, SETTLE } from '$lib/ui/dragOrder.svelte';
-	import DotsSixVertical from '$lib/ui/icons/DotsSixVertical.svelte';
-	import { press } from '$lib/ui/press';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { drawableMark } from '#lib/domain/template.ts';
+	import type { Template } from '#lib/domain/template.ts';
+	import { trainedWhen } from '#lib/history/label.ts';
+	import { planCounts, planLine, templateTitle } from '#lib/templates/plan.ts';
+	import TemplateMark from '#lib/templates/TemplateMark.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import { DragOrder, SETTLE } from '#lib/ui/dragOrder.svelte.ts';
+	import DotsSixVertical from '#lib/ui/icons/DotsSixVertical.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		active: Template[];

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { freshWorkout } from '$lib/domain/fixture';
-import type { Template } from '$lib/domain/template';
-import type { WorkoutSet } from '$lib/domain/workout';
-import type { FinishedWorkout } from '$lib/store/derive';
+import { catalogById } from '#lib/catalog.ts';
+import { freshWorkout } from '#lib/domain/fixture.ts';
+import type { Template } from '#lib/domain/template.ts';
+import type { WorkoutSet } from '#lib/domain/workout.ts';
+import type { FinishedWorkout } from '#lib/store/derive.ts';
 
 import { bodyweightCsv, csvField, csvNames, setsCsv } from './csv.ts';
 

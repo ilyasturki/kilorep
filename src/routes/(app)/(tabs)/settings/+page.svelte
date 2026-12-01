@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { goto, invalidateAll } from '$app/navigation';
+	import { goto, refreshAll } from '$app/navigation';
 
-	import { logout } from '$lib/api/auth';
-	import { apiBase, deviceToken, setApiBase } from '$lib/api/client';
-	import AboutSection from '$lib/settings/AboutSection.svelte';
-	import AccountSection from '$lib/settings/AccountSection.svelte';
-	import DangerSection from '$lib/settings/DangerSection.svelte';
-	import DataSection from '$lib/settings/DataSection.svelte';
-	import Section from '$lib/settings/Section.svelte';
-	import ServerSection from '$lib/settings/ServerSection.svelte';
-	import SetsSection from '$lib/settings/SetsSection.svelte';
-	import SyncRow from '$lib/settings/SyncRow.svelte';
-	import { syncState } from '$lib/settings/sync.svelte';
-	import TokensSection from '$lib/settings/TokensSection.svelte';
-	import { getStore } from '$lib/store/store';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import { activeWorkout } from '$lib/workout/active.svelte';
+	import { logout } from '#lib/api/auth.ts';
+	import { apiBase, deviceToken, setApiBase } from '#lib/api/client.ts';
+	import AboutSection from '#lib/settings/AboutSection.svelte';
+	import AccountSection from '#lib/settings/AccountSection.svelte';
+	import DangerSection from '#lib/settings/DangerSection.svelte';
+	import DataSection from '#lib/settings/DataSection.svelte';
+	import Section from '#lib/settings/Section.svelte';
+	import ServerSection from '#lib/settings/ServerSection.svelte';
+	import SetsSection from '#lib/settings/SetsSection.svelte';
+	import SyncRow from '#lib/settings/SyncRow.svelte';
+	import { syncState } from '#lib/settings/sync.svelte.ts';
+	import TokensSection from '#lib/settings/TokensSection.svelte';
+	import { getStore } from '#lib/store/store.ts';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import { activeWorkout } from '#lib/workout/active.svelte.ts';
 
 	import type { PageProps } from './$types';
 
@@ -32,7 +32,7 @@
 	$effect(() => {
 		// The stall outlives a sign-in until the next exchange settles; the token does not.
 		if (syncState.current.stall === 'signed-out' && data.user !== null && deviceToken() === null) {
-			void invalidateAll();
+			void refreshAll();
 		}
 	});
 
@@ -52,7 +52,7 @@
 			setApiBase(null);
 			server = null;
 
-			await invalidateAll();
+			await refreshAll();
 			return;
 		}
 
@@ -61,7 +61,7 @@
 		await store.wipe(null);
 		activeWorkout.finish();
 
-		await goto('/login', { invalidateAll: true, replaceState: true });
+		await goto('/login', { refreshAll: true, replace: true });
 	}
 
 	// A phone is one person's; a browser is whoever sits down next, and what is left in it
@@ -101,11 +101,11 @@
 			setApiBase(null);
 			server = null;
 
-			await invalidateAll();
+			await refreshAll();
 			return;
 		}
 
-		await goto('/', { invalidateAll: true, replaceState: true });
+		await goto('/', { refreshAll: true, replace: true });
 	}
 </script>
 

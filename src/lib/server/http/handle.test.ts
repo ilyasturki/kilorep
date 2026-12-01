@@ -1,9 +1,9 @@
+import type { Handle } from '@sveltejs/kit/hooks';
+import type { RequestEvent } from '@sveltejs/kit';
 import { mkdtempSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import type { Handle, RequestEvent } from '@sveltejs/kit';
-
 import { createUser, issueToken } from '../auth/accounts.ts';
 import { SESSION_COOKIE } from '../auth/session.ts';
 import type { Database } from '../db/client.ts';
@@ -76,8 +76,9 @@ async function run(
 
 	const response = await using({
 		event,
-		resolve: (): Response => {
+		resolve: async (): Promise<Response> => {
 			resolved += 1;
+			await Promise.resolve();
 			return new Response('ok', { status: 200 });
 		}
 	});

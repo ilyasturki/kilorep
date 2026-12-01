@@ -1,21 +1,21 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { activeWorkout } from '$lib/workout/active.svelte';
+import { activeWorkout } from '#lib/workout/active.svelte.ts';
 
 import type { BackDecision } from './back';
 
 import { decideBack } from './back';
 import { backTo, openedFrom, parentOf, tabRoots as navRoots } from './bar.svelte';
 
-vi.mock('$lib/ui/icons/Barbell.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/BarbellFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/ChartBar.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/ChartBarFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Gauge.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/GaugeFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Gear.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Stack.svelte', () => ({ default: {} }));
-vi.mock('$lib/workout/active.svelte', () => ({ activeWorkout: { session: null } }));
+vi.mock('#lib/ui/icons/Barbell.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/BarbellFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/ChartBar.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/ChartBarFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Gauge.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/GaugeFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Gear.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Stack.svelte', () => ({ default: {} }));
+vi.mock('#lib/workout/active.svelte.ts', () => ({ activeWorkout: { session: null } }));
 
 const tabRoots = navRoots();
 

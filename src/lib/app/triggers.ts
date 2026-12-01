@@ -1,7 +1,7 @@
 import { App } from '@capacitor/app';
 
-import { remove } from '$lib/app/capacitor';
-import { readSyncState, stopSyncing, syncPromptly } from '$lib/sync/client';
+import { remove } from '#lib/app/capacitor.ts';
+import { readSyncState, stopSyncing, syncPromptly } from '#lib/sync/client.ts';
 
 /**
  * The app coming back to the front, by whichever name the platform gives it.

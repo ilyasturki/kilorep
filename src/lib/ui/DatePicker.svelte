@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { getLocalTimeZone } from '@internationalized/date';
 
-	import { LOCALE, dateFormat } from '$lib/format/locale';
+	import { LOCALE, dateFormat } from '#lib/format/locale.ts';
 
 	const nav =
 		'focus-ring grid size-10 place-items-center rounded-xl text-2xl leading-none ' +
@@ -32,13 +32,13 @@
 	import type { DateValue } from '@internationalized/date';
 	import { today } from '@internationalized/date';
 	import { Calendar, Popover } from 'bits-ui';
-	import Button from '$lib/ui/Button.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import SheetHeader from '$lib/ui/SheetHeader.svelte';
-	import CalendarIcon from '$lib/ui/icons/Calendar.svelte';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import { press } from '$lib/ui/press';
-	import { wideViewport } from '$lib/ui/viewport';
+	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import SheetHeader from '#lib/ui/SheetHeader.svelte';
+	import CalendarIcon from '#lib/ui/icons/Calendar.svelte';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import { press } from '#lib/ui/press.ts';
+	import { wideViewport } from '#lib/ui/viewport.ts';
 
 	type Props = {
 		label: string;

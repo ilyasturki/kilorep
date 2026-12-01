@@ -1,7 +1,7 @@
-import { defaultRestSettings, settleRestSeconds } from '$lib/domain/rest';
-import type { RestSettings } from '$lib/domain/rest';
-import type { RestDefaultPreference } from '$lib/domain/preference';
-import type { Store } from '$lib/store/store';
+import { defaultRestSettings, settleRestSeconds } from '#lib/domain/rest.ts';
+import type { RestSettings } from '#lib/domain/rest.ts';
+import type { RestDefaultPreference } from '#lib/domain/preference.ts';
+import type { Store } from '#lib/store/store.ts';
 
 class RestSettingsHolder {
 	public current: RestSettings = $state(defaultRestSettings());

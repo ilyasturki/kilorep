@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { decimal, shown } from '$lib/format/locale';
-	import { scaleName, shownExertion } from '$lib/domain/exertion';
-	import { gripLabel, settleGrip } from '$lib/domain/grip';
-	import type { SetCursor } from '$lib/domain/workout';
-	import { exerciseHref } from '$lib/exercises/link';
-	import { loadModeNote, setFigures } from '$lib/exercises/label';
-	import type { Figure } from '$lib/history/editor.svelte';
-	import FigureCell from '$lib/history/FigureCell.svelte';
-	import { exertionScale } from '$lib/settings/exertion.svelte';
-	import AddRow from '$lib/ui/AddRow.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import RowsPlusBottom from '$lib/ui/icons/RowsPlusBottom.svelte';
-	import { press } from '$lib/ui/press';
-	import { legLetter, setNote } from '$lib/workout/groups';
-	import type { Group } from '$lib/workout/groups';
+	import { decimal, shown } from '#lib/format/locale.ts';
+	import { scaleName, shownExertion } from '#lib/domain/exertion.ts';
+	import { gripLabel, settleGrip } from '#lib/domain/grip.ts';
+	import type { SetCursor } from '#lib/domain/workout.ts';
+	import { exerciseHref } from '#lib/exercises/link.ts';
+	import { loadModeNote, setFigures } from '#lib/exercises/label.ts';
+	import type { Figure } from '#lib/history/editor.svelte.ts';
+	import FigureCell from '#lib/history/FigureCell.svelte';
+	import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+	import AddRow from '#lib/ui/AddRow.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import RowsPlusBottom from '#lib/ui/icons/RowsPlusBottom.svelte';
+	import { press } from '#lib/ui/press.ts';
+	import { legLetter, setNote } from '#lib/workout/groups.ts';
+	import type { Group } from '#lib/workout/groups.ts';
 
 	type Props = {
 		/** One leg, or a superset's legs in lifting order. */

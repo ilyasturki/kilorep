@@ -1,5 +1,5 @@
-import { tapHold } from '$lib/ui/feedback';
-import { scrollParent } from '$lib/ui/scroll';
+import { tapHold } from '#lib/ui/feedback.ts';
+import { scrollParent } from '#lib/ui/scroll.ts';
 
 export type DragOrderOptions = {
 	order: () => string[];

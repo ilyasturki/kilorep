@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { decimal, numberFormat, shown } from '$lib/format/locale';
+	import { decimal, numberFormat, shown } from '#lib/format/locale.ts';
 	import { flip } from 'svelte/animate';
 	import { prefersReducedMotion } from 'svelte/motion';
 
@@ -9,26 +9,26 @@
 		scaleName,
 		shownExertion,
 		storedExertion
-	} from '$lib/domain/exertion';
-	import type { Exercise } from '$lib/domain/exercise';
-	import { gripLabel } from '$lib/domain/grip';
-	import { canCommit, hintLabel, prefillFor, rampFor, rampLabel } from '$lib/domain/workout';
-	import type { History, SetCursor } from '$lib/domain/workout';
-	import { weightStep } from '$lib/domain/exercise';
-	import { setFigures } from '$lib/exercises/label';
-	import { exertionScale } from '$lib/settings/exertion.svelte';
-	import { DragOrder, SETTLE } from '$lib/ui/dragOrder.svelte';
-	import { press } from '$lib/ui/press';
-	import SetMark from '$lib/ui/SetMark.svelte';
-	import Check from '$lib/ui/icons/Check.svelte';
-	import DotsSixVertical from '$lib/ui/icons/DotsSixVertical.svelte';
-	import More from '$lib/ui/icons/More.svelte';
-	import RowsPlusBottom from '$lib/ui/icons/RowsPlusBottom.svelte';
-	import StackPlus from '$lib/ui/icons/StackPlus.svelte';
-	import { exerciseHref } from '$lib/exercises/link';
-	import type { LastNotes } from '$lib/store/derive';
-	import type { Entry, Group } from '$lib/workout/groups';
-	import { legLetter, setNote, statusOf } from '$lib/workout/groups';
+	} from '#lib/domain/exertion.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import { gripLabel } from '#lib/domain/grip.ts';
+	import { canCommit, hintLabel, prefillFor, rampFor, rampLabel } from '#lib/domain/workout.ts';
+	import type { History, SetCursor } from '#lib/domain/workout.ts';
+	import { weightStep } from '#lib/domain/exercise.ts';
+	import { setFigures } from '#lib/exercises/label.ts';
+	import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+	import { DragOrder, SETTLE } from '#lib/ui/dragOrder.svelte.ts';
+	import { press } from '#lib/ui/press.ts';
+	import SetMark from '#lib/ui/SetMark.svelte';
+	import Check from '#lib/ui/icons/Check.svelte';
+	import DotsSixVertical from '#lib/ui/icons/DotsSixVertical.svelte';
+	import More from '#lib/ui/icons/More.svelte';
+	import RowsPlusBottom from '#lib/ui/icons/RowsPlusBottom.svelte';
+	import StackPlus from '#lib/ui/icons/StackPlus.svelte';
+	import { exerciseHref } from '#lib/exercises/link.ts';
+	import type { LastNotes } from '#lib/store/derive.ts';
+	import type { Entry, Group } from '#lib/workout/groups.ts';
+	import { legLetter, setNote, statusOf } from '#lib/workout/groups.ts';
 
 	type Props = {
 		entries: Entry[];

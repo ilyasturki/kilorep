@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Drawer } from 'vaul-svelte';
 
-	import type { Entry } from '$lib/workout/groups';
-	import SessionPanel from '$lib/workout/SessionPanel.svelte';
-	import { drawerSlop } from '$lib/ui/drawer-slop';
-	import { registerOverlay } from '$lib/ui/overlays';
+	import type { Entry } from '#lib/workout/groups.ts';
+	import SessionPanel from '#lib/workout/SessionPanel.svelte';
+	import { drawerSlop } from '#lib/ui/drawer-slop.ts';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
 
 	type Props = {
 		open?: boolean;

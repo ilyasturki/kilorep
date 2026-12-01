@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { decimal } from '$lib/format/locale';
+	import { decimal } from '#lib/format/locale.ts';
 	import {
 		EXERTION_RUNGS,
 		exertionLabel,
@@ -10,13 +10,13 @@
 		shownMin,
 		storedExertion,
 		EXERTION_STEP
-	} from '$lib/domain/exertion';
-	import type { ExertionScale } from '$lib/domain/exertion';
-	import Chip from '$lib/ui/Chip.svelte';
-	import ChipGroup from '$lib/ui/ChipGroup.svelte';
-	import StepperField from '$lib/ui/StepperField.svelte';
-	import More from '$lib/ui/icons/More.svelte';
-	import { press } from '$lib/ui/press';
+	} from '#lib/domain/exertion.ts';
+	import type { ExertionScale } from '#lib/domain/exertion.ts';
+	import Chip from '#lib/ui/Chip.svelte';
+	import ChipGroup from '#lib/ui/ChipGroup.svelte';
+	import StepperField from '#lib/ui/StepperField.svelte';
+	import More from '#lib/ui/icons/More.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		value: number | null;

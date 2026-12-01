@@ -1,8 +1,8 @@
 import { App } from '@capacitor/app';
 
-import { remove } from '$lib/app/capacitor';
-import { backDecision, follow } from '$lib/nav/go';
-import { watchOverlays } from '$lib/ui/overlays';
+import { remove } from '#lib/app/capacitor.ts';
+import { backDecision, follow } from '#lib/nav/go.ts';
+import { watchOverlays } from '#lib/ui/overlays.ts';
 
 async function minimize(): Promise<void> {
 	try {

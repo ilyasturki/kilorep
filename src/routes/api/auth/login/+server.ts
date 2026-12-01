@@ -1,18 +1,18 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 
-import { issueToken, normalizeEmail, verifyLogin } from '$lib/server/auth/accounts';
-import { SESSION_COOKIE, sessionCookieOptions, startWebSession } from '$lib/server/auth/session';
+import { issueToken, normalizeEmail, verifyLogin } from '#lib/server/auth/accounts.ts';
+import { SESSION_COOKIE, sessionCookieOptions, startWebSession } from '#lib/server/auth/session.ts';
 import {
 	acquireVerificationSlot,
 	clearLoginFailures,
 	loginBlocked,
 	recordLoginFailure,
 	saturated
-} from '$lib/server/auth/throttle';
-import { getDatabase } from '$lib/server/db/client';
-import type { AuthToken, User } from '$lib/server/db/schema';
-import { readJsonBody, requiredString } from '$lib/server/http/body';
-import { publicToken } from '$lib/server/http/shapes';
+} from '#lib/server/auth/throttle.ts';
+import { getDatabase } from '#lib/server/db/client.ts';
+import type { AuthToken, User } from '#lib/server/db/schema.ts';
+import { readJsonBody, requiredString } from '#lib/server/http/body.ts';
+import { publicToken } from '#lib/server/http/shapes.ts';
 
 import type { RequestHandler } from './$types';
 
@@ -66,5 +66,5 @@ export const POST: RequestHandler = async ({ request, cookies, url, locals, getC
 	}
 
 	const { token, record } = issueToken(db, user.id, label, client);
-	return json({ token, credential: publicToken(record, false) }, { status: 201 });
+	return Response.json({ token, credential: publicToken(record, false) }, { status: 201 });
 };

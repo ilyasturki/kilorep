@@ -1,9 +1,9 @@
-import { restTimer } from '$lib/workout/rest.svelte';
-import { WorkoutSession } from '$lib/workout/session.svelte';
+import { restTimer } from '#lib/workout/rest.svelte.ts';
+import { WorkoutSession } from '#lib/workout/session.svelte.ts';
 
-import type { History } from '$lib/domain/workout';
-import type { LastGrips } from '$lib/store/derive';
-import type { Resume } from '$lib/workout/session.svelte';
+import type { History } from '#lib/domain/workout.ts';
+import type { LastGrips } from '#lib/store/derive.ts';
+import type { Resume } from '#lib/workout/session.svelte.ts';
 
 export const SESSION_DEP = 'kilorep:active-workout';
 

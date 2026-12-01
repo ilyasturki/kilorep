@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { matchRange, searchExercises } from '$lib/domain/search';
-import type { Exercise } from '$lib/domain/exercise';
+import { matchRange, searchExercises } from '#lib/domain/search.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
 
 function ex(id: string, name: string, aliases: string[] = []): Exercise {
 	return {

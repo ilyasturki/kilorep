@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { Exercise } from '$lib/domain/exercise';
-	import { weightStep } from '$lib/domain/exercise';
-	import { estimated1Rm, loadForReps } from '$lib/domain/stats';
-	import type { PerformedSet } from '$lib/domain/workout';
-	import { loadLabel, loadUnitLabel } from '$lib/exercises/label';
-	import StepperField, { INTEGER } from '$lib/ui/StepperField.svelte';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import { weightStep } from '#lib/domain/exercise.ts';
+	import { estimated1Rm, loadForReps } from '#lib/domain/stats.ts';
+	import type { PerformedSet } from '#lib/domain/workout.ts';
+	import { loadLabel, loadUnitLabel } from '#lib/exercises/label.ts';
+	import StepperField, { INTEGER } from '#lib/ui/StepperField.svelte';
 
 	type Props = {
 		exercise: Exercise;

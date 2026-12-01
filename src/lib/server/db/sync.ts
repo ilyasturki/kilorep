@@ -1,6 +1,6 @@
 import { and, eq, gt } from 'drizzle-orm';
 
-import type { SyncAck, SyncRequest, SyncResponse, WireRecord } from '$lib/sync/protocol';
+import type { SyncAck, SyncRequest, SyncResponse, WireRecord } from '#lib/sync/protocol.ts';
 
 import type { Database } from './client.ts';
 import { WRITER } from './client.ts';

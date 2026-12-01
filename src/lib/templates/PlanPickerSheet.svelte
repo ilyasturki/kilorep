@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { drawableMark, isArchived } from '$lib/domain/template';
-	import type { Template } from '$lib/domain/template';
-	import { planLine, templateTitle } from '$lib/templates/plan';
-	import TemplateMark from '$lib/templates/TemplateMark.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { drawableMark, isArchived } from '#lib/domain/template.ts';
+	import type { Template } from '#lib/domain/template.ts';
+	import { planLine, templateTitle } from '#lib/templates/plan.ts';
+	import TemplateMark from '#lib/templates/TemplateMark.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 
 	type Props = {
 		open?: boolean;

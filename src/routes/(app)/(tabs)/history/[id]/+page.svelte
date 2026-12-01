@@ -1,52 +1,52 @@
 <script lang="ts">
-	import { dateFormat } from '$lib/format/locale';
-	import { beforeNavigate, goto, invalidateAll } from '$app/navigation';
+	import { dateFormat } from '#lib/format/locale.ts';
+	import { beforeNavigate, goto, refreshAll } from '$app/navigation';
 	import { parseDate } from '@internationalized/date';
 	import type { DateValue } from '@internationalized/date';
 
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { localDateOf } from '$lib/domain/bodyweight';
-	import type { Exercise } from '$lib/domain/exercise';
-	import { gripLabel } from '$lib/domain/grip';
-	import { applyDrift, driftFrom, hasDrift, hasSetDrift } from '$lib/domain/drift';
-	import type { SetDrift } from '$lib/domain/drift';
-	import { lastedOf, timeOf } from '$lib/domain/retime';
-	import { isArchived, rankAfter, startable, templateFrom } from '$lib/domain/template';
-	import type { Template } from '$lib/domain/template';
-	import { untouched } from '$lib/domain/workout';
-	import type { Arms, SetType, SwapMode, WorkoutExercise } from '$lib/domain/workout';
-	import type { Pick } from '$lib/exercises/picker';
-	import { RecordEditor } from '$lib/history/editor.svelte';
-	import { lastedLabel, workoutTitle } from '$lib/history/label';
-	import { launchRepeat, repeatBlocked } from '$lib/history/repeat';
-	import RecordLedger from '$lib/history/RecordLedger.svelte';
-	import WorkoutOptionsMenu from '$lib/history/WorkoutOptionsMenu.svelte';
-	import PlanOffer from '$lib/templates/PlanOffer.svelte';
-	import PlanPickerSheet from '$lib/templates/PlanPickerSheet.svelte';
-	import { fillAppBar, openedFrom } from '$lib/nav/bar.svelte';
-	import { barIcon } from '$lib/nav/chrome';
-	import { leave } from '$lib/nav/go';
-	import { exertionScale } from '$lib/settings/exertion.svelte';
-	import { syncSoon } from '$lib/sync/client';
-	import { entriesWithMeta, entryOf, legOf, shelfOf } from '$lib/workout/groups';
-	import ExerciseOptionsMenu from '$lib/workout/ExerciseOptionsMenu.svelte';
-	import ExercisePickerSheet from '$lib/workout/ExercisePickerSheet.svelte';
-	import ExertionDialog from '$lib/workout/ExertionDialog.svelte';
-	import NoteSheet from '$lib/workout/NoteSheet.svelte';
-	import SetOptionsMenu from '$lib/workout/SetOptionsMenu.svelte';
-	import SwapSetsDialog from '$lib/workout/SwapSetsDialog.svelte';
-	import AddRow from '$lib/ui/AddRow.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import DatePicker from '$lib/ui/DatePicker.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import { deskViewport } from '$lib/ui/viewport';
-	import ClockCounterClockwise from '$lib/ui/icons/ClockCounterClockwise.svelte';
-	import More from '$lib/ui/icons/More.svelte';
-	import Pencil from '$lib/ui/icons/Pencil.svelte';
-	import StackPlus from '$lib/ui/icons/StackPlus.svelte';
-	import { press } from '$lib/ui/press';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { localDateOf } from '#lib/domain/bodyweight.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import { gripLabel } from '#lib/domain/grip.ts';
+	import { applyDrift, driftFrom, hasDrift, hasSetDrift } from '#lib/domain/drift.ts';
+	import type { SetDrift } from '#lib/domain/drift.ts';
+	import { lastedOf, timeOf } from '#lib/domain/retime.ts';
+	import { isArchived, rankAfter, startable, templateFrom } from '#lib/domain/template.ts';
+	import type { Template } from '#lib/domain/template.ts';
+	import { untouched } from '#lib/domain/workout.ts';
+	import type { Arms, SetType, SwapMode, WorkoutExercise } from '#lib/domain/workout.ts';
+	import type { Pick } from '#lib/exercises/picker.ts';
+	import { RecordEditor } from '#lib/history/editor.svelte.ts';
+	import { lastedLabel, workoutTitle } from '#lib/history/label.ts';
+	import { launchRepeat, repeatBlocked } from '#lib/history/repeat.ts';
+	import RecordLedger from '#lib/history/RecordLedger.svelte';
+	import WorkoutOptionsMenu from '#lib/history/WorkoutOptionsMenu.svelte';
+	import PlanOffer from '#lib/templates/PlanOffer.svelte';
+	import PlanPickerSheet from '#lib/templates/PlanPickerSheet.svelte';
+	import { fillAppBar, openedFrom } from '#lib/nav/bar.svelte.ts';
+	import { barIcon } from '#lib/nav/chrome.ts';
+	import { leave } from '#lib/nav/go.ts';
+	import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import { entriesWithMeta, entryOf, legOf, shelfOf } from '#lib/workout/groups.ts';
+	import ExerciseOptionsMenu from '#lib/workout/ExerciseOptionsMenu.svelte';
+	import ExercisePickerSheet from '#lib/workout/ExercisePickerSheet.svelte';
+	import ExertionDialog from '#lib/workout/ExertionDialog.svelte';
+	import NoteSheet from '#lib/workout/NoteSheet.svelte';
+	import SetOptionsMenu from '#lib/workout/SetOptionsMenu.svelte';
+	import SwapSetsDialog from '#lib/workout/SwapSetsDialog.svelte';
+	import AddRow from '#lib/ui/AddRow.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import DatePicker from '#lib/ui/DatePicker.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import { deskViewport } from '#lib/ui/viewport.ts';
+	import ClockCounterClockwise from '#lib/ui/icons/ClockCounterClockwise.svelte';
+	import More from '#lib/ui/icons/More.svelte';
+	import Pencil from '#lib/ui/icons/Pencil.svelte';
+	import StackPlus from '#lib/ui/icons/StackPlus.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	import type { PageProps } from './$types';
 
@@ -199,6 +199,10 @@
 	});
 
 	beforeNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') {
+			return;
+		}
+
 		if (editor === null) {
 			return;
 		}
@@ -516,7 +520,7 @@
 			syncSoon(data.user.id);
 		}
 
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	async function dismissOffer() {

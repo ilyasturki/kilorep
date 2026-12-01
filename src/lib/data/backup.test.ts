@@ -2,13 +2,13 @@ import 'fake-indexeddb/auto';
 
 import { describe, expect, it } from 'vitest';
 
-import { openDatabase } from '$lib/store/db';
-import { Store } from '$lib/store/store';
-import type { StoreContents } from '$lib/store/store';
-import type { Template } from '$lib/domain/template';
-import type { Workout } from '$lib/domain/workout';
-import type { FinishedWorkout } from '$lib/store/derive';
-import type { WireRecord } from '$lib/sync/protocol';
+import { openDatabase } from '#lib/store/db.ts';
+import { Store } from '#lib/store/store.ts';
+import type { StoreContents } from '#lib/store/store.ts';
+import type { Template } from '#lib/domain/template.ts';
+import type { Workout } from '#lib/domain/workout.ts';
+import type { FinishedWorkout } from '#lib/store/derive.ts';
+import type { WireRecord } from '#lib/sync/protocol.ts';
 
 import { BACKUP_FORMAT, backupName, backupOf, readBackup } from './backup.ts';
 

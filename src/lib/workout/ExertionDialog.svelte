@@ -8,11 +8,11 @@
 		shownMax,
 		shownMin,
 		storedExertion
-	} from '$lib/domain/exertion';
-	import type { ExertionScale } from '$lib/domain/exertion';
-	import Button from '$lib/ui/Button.svelte';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import StepperField from '$lib/ui/StepperField.svelte';
+	} from '#lib/domain/exertion.ts';
+	import type { ExertionScale } from '#lib/domain/exertion.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import StepperField from '#lib/ui/StepperField.svelte';
 
 	type Props = {
 		open?: boolean;

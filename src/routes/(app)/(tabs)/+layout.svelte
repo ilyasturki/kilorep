@@ -3,8 +3,8 @@
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import { covers, isActive, navTabs } from '$lib/nav/bar.svelte';
-	import { press } from '$lib/ui/press';
+	import { covers, isActive, navTabs } from '#lib/nav/bar.svelte.ts';
+	import { press } from '#lib/ui/press.ts';
 
 	import type { LayoutProps, Snapshot } from './$types';
 
@@ -43,6 +43,10 @@
 	};
 
 	afterNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') {
+			return;
+		}
+
 		if (navigation.type !== 'popstate' && pane !== null) {
 			pane.scrollTop = 0;
 		}

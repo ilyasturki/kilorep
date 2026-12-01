@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
-import { localDateOf } from '$lib/domain/bodyweight';
-import type { Exercise } from '$lib/domain/exercise';
-import type { Carried, CarriedOn } from '$lib/domain/load';
-import { bodyweightShareOf, carriedOn, setLabel } from '$lib/domain/load';
-import type { PastSession } from '$lib/domain/stats';
-import { rawPr } from '$lib/domain/stats';
-import type { Workout } from '$lib/domain/workout';
+import { localDateOf } from '#lib/domain/bodyweight.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import type { Carried, CarriedOn } from '#lib/domain/load.ts';
+import { bodyweightShareOf, carriedOn, setLabel } from '#lib/domain/load.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import { rawPr } from '#lib/domain/stats.ts';
+import type { Workout } from '#lib/domain/workout.ts';
 
 import type { Library } from './library.ts';
 import type { WriteOutcome } from './write.ts';

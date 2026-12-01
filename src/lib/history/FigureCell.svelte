@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { decimal } from '$lib/format/locale';
+	import { decimal } from '#lib/format/locale.ts';
 	import { tick } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
 
-	import { isEntryDraft, isWholeDraft, parseEntry, parseWhole } from '$lib/domain/workout';
-	import type { Figure } from '$lib/history/editor.svelte';
+	import { isEntryDraft, isWholeDraft, parseEntry, parseWhole } from '#lib/domain/workout.ts';
+	import type { Figure } from '#lib/history/editor.svelte.ts';
 
 	type Props = {
 		kind: Figure;

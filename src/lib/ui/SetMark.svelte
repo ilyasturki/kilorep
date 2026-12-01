@@ -16,7 +16,7 @@
 </script>
 
 <script lang="ts">
-	import Check from '$lib/ui/icons/Check.svelte';
+	import Check from '#lib/ui/icons/Check.svelte';
 
 	type Props = {
 		status: SetStatus;

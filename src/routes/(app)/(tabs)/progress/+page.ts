@@ -1,6 +1,6 @@
-import { sessionsByExercise } from '$lib/store/derive';
-import { getStore } from '$lib/store/store';
-import { RECORDS_DEP } from '$lib/sync/client';
+import { sessionsByExercise } from '#lib/store/derive.ts';
+import { getStore } from '#lib/store/store.ts';
+import { RECORDS_DEP } from '#lib/sync/client.ts';
 
 import type { PageLoad } from './$types';
 

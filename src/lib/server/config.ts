@@ -1,3 +1,4 @@
+import { CAPACITOR_ORIGINS } from './capacitor-origins.ts';
 import { envFlag, envText } from './env.ts';
 
 export function registrationOpen(): boolean {
@@ -14,8 +15,6 @@ export function googleClient(): { id: string; secret: string } | undefined {
 
 	return { id, secret };
 }
-
-const CAPACITOR_ORIGINS = ['https://localhost', 'capacitor://localhost', 'http://localhost'];
 
 function toOrigin(entry: string): string | undefined {
 	try {

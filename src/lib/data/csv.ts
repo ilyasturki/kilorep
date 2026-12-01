@@ -1,12 +1,12 @@
-import type { BodyweightEntry } from '$lib/domain/bodyweight';
-import { localDateOf } from '$lib/domain/bodyweight';
-import type { Exercise } from '$lib/domain/exercise';
-import { gripLabel } from '$lib/domain/grip';
-import { bodyweightOn, bodyweightShareOf } from '$lib/domain/load';
-import type { Template } from '$lib/domain/template';
-import { cursors } from '$lib/domain/workout';
-import { workoutTitle } from '$lib/history/label';
-import type { FinishedWorkout } from '$lib/store/derive';
+import type { BodyweightEntry } from '#lib/domain/bodyweight.ts';
+import { localDateOf } from '#lib/domain/bodyweight.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { gripLabel } from '#lib/domain/grip.ts';
+import { bodyweightOn, bodyweightShareOf } from '#lib/domain/load.ts';
+import type { Template } from '#lib/domain/template.ts';
+import { cursors } from '#lib/domain/workout.ts';
+import { workoutTitle } from '#lib/history/label.ts';
+import type { FinishedWorkout } from '#lib/store/derive.ts';
 
 type Cell = string | number | null;
 

@@ -2,15 +2,15 @@ import 'fake-indexeddb/auto';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setApiBase, setDeviceToken } from '$lib/api/client';
-import { createUser } from '$lib/server/auth/accounts';
-import type { Database } from '$lib/server/db/client';
-import { createDatabase } from '$lib/server/db/client';
-import { runMigrations } from '$lib/server/db/migrate';
-import { syncExchange } from '$lib/server/db/sync';
-import { openDatabase } from '$lib/store/db';
-import { Store, getStore } from '$lib/store/store';
-import type { Workout } from '$lib/domain/workout';
+import { setApiBase, setDeviceToken } from '#lib/api/client.ts';
+import { createUser } from '#lib/server/auth/accounts.ts';
+import type { Database } from '#lib/server/db/client.ts';
+import { createDatabase } from '#lib/server/db/client.ts';
+import { runMigrations } from '#lib/server/db/migrate.ts';
+import { syncExchange } from '#lib/server/db/sync.ts';
+import { openDatabase } from '#lib/store/db.ts';
+import { Store, getStore } from '#lib/store/store.ts';
+import type { Workout } from '#lib/domain/workout.ts';
 import type { SyncRequest } from './protocol.ts';
 
 import { onPulled, readSyncState, stopSyncing, syncNow, syncPromptly, syncSoon } from './client.ts';

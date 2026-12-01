@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 
-import { getStore } from '$lib/store/store';
-import { RECORDS_DEP } from '$lib/sync/client';
+import { getStore } from '#lib/store/store.ts';
+import { RECORDS_DEP } from '#lib/sync/client.ts';
 
 import type { PageLoad } from './$types';
 

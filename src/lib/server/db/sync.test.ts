@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import type { WireRecord } from '$lib/sync/protocol';
+import type { WireRecord } from '#lib/sync/protocol.ts';
 
 import { createUser, insertUser } from '../auth/accounts.ts';
 import { writeRecord } from '../mcp/write.ts';

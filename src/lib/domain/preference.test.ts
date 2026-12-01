@@ -8,7 +8,7 @@ import {
 	noteId,
 	planOfferId,
 	restOverrideExercise
-} from '$lib/domain/preference';
+} from '#lib/domain/preference.ts';
 
 describe('exercise note ids', () => {
 	test('a note is keyed by the slug it describes', () => {

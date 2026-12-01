@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
+import { catalogById } from '#lib/catalog.ts';
 import {
 	estTrend,
 	mainLifts,
@@ -9,13 +9,13 @@ import {
 	rollingConsistency,
 	WEEK,
 	weeklyWork
-} from '$lib/domain/progress';
-import type { Exercise, LoadMode, Muscle } from '$lib/domain/exercise';
-import type { Carried } from '$lib/domain/load';
-import type { PastSession } from '$lib/domain/stats';
-import type { SetType, Workout, WorkoutSet } from '$lib/domain/workout';
-import type { FinishedWorkout } from '$lib/store/derive';
-import { sessionsByExercise } from '$lib/store/derive';
+} from '#lib/domain/progress.ts';
+import type { Exercise, LoadMode, Muscle } from '#lib/domain/exercise.ts';
+import type { Carried } from '#lib/domain/load.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import type { SetType, Workout, WorkoutSet } from '#lib/domain/workout.ts';
+import type { FinishedWorkout } from '#lib/store/derive.ts';
+import { sessionsByExercise } from '#lib/store/derive.ts';
 
 const DAY = 86_400_000;
 

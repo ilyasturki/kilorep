@@ -1,9 +1,9 @@
-import { isExertion } from '$lib/domain/exertion';
-import { settleGrip } from '$lib/domain/grip';
-import type { PastSession } from '$lib/domain/stats';
-import { rawPr } from '$lib/domain/stats';
-import type { Exercise } from '$lib/domain/exercise';
-import type { History, PerformedSet, Recall, Workout, WorkoutSet } from '$lib/domain/workout';
+import { isExertion } from '#lib/domain/exertion.ts';
+import { settleGrip } from '#lib/domain/grip.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import { rawPr } from '#lib/domain/stats.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import type { History, PerformedSet, Recall, Workout, WorkoutSet } from '#lib/domain/workout.ts';
 
 export type FinishedWorkout = Workout & { finishedAt: number };
 

@@ -3,10 +3,10 @@
 	import type { ClassValue } from 'svelte/elements';
 	import { Popover, Tooltip } from 'bits-ui';
 
-	import { bubble } from '$lib/ui/Tooltip.svelte';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import { coarsePointer } from '$lib/ui/pointer';
-	import { press } from '$lib/ui/press';
+	import { bubble } from '#lib/ui/Tooltip.svelte';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import { coarsePointer } from '#lib/ui/pointer.ts';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		label: string;

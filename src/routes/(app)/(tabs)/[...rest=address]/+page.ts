@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 
-import { legacyAddress } from '$lib/nav/legacy';
+import { legacyAddress } from '#lib/nav/legacy.ts';
 
 import type { PageLoad } from './$types';
 

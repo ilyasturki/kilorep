@@ -2,12 +2,12 @@ import 'fake-indexeddb/auto';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import type { CustomDraft } from '$lib/domain/custom';
-import { MIN_REST_SECONDS } from '$lib/domain/rest';
-import type { Template } from '$lib/domain/template';
-import type { Workout, WorkoutSet } from '$lib/domain/workout';
-import type { WireRecord } from '$lib/sync/protocol';
+import { catalogById } from '#lib/catalog.ts';
+import type { CustomDraft } from '#lib/domain/custom.ts';
+import { MIN_REST_SECONDS } from '#lib/domain/rest.ts';
+import type { Template } from '#lib/domain/template.ts';
+import type { Workout, WorkoutSet } from '#lib/domain/workout.ts';
+import type { WireRecord } from '#lib/sync/protocol.ts';
 
 import { openDatabase } from './db.ts';
 import { frequentFrom } from './derive.ts';

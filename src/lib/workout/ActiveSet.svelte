@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { decimal } from '$lib/format/locale';
-	import type { Exercise } from '$lib/domain/exercise';
+	import { decimal } from '#lib/format/locale.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
 	import {
 		canCommit,
 		hintLabel,
@@ -8,17 +8,17 @@
 		prefillFor,
 		rampFor,
 		rampLabel
-	} from '$lib/domain/workout';
-	import type { History, SetCursor } from '$lib/domain/workout';
-	import { exertionScale } from '$lib/settings/exertion.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import ExertionPicker from '$lib/ui/ExertionPicker.svelte';
-	import { tapCommit } from '$lib/ui/feedback';
-	import StepperField, { INTEGER } from '$lib/ui/StepperField.svelte';
-	import type { Step } from '$lib/ui/StepperField.svelte';
-	import Check from '$lib/ui/icons/Check.svelte';
-	import More from '$lib/ui/icons/More.svelte';
-	import { press } from '$lib/ui/press';
+	} from '#lib/domain/workout.ts';
+	import type { History, SetCursor } from '#lib/domain/workout.ts';
+	import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import ExertionPicker from '#lib/ui/ExertionPicker.svelte';
+	import { tapCommit } from '#lib/ui/feedback.ts';
+	import StepperField, { INTEGER } from '#lib/ui/StepperField.svelte';
+	import type { Step } from '#lib/ui/StepperField.svelte';
+	import Check from '#lib/ui/icons/Check.svelte';
+	import More from '#lib/ui/icons/More.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		cursor: SetCursor;

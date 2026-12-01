@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { AlertDialog } from 'bits-ui';
 
-	import type { SwapMode } from '$lib/domain/workout';
-	import Button from '$lib/ui/Button.svelte';
-	import { registerOverlay } from '$lib/ui/overlays';
+	import type { SwapMode } from '#lib/domain/workout.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
 
 	type Props = {
 		open?: boolean;

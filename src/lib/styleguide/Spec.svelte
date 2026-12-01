@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { caption, specimen } from '$lib/styleguide/chrome';
+	import { caption, specimen } from '#lib/styleguide/chrome.ts';
 
 	type Props = {
 		/** The props that make this specimen the one it is, spelled as they are written. */

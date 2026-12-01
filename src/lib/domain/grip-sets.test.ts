@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import type { Exercise } from '$lib/domain/exercise';
+import type { Exercise } from '#lib/domain/exercise.ts';
 import {
 	addSet,
 	armsOf,
@@ -13,8 +13,8 @@ import {
 	setExerciseGrip,
 	setSetArms,
 	setSetGrip
-} from '$lib/domain/workout';
-import type { History, Workout, WorkoutExercise, WorkoutSet } from '$lib/domain/workout';
+} from '#lib/domain/workout.ts';
+import type { History, Workout, WorkoutExercise, WorkoutSet } from '#lib/domain/workout.ts';
 
 const pushdown: Exercise = {
 	id: 'triceps-pushdown',

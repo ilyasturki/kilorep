@@ -3,15 +3,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { parentOf, tabRoots } from './bar.svelte';
 import { legacyAddress as moved } from './legacy';
 
-vi.mock('$lib/ui/icons/Barbell.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/BarbellFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/ChartBar.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/ChartBarFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Gauge.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/GaugeFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Gear.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Stack.svelte', () => ({ default: {} }));
-vi.mock('$lib/workout/active.svelte', () => ({ activeWorkout: { session: null } }));
+vi.mock('#lib/ui/icons/Barbell.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/BarbellFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/ChartBar.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/ChartBarFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Gauge.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/GaugeFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Gear.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Stack.svelte', () => ({ default: {} }));
+vi.mock('#lib/workout/active.svelte.ts', () => ({ activeWorkout: { session: null } }));
 
 function legacyAddress(address: string): string | null {
 	return moved(new URL(address, 'https://kilorep.test'));

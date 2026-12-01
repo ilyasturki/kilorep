@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import type { Entry } from '$lib/workout/groups';
-	import SessionList from '$lib/workout/SessionList.svelte';
+	import type { Entry } from '#lib/workout/groups.ts';
+	import SessionList from '#lib/workout/SessionList.svelte';
 
 	type Props = {
 		heading: Snippet;

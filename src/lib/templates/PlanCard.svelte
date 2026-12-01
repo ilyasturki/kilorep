@@ -3,22 +3,22 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { slide } from 'svelte/transition';
 
-	import { restLabel } from '$lib/domain/rest';
-	import { MAX_PLANNED_SETS, PLANNED_REPS } from '$lib/domain/template';
-	import type { TemplateExercise } from '$lib/domain/template';
-	import type { Exercise } from '$lib/domain/exercise';
-	import { gripLabel } from '$lib/domain/grip';
-	import { loadModeNote } from '$lib/exercises/label';
-	import { exerciseHref } from '$lib/exercises/link';
-	import { planShape, planSummary, targetNote } from '$lib/templates/plan';
-	import type { PlanRest } from '$lib/templates/plan';
-	import PlanRestField from '$lib/templates/PlanRestField.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import StepperField, { INTEGER } from '$lib/ui/StepperField.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import More from '$lib/ui/icons/More.svelte';
-	import Timer from '$lib/ui/icons/Timer.svelte';
-	import { press } from '$lib/ui/press';
+	import { restLabel } from '#lib/domain/rest.ts';
+	import { MAX_PLANNED_SETS, PLANNED_REPS } from '#lib/domain/template.ts';
+	import type { TemplateExercise } from '#lib/domain/template.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import { gripLabel } from '#lib/domain/grip.ts';
+	import { loadModeNote } from '#lib/exercises/label.ts';
+	import { exerciseHref } from '#lib/exercises/link.ts';
+	import { planShape, planSummary, targetNote } from '#lib/templates/plan.ts';
+	import type { PlanRest } from '#lib/templates/plan.ts';
+	import PlanRestField from '#lib/templates/PlanRestField.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import StepperField, { INTEGER } from '#lib/ui/StepperField.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import More from '#lib/ui/icons/More.svelte';
+	import Timer from '#lib/ui/icons/Timer.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		meta: Exercise;

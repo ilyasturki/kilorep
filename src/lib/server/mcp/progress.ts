@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/server';
 
-import { localDateOf, rollingAverage, weeklyRate, windowed } from '$lib/domain/bodyweight';
-import { carriedOn } from '$lib/domain/load';
+import { localDateOf, rollingAverage, weeklyRate, windowed } from '#lib/domain/bodyweight.ts';
+import { carriedOn } from '#lib/domain/load.ts';
 import {
 	WEEK,
 	estTrend,
@@ -11,7 +11,7 @@ import {
 	recentPrs,
 	rollingConsistency,
 	weeklyWork
-} from '$lib/domain/progress';
+} from '#lib/domain/progress.ts';
 
 import type { Tools } from './context.ts';
 import { iso, reply, round, roundOrNull } from './format.ts';

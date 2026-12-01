@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { CUSTOM_DEFAULT_GRIP } from '$lib/domain/custom';
-	import type { Exercise, Grip } from '$lib/domain/exercise';
-	import { gripLabel, gripsOf } from '$lib/domain/grip';
-	import { normalize } from '$lib/domain/search';
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Input from '$lib/ui/Input.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
-	import { press } from '$lib/ui/press';
+	import { CUSTOM_DEFAULT_GRIP } from '#lib/domain/custom.ts';
+	import type { Exercise, Grip } from '#lib/domain/exercise.ts';
+	import { gripLabel, gripsOf } from '#lib/domain/grip.ts';
+	import { normalize } from '#lib/domain/search.ts';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Input from '#lib/ui/Input.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		open?: boolean;

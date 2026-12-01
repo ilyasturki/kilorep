@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { freshWorkout } from '$lib/domain/fixture';
-import { joinEntry } from '$lib/domain/workout';
-import type { Workout } from '$lib/domain/workout';
-import { entriesWithMeta, legLetter, legName } from '$lib/workout/groups';
-import type { Entry } from '$lib/workout/groups';
+import { catalogById } from '#lib/catalog.ts';
+import { freshWorkout } from '#lib/domain/fixture.ts';
+import { joinEntry } from '#lib/domain/workout.ts';
+import type { Workout } from '#lib/domain/workout.ts';
+import { entriesWithMeta, legLetter, legName } from '#lib/workout/groups.ts';
+import type { Entry } from '#lib/workout/groups.ts';
 
 function paired(): Entry[] {
 	const workout = freshWorkout(0);

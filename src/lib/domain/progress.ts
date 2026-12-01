@@ -1,11 +1,11 @@
-import type { Exercise, Muscle } from '$lib/domain/exercise';
-import { MUSCLES } from '$lib/domain/exercise';
-import { musclesOf } from '$lib/domain/grip';
-import type { Carried, CarriedOn } from '$lib/domain/load';
-import { carriedOn } from '$lib/domain/load';
-import type { PastSession } from '$lib/domain/stats';
-import { estimated1Rm, rawPr } from '$lib/domain/stats';
-import type { PerformedSet, Workout, WorkoutSet } from '$lib/domain/workout';
+import type { Exercise, Muscle } from '#lib/domain/exercise.ts';
+import { MUSCLES } from '#lib/domain/exercise.ts';
+import { musclesOf } from '#lib/domain/grip.ts';
+import type { Carried, CarriedOn } from '#lib/domain/load.ts';
+import { carriedOn } from '#lib/domain/load.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import { estimated1Rm, rawPr } from '#lib/domain/stats.ts';
+import type { PerformedSet, Workout, WorkoutSet } from '#lib/domain/workout.ts';
 
 export type RecentPr = { exerciseId: string; set: PerformedSet; date: number; load: number };
 

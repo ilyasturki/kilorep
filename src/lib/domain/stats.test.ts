@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 
-import type { CarriedOn } from '$lib/domain/load';
-import type { PastSession } from '$lib/domain/stats';
-import { bestEstimate, bestSet, estimated1Rm, loadForReps, rawPr } from '$lib/domain/stats';
-import type { PerformedSet } from '$lib/domain/workout';
+import type { CarriedOn } from '#lib/domain/load.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import { bestEstimate, bestSet, estimated1Rm, loadForReps, rawPr } from '#lib/domain/stats.ts';
+import type { PerformedSet } from '#lib/domain/workout.ts';
 
 const session = (date: number, sets: PerformedSet[]): PastSession => ({
 	date,

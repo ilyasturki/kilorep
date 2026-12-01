@@ -3,26 +3,26 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { slide } from 'svelte/transition';
 
-	import { nextUp } from '$lib/domain/rotation';
-	import { byRank, drawableMark, isArchived, reorder } from '$lib/domain/template';
-	import type { Template } from '$lib/domain/template';
-	import { trainedWhen } from '$lib/history/label';
-	import { fillAppBar } from '$lib/nav/bar.svelte';
-	import PlanTabs from '$lib/nav/PlanTabs.svelte';
-	import { syncSoon } from '$lib/sync/client';
-	import { planMeta, templateTitle } from '$lib/templates/plan';
-	import TemplateLedger from '$lib/templates/TemplateLedger.svelte';
-	import TemplateMark from '$lib/templates/TemplateMark.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import { DragOrder, SETTLE } from '$lib/ui/dragOrder.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import DotsSixVertical from '$lib/ui/icons/DotsSixVertical.svelte';
-	import Stack from '$lib/ui/icons/Stack.svelte';
-	import { press } from '$lib/ui/press';
-	import { deskViewport } from '$lib/ui/viewport';
+	import { nextUp } from '#lib/domain/rotation.ts';
+	import { byRank, drawableMark, isArchived, reorder } from '#lib/domain/template.ts';
+	import type { Template } from '#lib/domain/template.ts';
+	import { trainedWhen } from '#lib/history/label.ts';
+	import { fillAppBar } from '#lib/nav/bar.svelte.ts';
+	import PlanTabs from '#lib/nav/PlanTabs.svelte';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import { planMeta, templateTitle } from '#lib/templates/plan.ts';
+	import TemplateLedger from '#lib/templates/TemplateLedger.svelte';
+	import TemplateMark from '#lib/templates/TemplateMark.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import { DragOrder, SETTLE } from '#lib/ui/dragOrder.svelte.ts';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import DotsSixVertical from '#lib/ui/icons/DotsSixVertical.svelte';
+	import Stack from '#lib/ui/icons/Stack.svelte';
+	import { press } from '#lib/ui/press.ts';
+	import { deskViewport } from '#lib/ui/viewport.ts';
 
 	import type { PageProps } from './$types';
 

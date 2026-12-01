@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Entry } from '$lib/workout/groups';
-	import SessionPanel from '$lib/workout/SessionPanel.svelte';
-	import { EASE_MEDIUM, mediumMs } from '$lib/ui/motion';
+	import type { Entry } from '#lib/workout/groups.ts';
+	import SessionPanel from '#lib/workout/SessionPanel.svelte';
+	import { EASE_MEDIUM, mediumMs } from '#lib/ui/motion.ts';
 
 	// vaul only drags from a pointerdown on its own content; this stand-in covers a
 	// swipe starting outside it, and the drawer takes over on release.

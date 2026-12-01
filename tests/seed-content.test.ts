@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { driftFrom, hasDrift } from '$lib/domain/drift';
-import { rawPr } from '$lib/domain/stats';
-import type { Template } from '$lib/domain/template';
-import { completedSetCount, workoutTitle } from '$lib/history/label';
-import type { FinishedWorkout } from '$lib/store/derive';
-import { pastSessionsFrom, performedSets } from '$lib/store/derive';
+import { catalogById } from '#lib/catalog.ts';
+import { driftFrom, hasDrift } from '#lib/domain/drift.ts';
+import { rawPr } from '#lib/domain/stats.ts';
+import type { Template } from '#lib/domain/template.ts';
+import { completedSetCount, workoutTitle } from '#lib/history/label.ts';
+import type { FinishedWorkout } from '#lib/store/derive.ts';
+import { pastSessionsFrom, performedSets } from '#lib/store/derive.ts';
 
 import { seedContent } from '../scripts/seed/content.ts';
 

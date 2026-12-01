@@ -1,8 +1,8 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 
-import { getDatabase } from '$lib/server/db/client';
-import { requireCredential } from '$lib/server/http/guards';
-import { buildServer } from '$lib/server/mcp/server';
+import { getDatabase } from '#lib/server/db/client.ts';
+import { requireCredential } from '#lib/server/http/guards.ts';
+import { buildServer } from '#lib/server/mcp/server.ts';
 
 import type { RequestHandler } from './$types';
 

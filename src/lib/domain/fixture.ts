@@ -1,5 +1,5 @@
-import type { PastSession } from '$lib/domain/stats';
-import type { History, Workout, WorkoutEntry, WorkoutSet } from '$lib/domain/workout';
+import type { PastSession } from '#lib/domain/stats.ts';
+import type { History, Workout, WorkoutEntry, WorkoutSet } from '#lib/domain/workout.ts';
 
 const session = (date: number, sets: [number, number][]): PastSession => ({
 	date,

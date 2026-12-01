@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import Pencil from '$lib/ui/icons/Pencil.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import Pencil from '#lib/ui/icons/Pencil.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
 
 	type Props = {
 		open?: boolean;

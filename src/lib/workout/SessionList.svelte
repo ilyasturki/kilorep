@@ -2,15 +2,15 @@
 	import { flip } from 'svelte/animate';
 	import { prefersReducedMotion } from 'svelte/motion';
 
-	import type { Entry } from '$lib/workout/groups';
-	import AddRow from '$lib/ui/AddRow.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import { DragOrder, SETTLE } from '$lib/ui/dragOrder.svelte';
-	import DotsSixVertical from '$lib/ui/icons/DotsSixVertical.svelte';
-	import StackPlus from '$lib/ui/icons/StackPlus.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
-	import { press } from '$lib/ui/press';
+	import type { Entry } from '#lib/workout/groups.ts';
+	import AddRow from '#lib/ui/AddRow.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import { DragOrder, SETTLE } from '#lib/ui/dragOrder.svelte.ts';
+	import DotsSixVertical from '#lib/ui/icons/DotsSixVertical.svelte';
+	import StackPlus from '#lib/ui/icons/StackPlus.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		entries: Entry[];

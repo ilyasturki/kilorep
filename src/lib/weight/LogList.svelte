@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { decimal } from '$lib/format/locale';
-	import type { BodyweightEntry } from '$lib/domain/bodyweight';
-	import { monthGroups } from '$lib/domain/bodyweight';
-	import { formatLogDay, formatMonth, formatMonthMeta } from '$lib/weight/label';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import { press } from '$lib/ui/press';
+	import { decimal } from '#lib/format/locale.ts';
+	import type { BodyweightEntry } from '#lib/domain/bodyweight.ts';
+	import { monthGroups } from '#lib/domain/bodyweight.ts';
+	import { formatLogDay, formatMonth, formatMonthMeta } from '#lib/weight/label.ts';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		entries: BodyweightEntry[];

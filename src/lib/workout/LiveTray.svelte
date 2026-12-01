@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { weightStep } from '$lib/domain/exercise';
-	import { loadUnitLabel } from '$lib/exercises/label';
-	import type { Exercise } from '$lib/domain/exercise';
-	import type { History, SetCursor } from '$lib/domain/workout';
-	import Button from '$lib/ui/Button.svelte';
-	import { mediumMs } from '$lib/ui/motion';
-	import { press, SLOP } from '$lib/ui/press';
-	import Check from '$lib/ui/icons/Check.svelte';
-	import ActiveSet from '$lib/workout/ActiveSet.svelte';
+	import { weightStep } from '#lib/domain/exercise.ts';
+	import { loadUnitLabel } from '#lib/exercises/label.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import type { History, SetCursor } from '#lib/domain/workout.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { mediumMs } from '#lib/ui/motion.ts';
+	import { press, SLOP } from '#lib/ui/press.ts';
+	import Check from '#lib/ui/icons/Check.svelte';
+	import ActiveSet from '#lib/workout/ActiveSet.svelte';
 
 	type Props = {
 		cursor: SetCursor | null;

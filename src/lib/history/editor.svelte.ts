@@ -1,9 +1,9 @@
-import { localDateOf } from '$lib/domain/bodyweight';
-import { retime } from '$lib/domain/retime';
-import { canCommit, cursorFor, draftSet, markSet, settle } from '$lib/domain/workout';
-import type { FinishedWorkout } from '$lib/store/derive';
-import type { Store } from '$lib/store/store';
-import { WorkoutSession } from '$lib/workout/session.svelte';
+import { localDateOf } from '#lib/domain/bodyweight.ts';
+import { retime } from '#lib/domain/retime.ts';
+import { canCommit, cursorFor, draftSet, markSet, settle } from '#lib/domain/workout.ts';
+import type { FinishedWorkout } from '#lib/store/derive.ts';
+import type { Store } from '#lib/store/store.ts';
+import { WorkoutSession } from '#lib/workout/session.svelte.ts';
 
 export type Figure = 'weight' | 'reps';
 

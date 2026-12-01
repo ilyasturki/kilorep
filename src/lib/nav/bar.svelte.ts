@@ -1,16 +1,17 @@
 import { getContext, setContext } from 'svelte';
 
-import Barbell from '$lib/ui/icons/Barbell.svelte';
-import BarbellFill from '$lib/ui/icons/BarbellFill.svelte';
-import ChartBar from '$lib/ui/icons/ChartBar.svelte';
-import ChartBarFill from '$lib/ui/icons/ChartBarFill.svelte';
-import Gauge from '$lib/ui/icons/Gauge.svelte';
-import GaugeFill from '$lib/ui/icons/GaugeFill.svelte';
-import Gear from '$lib/ui/icons/Gear.svelte';
-import Stack from '$lib/ui/icons/Stack.svelte';
+import Barbell from '#lib/ui/icons/Barbell.svelte';
+import BarbellFill from '#lib/ui/icons/BarbellFill.svelte';
+import ChartBar from '#lib/ui/icons/ChartBar.svelte';
+import ChartBarFill from '#lib/ui/icons/ChartBarFill.svelte';
+import Gauge from '#lib/ui/icons/Gauge.svelte';
+import GaugeFill from '#lib/ui/icons/GaugeFill.svelte';
+import Gear from '#lib/ui/icons/Gear.svelte';
+import Stack from '#lib/ui/icons/Stack.svelte';
 
-import { activeWorkout } from '$lib/workout/active.svelte';
+import { activeWorkout } from '#lib/workout/active.svelte.ts';
 
+import type { ReadonlyURL } from '$app/state';
 import type { Component, Snippet } from 'svelte';
 
 export type NavIcon = Component<{ size?: number; class?: string }>;
@@ -100,7 +101,7 @@ const FROM = 'from';
  * to leave the session, and the browse list it is filed under is not where they came from.
  * A link that opens a screen out of its own branch says so, and `‹` reads that first.
  */
-export function backTo(url: URL, behind: string | null = null): string | null {
+export function backTo(url: ReadonlyURL, behind: string | null = null): string | null {
 	const from = url.searchParams.get(FROM);
 
 	// An address of ours and nothing else: one slash, and the character after it neither a

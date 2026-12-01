@@ -6,49 +6,56 @@
 </script>
 
 <script lang="ts">
-	import { shown } from '$lib/format/locale';
+	import { shown } from '#lib/format/locale.ts';
 	import { tick } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { goto } from '$app/navigation';
 
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { restAfter } from '$lib/domain/rest';
-	import { canCommit, prefillFor, tally } from '$lib/domain/workout';
-	import type { Pick } from '$lib/exercises/picker';
-	import type { Arms, SetType, SwapMode } from '$lib/domain/workout';
-	import { fillAppBar } from '$lib/nav/bar.svelte';
-	import { barIcon } from '$lib/nav/chrome';
-	import { finishOnto, leaveFor } from '$lib/nav/go';
-	import { exertionScale } from '$lib/settings/exertion.svelte';
-	import { restSettings } from '$lib/settings/rest.svelte';
-	import { syncSoon } from '$lib/sync/client';
-	import { restTimer } from '$lib/workout/rest.svelte';
-	import { templateTitle } from '$lib/templates/plan';
-	import { entriesWithMeta, entryOf, legName, legOf, setNote, shelfOf } from '$lib/workout/groups';
-	import { activeWorkout } from '$lib/workout/active.svelte';
-	import ExerciseBlock from '$lib/workout/ExerciseBlock.svelte';
-	import ExerciseOptionsMenu from '$lib/workout/ExerciseOptionsMenu.svelte';
-	import ExercisePickerSheet from '$lib/workout/ExercisePickerSheet.svelte';
-	import ExertionDialog from '$lib/workout/ExertionDialog.svelte';
-	import SwapSetsDialog from '$lib/workout/SwapSetsDialog.svelte';
-	import LiveLedger from '$lib/workout/LiveLedger.svelte';
-	import LiveTray from '$lib/workout/LiveTray.svelte';
-	import NoteSheet from '$lib/workout/NoteSheet.svelte';
-	import OverviewDrawer from '$lib/workout/OverviewDrawer.svelte';
-	import OverviewPeek from '$lib/workout/OverviewPeek.svelte';
-	import { persistSession } from '$lib/workout/persist.svelte';
-	import SetOptionsMenu from '$lib/workout/SetOptionsMenu.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import { mediumMs, smallMs } from '$lib/ui/motion';
-	import { coarsePointer } from '$lib/ui/pointer';
-	import { press, SLOP } from '$lib/ui/press';
-	import { fullyVisible, instantly, revealNearest, revealStart } from '$lib/ui/scroll';
-	import { deskViewport } from '$lib/ui/viewport';
-	import Stack from '$lib/ui/icons/Stack.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
-	import StackPlus from '$lib/ui/icons/StackPlus.svelte';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { restAfter } from '#lib/domain/rest.ts';
+	import { canCommit, prefillFor, tally } from '#lib/domain/workout.ts';
+	import type { Pick } from '#lib/exercises/picker.ts';
+	import type { Arms, SetType, SwapMode } from '#lib/domain/workout.ts';
+	import { fillAppBar } from '#lib/nav/bar.svelte.ts';
+	import { barIcon } from '#lib/nav/chrome.ts';
+	import { finishOnto, leaveFor } from '#lib/nav/go.ts';
+	import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+	import { restSettings } from '#lib/settings/rest.svelte.ts';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import { restTimer } from '#lib/workout/rest.svelte.ts';
+	import { templateTitle } from '#lib/templates/plan.ts';
+	import {
+		entriesWithMeta,
+		entryOf,
+		legName,
+		legOf,
+		setNote,
+		shelfOf
+	} from '#lib/workout/groups.ts';
+	import { activeWorkout } from '#lib/workout/active.svelte.ts';
+	import ExerciseBlock from '#lib/workout/ExerciseBlock.svelte';
+	import ExerciseOptionsMenu from '#lib/workout/ExerciseOptionsMenu.svelte';
+	import ExercisePickerSheet from '#lib/workout/ExercisePickerSheet.svelte';
+	import ExertionDialog from '#lib/workout/ExertionDialog.svelte';
+	import SwapSetsDialog from '#lib/workout/SwapSetsDialog.svelte';
+	import LiveLedger from '#lib/workout/LiveLedger.svelte';
+	import LiveTray from '#lib/workout/LiveTray.svelte';
+	import NoteSheet from '#lib/workout/NoteSheet.svelte';
+	import OverviewDrawer from '#lib/workout/OverviewDrawer.svelte';
+	import OverviewPeek from '#lib/workout/OverviewPeek.svelte';
+	import { persistSession } from '#lib/workout/persist.svelte.ts';
+	import SetOptionsMenu from '#lib/workout/SetOptionsMenu.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import { mediumMs, smallMs } from '#lib/ui/motion.ts';
+	import { coarsePointer } from '#lib/ui/pointer.ts';
+	import { press, SLOP } from '#lib/ui/press.ts';
+	import { fullyVisible, instantly, revealNearest, revealStart } from '#lib/ui/scroll.ts';
+	import { deskViewport } from '#lib/ui/viewport.ts';
+	import Stack from '#lib/ui/icons/Stack.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
+	import StackPlus from '#lib/ui/icons/StackPlus.svelte';
 
 	import type { PageProps } from './$types';
 

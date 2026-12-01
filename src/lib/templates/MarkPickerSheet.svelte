@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { ToggleGroup } from 'bits-ui';
 
-	import { MARK_COLOURS, MARK_ICONS } from '$lib/domain/template';
-	import type { MarkColour, MarkIcon, TemplateMark } from '$lib/domain/template';
-	import { markLabel, MARK_FILLS, MARK_GLYPHS, MARK_TILES } from '$lib/templates/marks';
-	import Button from '$lib/ui/Button.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import { press } from '$lib/ui/press';
+	import { MARK_COLOURS, MARK_ICONS } from '#lib/domain/template.ts';
+	import type { MarkColour, MarkIcon, TemplateMark } from '#lib/domain/template.ts';
+	import { markLabel, MARK_FILLS, MARK_GLYPHS, MARK_TILES } from '#lib/templates/marks.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		open?: boolean;

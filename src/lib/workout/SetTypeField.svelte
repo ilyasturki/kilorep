@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { SetType } from '$lib/domain/workout';
-	import Chip from '$lib/ui/Chip.svelte';
-	import ChipGroup from '$lib/ui/ChipGroup.svelte';
+	import type { SetType } from '#lib/domain/workout.ts';
+	import Chip from '#lib/ui/Chip.svelte';
+	import ChipGroup from '#lib/ui/ChipGroup.svelte';
 
 	type Props = {
 		value: SetType;

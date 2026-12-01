@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/server';
 
-import { bodyweightId, localDateOf, rollingAverage, weeklyRate } from '$lib/domain/bodyweight';
+import { bodyweightId, localDateOf, rollingAverage, weeklyRate } from '#lib/domain/bodyweight.ts';
 
 import type { Tools } from './context.ts';
 import { DATE, VERSION, failed, refused, reply, round, roundOrNull } from './format.ts';

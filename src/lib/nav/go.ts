@@ -1,11 +1,11 @@
 import { goto } from '$app/navigation';
 
-import { decideBack } from '$lib/nav/back';
-import { backTo, openedFrom } from '$lib/nav/bar.svelte';
-import { restamp, stack } from '$lib/nav/stack.svelte';
-import { closeTopOverlay, hasOpenOverlay } from '$lib/ui/overlays';
+import { decideBack } from '#lib/nav/back.ts';
+import { backTo, openedFrom } from '#lib/nav/bar.svelte.ts';
+import { restamp, stack } from '#lib/nav/stack.svelte.ts';
+import { closeTopOverlay, hasOpenOverlay } from '#lib/ui/overlays.ts';
 
-import type { BackDecision } from '$lib/nav/back';
+import type { BackDecision } from '#lib/nav/back.ts';
 
 let retreat: string | null = null;
 
@@ -45,7 +45,7 @@ export async function follow(decision: BackDecision): Promise<void> {
 			retreat = decision.path;
 
 			try {
-				await goto(decision.path, { replaceState: true });
+				await goto(decision.path, { replace: true });
 			} finally {
 				retreat = null;
 			}
@@ -85,7 +85,7 @@ export async function finishOnto(record: string): Promise<void> {
 	const origin = backTo(settled(), stack.behind);
 
 	// The browser's own, keeping SvelteKit's state: History is written under the record without
-	// being drawn, and a shallow `replaceState` would make a back into it redraw the session.
+	// being drawn, and a shallow `goto` would make a back into it redraw the session.
 	history.replaceState(history.state, '', openedFrom('/history', origin));
 	restamp();
 

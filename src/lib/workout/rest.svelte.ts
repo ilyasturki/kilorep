@@ -1,9 +1,9 @@
-import { MAX_REST_SECONDS, nudgedEnd, restLabel, restProgress } from '$lib/domain/rest';
-import type { RestStart } from '$lib/domain/rest';
-import { cancelRestEnd, scheduleRestEnd } from '$lib/notify/rest';
-import { getStore } from '$lib/store/store';
-import type { RestSnapshot } from '$lib/store/store';
-import { tapAlarm } from '$lib/ui/feedback';
+import { MAX_REST_SECONDS, nudgedEnd, restLabel, restProgress } from '#lib/domain/rest.ts';
+import type { RestStart } from '#lib/domain/rest.ts';
+import { cancelRestEnd, scheduleRestEnd } from '#lib/notify/rest.ts';
+import { getStore } from '#lib/store/store.ts';
+import type { RestSnapshot } from '#lib/store/store.ts';
+import { tapAlarm } from '#lib/ui/feedback.ts';
 
 class RestTimer {
 	public endsAt: number | null = $state(null);

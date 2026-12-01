@@ -1,5 +1,5 @@
-import type { ExertionScale } from '$lib/domain/exertion';
-import type { Store } from '$lib/store/store';
+import type { ExertionScale } from '#lib/domain/exertion.ts';
+import type { Store } from '#lib/store/store.ts';
 
 class ExertionScaleHolder {
 	public current: ExertionScale = $state('rpe');

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { barIcon } from '$lib/nav/chrome';
-	import { backDecision, follow } from '$lib/nav/go';
-	import CaretLeft from '$lib/ui/icons/CaretLeft.svelte';
-	import { press } from '$lib/ui/press';
+	import { barIcon } from '#lib/nav/chrome.ts';
+	import { backDecision, follow } from '#lib/nav/go.ts';
+	import CaretLeft from '#lib/ui/icons/CaretLeft.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	let {
 		href,

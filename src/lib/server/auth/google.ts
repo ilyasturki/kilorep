@@ -3,7 +3,8 @@ import { randomBytes, createHash } from 'node:crypto';
 import { GOOGLE_CALLBACK_PATH } from '../../api/routes.ts';
 import { isRecord, jsonObject } from '../json.ts';
 
-const AUTHORIZATION_ENDPOINT = 'https://accounts.google.com/o/oauth2/v2/auth';
+export const AUTHORIZATION_ORIGIN = 'https://accounts.google.com';
+const AUTHORIZATION_ENDPOINT = `${AUTHORIZATION_ORIGIN}/o/oauth2/v2/auth`;
 const TOKEN_ENDPOINT = 'https://oauth2.googleapis.com/token';
 
 // Google issues tokens under both spellings; narrowing this breaks real sign-ins.

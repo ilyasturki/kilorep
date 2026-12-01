@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { DEFAULT_REST_SECONDS, MAX_REST_SECONDS, defaultRestSettings } from '$lib/domain/rest';
+import { catalogById } from '#lib/catalog.ts';
+import { DEFAULT_REST_SECONDS, MAX_REST_SECONDS, defaultRestSettings } from '#lib/domain/rest.ts';
 import {
 	entryRest,
 	planDefaultRest,
@@ -13,10 +13,10 @@ import {
 	steppedRest,
 	targetNote,
 	templateTitle
-} from '$lib/templates/plan';
-import type { Planned, PlanRest } from '$lib/templates/plan';
-import type { Exercise } from '$lib/domain/exercise';
-import type { Template, TemplateExercise } from '$lib/domain/template';
+} from '#lib/templates/plan.ts';
+import type { Planned, PlanRest } from '#lib/templates/plan.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import type { Template, TemplateExercise } from '#lib/domain/template.ts';
 
 function planned(targets: (number | null)[]): TemplateExercise {
 	return {

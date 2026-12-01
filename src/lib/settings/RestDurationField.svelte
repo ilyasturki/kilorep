@@ -7,8 +7,8 @@
 		restDraft,
 		restLabel,
 		snapRestSeconds
-	} from '$lib/domain/rest';
-	import type { Entry } from '$lib/ui/StepperField.svelte';
+	} from '#lib/domain/rest.ts';
+	import type { Entry } from '#lib/ui/StepperField.svelte';
 
 	// A duration counts in a clock's units, not a number line's: it reads `2:30`, it is typed
 	// `2 3 0` on a pad that has no colon to offer, and wherever it lands it joins the same
@@ -23,7 +23,7 @@
 </script>
 
 <script lang="ts">
-	import StepperField from '$lib/ui/StepperField.svelte';
+	import StepperField from '#lib/ui/StepperField.svelte';
 
 	type Props = {
 		label: string;

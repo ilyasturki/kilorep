@@ -1,23 +1,23 @@
 <script lang="ts">
-	import { shown } from '$lib/format/locale';
-	import { armsOf, canCommit } from '$lib/domain/workout';
-	import type { Arms, SetCursor, SetType } from '$lib/domain/workout';
-	import { singleArmable } from '$lib/domain/exercise';
-	import type { Exercise } from '$lib/domain/exercise';
-	import { scaleName } from '$lib/domain/exertion';
-	import { hasGrips } from '$lib/domain/grip';
-	import { exertionScale } from '$lib/settings/exertion.svelte';
-	import ArmsField from '$lib/workout/ArmsField.svelte';
-	import GripField from '$lib/workout/GripField.svelte';
-	import SetTypeField from '$lib/workout/SetTypeField.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import ArrowCounterClockwise from '$lib/ui/icons/ArrowCounterClockwise.svelte';
-	import Backspace from '$lib/ui/icons/Backspace.svelte';
-	import Check from '$lib/ui/icons/Check.svelte';
-	import Gauge from '$lib/ui/icons/Gauge.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
+	import { shown } from '#lib/format/locale.ts';
+	import { armsOf, canCommit } from '#lib/domain/workout.ts';
+	import type { Arms, SetCursor, SetType } from '#lib/domain/workout.ts';
+	import { singleArmable } from '#lib/domain/exercise.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import { scaleName } from '#lib/domain/exertion.ts';
+	import { hasGrips } from '#lib/domain/grip.ts';
+	import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+	import ArmsField from '#lib/workout/ArmsField.svelte';
+	import GripField from '#lib/workout/GripField.svelte';
+	import SetTypeField from '#lib/workout/SetTypeField.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import ArrowCounterClockwise from '#lib/ui/icons/ArrowCounterClockwise.svelte';
+	import Backspace from '#lib/ui/icons/Backspace.svelte';
+	import Check from '#lib/ui/icons/Check.svelte';
+	import Gauge from '#lib/ui/icons/Gauge.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
 
 	type Props = {
 		open?: boolean;

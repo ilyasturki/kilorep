@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { dateFormat, decimal } from '$lib/format/locale';
-	import type { Exercise } from '$lib/domain/exercise';
-	import type { CarriedOn } from '$lib/domain/load';
-	import { estTrend, WEEK } from '$lib/domain/progress';
-	import type { PastSession } from '$lib/domain/stats';
-	import { bestEstimate } from '$lib/domain/stats';
-	import { loadLabel } from '$lib/exercises/label';
-	import LoadCalculator from '$lib/exercises/LoadCalculator.svelte';
-	import Sparkline from '$lib/progress/Sparkline.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import { press } from '$lib/ui/press';
+	import { dateFormat, decimal } from '#lib/format/locale.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import type { CarriedOn } from '#lib/domain/load.ts';
+	import { estTrend, WEEK } from '#lib/domain/progress.ts';
+	import type { PastSession } from '#lib/domain/stats.ts';
+	import { bestEstimate } from '#lib/domain/stats.ts';
+	import { loadLabel } from '#lib/exercises/label.ts';
+	import LoadCalculator from '#lib/exercises/LoadCalculator.svelte';
+	import Sparkline from '#lib/progress/Sparkline.svelte';
+	import Tooltip from '#lib/ui/Tooltip.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		exercise: Exercise;

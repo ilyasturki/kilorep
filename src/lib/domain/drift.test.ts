@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { applyDrift, driftFrom, hasDrift, hasSetDrift, planOffer } from '$lib/domain/drift';
-import type { SetDrift } from '$lib/domain/drift';
-import type { Exercise } from '$lib/domain/exercise';
-import type { Template, TemplateExercise } from '$lib/domain/template';
-import { replaceExercise } from '$lib/domain/workout';
-import type { SetType, Workout, WorkoutExercise, WorkoutSet } from '$lib/domain/workout';
+import { catalogById } from '#lib/catalog.ts';
+import { applyDrift, driftFrom, hasDrift, hasSetDrift, planOffer } from '#lib/domain/drift.ts';
+import type { SetDrift } from '#lib/domain/drift.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import type { Template, TemplateExercise } from '#lib/domain/template.ts';
+import { replaceExercise } from '#lib/domain/workout.ts';
+import type { SetType, Workout, WorkoutExercise, WorkoutSet } from '#lib/domain/workout.ts';
 
 type PlannedShape = [exerciseId: string, targets: (number | null)[]];
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { TemplateMark } from '$lib/domain/template';
-	import { MARK_FILLS, MARK_GLYPHS, MARK_TILES } from '$lib/templates/marks';
+	import type { TemplateMark } from '#lib/domain/template.ts';
+	import { MARK_FILLS, MARK_GLYPHS, MARK_TILES } from '#lib/templates/marks.ts';
 
 	let { mark }: { mark: TemplateMark | null } = $props();
 

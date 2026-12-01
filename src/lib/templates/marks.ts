@@ -1,21 +1,21 @@
 import type { Component } from 'svelte';
 
-import type { MarkColour, MarkIcon } from '$lib/domain/template';
-import ArrowFatDown from '$lib/ui/icons/ArrowFatDown.svelte';
-import ArrowFatUp from '$lib/ui/icons/ArrowFatUp.svelte';
-import Barbell from '$lib/ui/icons/Barbell.svelte';
-import Fire from '$lib/ui/icons/Fire.svelte';
-import Gauge from '$lib/ui/icons/Gauge.svelte';
-import HandFist from '$lib/ui/icons/HandFist.svelte';
-import Heartbeat from '$lib/ui/icons/Heartbeat.svelte';
-import Lightning from '$lib/ui/icons/Lightning.svelte';
-import Mountains from '$lib/ui/icons/Mountains.svelte';
-import PersonSimpleBike from '$lib/ui/icons/PersonSimpleBike.svelte';
-import PersonSimpleRun from '$lib/ui/icons/PersonSimpleRun.svelte';
-import SneakerMove from '$lib/ui/icons/SneakerMove.svelte';
-import Spiral from '$lib/ui/icons/Spiral.svelte';
-import Star from '$lib/ui/icons/Star.svelte';
-import Steps from '$lib/ui/icons/Steps.svelte';
+import type { MarkColour, MarkIcon } from '#lib/domain/template.ts';
+import ArrowFatDown from '#lib/ui/icons/ArrowFatDown.svelte';
+import ArrowFatUp from '#lib/ui/icons/ArrowFatUp.svelte';
+import Barbell from '#lib/ui/icons/Barbell.svelte';
+import Fire from '#lib/ui/icons/Fire.svelte';
+import Gauge from '#lib/ui/icons/Gauge.svelte';
+import HandFist from '#lib/ui/icons/HandFist.svelte';
+import Heartbeat from '#lib/ui/icons/Heartbeat.svelte';
+import Lightning from '#lib/ui/icons/Lightning.svelte';
+import Mountains from '#lib/ui/icons/Mountains.svelte';
+import PersonSimpleBike from '#lib/ui/icons/PersonSimpleBike.svelte';
+import PersonSimpleRun from '#lib/ui/icons/PersonSimpleRun.svelte';
+import SneakerMove from '#lib/ui/icons/SneakerMove.svelte';
+import Spiral from '#lib/ui/icons/Spiral.svelte';
+import Star from '#lib/ui/icons/Star.svelte';
+import Steps from '#lib/ui/icons/Steps.svelte';
 
 export const MARK_GLYPHS: Record<MarkIcon, Component<{ size?: number; class?: string }>> = {
 	push: ArrowFatUp,

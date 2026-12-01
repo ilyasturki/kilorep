@@ -1,4 +1,4 @@
-import type { Exercise } from '$lib/domain/exercise';
+import type { Exercise } from '#lib/domain/exercise.ts';
 
 export function normalize(raw: string): string {
 	return raw

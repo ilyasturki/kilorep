@@ -1,8 +1,8 @@
 import { redirect } from '@sveltejs/kit';
 
-import { getStore } from '$lib/store/store';
-import { activeWorkout, SESSION_DEP } from '$lib/workout/active.svelte';
-import { restTimer } from '$lib/workout/rest.svelte';
+import { getStore } from '#lib/store/store.ts';
+import { activeWorkout, SESSION_DEP } from '#lib/workout/active.svelte.ts';
+import { restTimer } from '#lib/workout/rest.svelte.ts';
 
 import type { PageLoad, PageLoadEvent } from './$types';
 

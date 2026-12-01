@@ -1,11 +1,11 @@
 import { error, redirect } from '@sveltejs/kit';
 
-import type { Exercise } from '$lib/domain/exercise';
-import { settleGrip } from '$lib/domain/grip';
-import { plansWith, startable } from '$lib/domain/template';
-import { foldedHref } from '$lib/exercises/link';
-import { getStore } from '$lib/store/store';
-import { RECORDS_DEP } from '$lib/sync/client';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { settleGrip } from '#lib/domain/grip.ts';
+import { plansWith, startable } from '#lib/domain/template.ts';
+import { foldedHref } from '#lib/exercises/link.ts';
+import { getStore } from '#lib/store/store.ts';
+import { RECORDS_DEP } from '#lib/sync/client.ts';
 
 import type { PageLoad } from './$types';
 

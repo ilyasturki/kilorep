@@ -1,25 +1,25 @@
 <script lang="ts">
-	import { dateFormat, decimal } from '$lib/format/locale';
+	import { dateFormat, decimal } from '#lib/format/locale.ts';
 	import { page } from '$app/state';
 
-	import { fillAppBar, openedFrom } from '$lib/nav/bar.svelte';
-	import { addressOf } from '$lib/nav/entries';
-	import { leave, leaveFor } from '$lib/nav/go';
-	import type { Exercise } from '$lib/domain/exercise';
-	import { bodyweightShareOf, carriedFrom, carriedOn } from '$lib/domain/load';
-	import { restLabel } from '$lib/domain/rest';
-	import { bestEstimate, rawPr } from '$lib/domain/stats';
-	import { addExercise, drawableMark, PLANNED_SET_COUNT, plansWith } from '$lib/domain/template';
-	import type { Template } from '$lib/domain/template';
-	import { gripLabel, musclesOf } from '$lib/domain/grip';
-	import type { PerformedSet } from '$lib/domain/workout';
-	import type { CustomDraft } from '$lib/domain/custom';
-	import { kin } from '$lib/exercises/browse';
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import CustomExerciseSheet from '$lib/exercises/CustomExerciseSheet.svelte';
-	import GripSheet from '$lib/exercises/GripSheet.svelte';
-	import EstimatedMax from '$lib/exercises/EstimatedMax.svelte';
-	import ExerciseIllustration from '$lib/exercises/ExerciseIllustration.svelte';
+	import { fillAppBar, openedFrom } from '#lib/nav/bar.svelte.ts';
+	import { addressOf } from '#lib/nav/entries.ts';
+	import { leave, leaveFor } from '#lib/nav/go.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import { bodyweightShareOf, carriedFrom, carriedOn } from '#lib/domain/load.ts';
+	import { restLabel } from '#lib/domain/rest.ts';
+	import { bestEstimate, rawPr } from '#lib/domain/stats.ts';
+	import { addExercise, drawableMark, PLANNED_SET_COUNT, plansWith } from '#lib/domain/template.ts';
+	import type { Template } from '#lib/domain/template.ts';
+	import { gripLabel, musclesOf } from '#lib/domain/grip.ts';
+	import type { PerformedSet } from '#lib/domain/workout.ts';
+	import type { CustomDraft } from '#lib/domain/custom.ts';
+	import { kin } from '#lib/exercises/browse.ts';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import CustomExerciseSheet from '#lib/exercises/CustomExerciseSheet.svelte';
+	import GripSheet from '#lib/exercises/GripSheet.svelte';
+	import EstimatedMax from '#lib/exercises/EstimatedMax.svelte';
+	import ExerciseIllustration from '#lib/exercises/ExerciseIllustration.svelte';
 	import {
 		lastSetLabel,
 		lastSinceLabel,
@@ -27,30 +27,30 @@
 		loadModeNote,
 		ordinal,
 		setFigures
-	} from '$lib/exercises/label';
-	import { restSettings } from '$lib/settings/rest.svelte';
-	import RestDurationField from '$lib/settings/RestDurationField.svelte';
-	import { narrowTo } from '$lib/store/derive';
-	import { getStore } from '$lib/store/store';
-	import { syncSoon } from '$lib/sync/client';
-	import { planLine, templateTitle } from '$lib/templates/plan';
-	import PlanPickerSheet from '$lib/templates/PlanPickerSheet.svelte';
-	import TemplateMark from '$lib/templates/TemplateMark.svelte';
-	import AddRow from '$lib/ui/AddRow.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Chip from '$lib/ui/Chip.svelte';
-	import ChipGroup from '$lib/ui/ChipGroup.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Switch from '$lib/ui/Switch.svelte';
-	import Textarea from '$lib/ui/Textarea.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
-	import { press } from '$lib/ui/press';
-	import Pencil from '$lib/ui/icons/Pencil.svelte';
-	import Plus from '$lib/ui/icons/Plus.svelte';
-	import { activeWorkout } from '$lib/workout/active.svelte';
-	import { persistSession } from '$lib/workout/persist.svelte';
+	} from '#lib/exercises/label.ts';
+	import { restSettings } from '#lib/settings/rest.svelte.ts';
+	import RestDurationField from '#lib/settings/RestDurationField.svelte';
+	import { narrowTo } from '#lib/store/derive.ts';
+	import { getStore } from '#lib/store/store.ts';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import { planLine, templateTitle } from '#lib/templates/plan.ts';
+	import PlanPickerSheet from '#lib/templates/PlanPickerSheet.svelte';
+	import TemplateMark from '#lib/templates/TemplateMark.svelte';
+	import AddRow from '#lib/ui/AddRow.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Chip from '#lib/ui/Chip.svelte';
+	import ChipGroup from '#lib/ui/ChipGroup.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Switch from '#lib/ui/Switch.svelte';
+	import Textarea from '#lib/ui/Textarea.svelte';
+	import Tooltip from '#lib/ui/Tooltip.svelte';
+	import { press } from '#lib/ui/press.ts';
+	import Pencil from '#lib/ui/icons/Pencil.svelte';
+	import Plus from '#lib/ui/icons/Plus.svelte';
+	import { activeWorkout } from '#lib/workout/active.svelte.ts';
+	import { persistSession } from '#lib/workout/persist.svelte.ts';
 
 	import type { PageProps } from './$types';
 

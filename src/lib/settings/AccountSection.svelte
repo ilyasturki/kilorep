@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { dateFormat } from '$lib/format/locale';
-	import { invalidateAll } from '$app/navigation';
+	import { dateFormat } from '#lib/format/locale.ts';
+	import { refreshAll } from '$app/navigation';
 
-	import { googleStartUrl, revokeOtherTokens, session, setPassword } from '$lib/api/auth';
-	import { ApiError } from '$lib/api/client';
-	import Section from '$lib/settings/Section.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Input from '$lib/ui/Input.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import Switch from '$lib/ui/Switch.svelte';
-	import GoogleLogo from '$lib/ui/icons/GoogleLogo.svelte';
+	import { googleStartUrl, revokeOtherTokens, session, setPassword } from '#lib/api/auth.ts';
+	import { ApiError } from '#lib/api/client.ts';
+	import Section from '#lib/settings/Section.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Input from '#lib/ui/Input.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import Switch from '#lib/ui/Switch.svelte';
+	import GoogleLogo from '#lib/ui/icons/GoogleLogo.svelte';
 
-	import type { Account } from '$lib/api/auth';
+	import type { Account } from '#lib/api/auth.ts';
 
 	type Props = {
 		user: Account;
@@ -57,7 +57,7 @@
 			onrevokedothers();
 			notice = revoked === 0 ? 'No other device was signed in.' : 'Every other device signed out.';
 
-			await invalidateAll();
+			await refreshAll();
 		} catch (error) {
 			othersError =
 				error instanceof ApiError ? error.message : 'could not sign out the other devices';
@@ -166,7 +166,7 @@
 			? 'Password changed, and every other device signed out.'
 			: 'Password changed.';
 
-		await invalidateAll();
+		await refreshAll();
 	}
 </script>
 

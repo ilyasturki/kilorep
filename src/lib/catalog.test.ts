@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { catalog, catalogById, FOLDED } from '$lib/catalog';
-import type { Exercise } from '$lib/domain/exercise';
-import { gripsOf, settleGrip } from '$lib/domain/grip';
-import { bodyweightShareOf } from '$lib/domain/load';
-import { normalize } from '$lib/domain/search';
-import drawn from '$lib/exercises/illustrations.json';
+import { catalog, catalogById, FOLDED } from '#lib/catalog.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { gripsOf, settleGrip } from '#lib/domain/grip.ts';
+import { bodyweightShareOf } from '#lib/domain/load.ts';
+import { normalize } from '#lib/domain/search.ts';
+import drawn from '#lib/exercises/illustrations.json';
 
 describe('catalog aliases', () => {
 	it('are spelled once each, non-empty, compared-form, and never the entry name', () => {

@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
-import type { Exercise } from '$lib/domain/exercise';
-import { MAX_REST_SECONDS, MIN_REST_SECONDS } from '$lib/domain/rest';
-import { settleGrip } from '$lib/domain/grip';
-import { MARK_COLOURS, MARK_ICONS } from '$lib/domain/template';
-import { foldedTo } from '$lib/store/fold';
-import type { TemplateEntry, TemplateExercise } from '$lib/domain/template';
-import type { WorkoutEntry, WorkoutExercise, WorkoutSet } from '$lib/domain/workout';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { MAX_REST_SECONDS, MIN_REST_SECONDS } from '#lib/domain/rest.ts';
+import { settleGrip } from '#lib/domain/grip.ts';
+import { MARK_COLOURS, MARK_ICONS } from '#lib/domain/template.ts';
+import { foldedTo } from '#lib/store/fold.ts';
+import type { TemplateEntry, TemplateExercise } from '#lib/domain/template.ts';
+import type { WorkoutEntry, WorkoutExercise, WorkoutSet } from '#lib/domain/workout.ts';
 
 function mint(): string {
 	return crypto.randomUUID();

@@ -1,4 +1,4 @@
-import { tapClick } from '$lib/ui/feedback';
+import { tapClick } from '#lib/ui/feedback.ts';
 
 // Everything that answers a tap, including the roles bits-ui puts on its own menu items,
 // tabs and switches — those never pass through `press`, and on Android they click too.

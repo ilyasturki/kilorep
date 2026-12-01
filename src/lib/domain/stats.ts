@@ -1,5 +1,5 @@
-import type { CarriedOn } from '$lib/domain/load';
-import type { PerformedSet } from '$lib/domain/workout';
+import type { CarriedOn } from '#lib/domain/load.ts';
+import type { PerformedSet } from '#lib/domain/workout.ts';
 
 export type PastSession = {
 	date: number;

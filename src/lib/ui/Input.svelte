@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ClassValue, HTMLInputAttributes } from 'svelte/elements';
-	import Field from '$lib/ui/Field.svelte';
+	import Field from '#lib/ui/Field.svelte';
 
 	type Props = Omit<HTMLInputAttributes, 'value' | 'class'> & {
 		label: string;

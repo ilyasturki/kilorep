@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { AlertDialog } from 'bits-ui';
-	import Button from '$lib/ui/Button.svelte';
-	import { registerOverlay } from '$lib/ui/overlays';
+	import Button from '#lib/ui/Button.svelte';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
 
 	type Props = {
 		open?: boolean;

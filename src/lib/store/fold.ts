@@ -1,6 +1,6 @@
-import { FOLDED } from '$lib/catalog';
-import type { Template } from '$lib/domain/template';
-import type { Workout } from '$lib/domain/workout';
+import { FOLDED } from '#lib/catalog.ts';
+import type { Template } from '#lib/domain/template.ts';
+import type { Workout } from '#lib/domain/workout.ts';
 
 function foldOf(exerciseId: string): { id: string; grip: string } | undefined {
 	return FOLDED[exerciseId];

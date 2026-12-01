@@ -1,13 +1,13 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/server';
 
-import { gripLabel } from '$lib/domain/grip';
-import { bodyweightShareOf, carriedOn } from '$lib/domain/load';
-import { REST_DEFAULT_ID, noteId, planRestId, restOverrideId } from '$lib/domain/preference';
-import { MAX_REST_SECONDS, MIN_REST_SECONDS, restSecondsFor } from '$lib/domain/rest';
-import { searchExercises } from '$lib/domain/search';
-import { estimated1Rm } from '$lib/domain/stats';
-import type { Workout } from '$lib/domain/workout';
+import { gripLabel } from '#lib/domain/grip.ts';
+import { bodyweightShareOf, carriedOn } from '#lib/domain/load.ts';
+import { REST_DEFAULT_ID, noteId, planRestId, restOverrideId } from '#lib/domain/preference.ts';
+import { MAX_REST_SECONDS, MIN_REST_SECONDS, restSecondsFor } from '#lib/domain/rest.ts';
+import { searchExercises } from '#lib/domain/search.ts';
+import { estimated1Rm } from '#lib/domain/stats.ts';
+import type { Workout } from '#lib/domain/workout.ts';
 
 import type { Tools } from './context.ts';
 import type { ToolReply } from './format.ts';

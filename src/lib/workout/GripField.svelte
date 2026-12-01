@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { Exercise } from '$lib/domain/exercise';
-	import { settleGrip } from '$lib/domain/grip';
-	import Chip from '$lib/ui/Chip.svelte';
-	import ChipGroup from '$lib/ui/ChipGroup.svelte';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import { settleGrip } from '#lib/domain/grip.ts';
+	import Chip from '#lib/ui/Chip.svelte';
+	import ChipGroup from '#lib/ui/ChipGroup.svelte';
 
 	type Props = {
 		meta: Exercise | undefined;

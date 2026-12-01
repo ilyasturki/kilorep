@@ -5,18 +5,18 @@ import {
 	freshSignIn,
 	revokeOtherTokens,
 	setPassword
-} from '$lib/server/auth/accounts';
-import { passwordProblem, verifyPassword } from '$lib/server/auth/password';
+} from '#lib/server/auth/accounts.ts';
+import { passwordProblem, verifyPassword } from '#lib/server/auth/password.ts';
 import {
 	acquireVerificationSlot,
 	clearLoginFailures,
 	loginBlocked,
 	recordLoginFailure,
 	saturated
-} from '$lib/server/auth/throttle';
-import { getDatabase } from '$lib/server/db/client';
-import { readJsonBody, requiredString } from '$lib/server/http/body';
-import { requireCredential } from '$lib/server/http/guards';
+} from '#lib/server/auth/throttle.ts';
+import { getDatabase } from '#lib/server/db/client.ts';
+import { readJsonBody, requiredString } from '#lib/server/http/body.ts';
+import { requireCredential } from '#lib/server/http/guards.ts';
 
 import type { RequestHandler } from './$types';
 
@@ -63,7 +63,7 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 		if (!correct) {
 			recordLoginFailure(address, user.email);
 
-			// 403, never 401: `$lib/api/client` drops the device token on any 401.
+			// 403, never 401: `#lib/api/client.ts` drops the device token on any 401.
 			error(403, 'current password is wrong');
 		}
 

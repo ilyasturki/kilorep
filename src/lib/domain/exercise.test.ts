@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { weightStep } from '$lib/domain/exercise';
-import type { Equipment } from '$lib/domain/exercise';
+import { weightStep } from '#lib/domain/exercise.ts';
+import type { Equipment } from '#lib/domain/exercise.ts';
 
 const up = (equipment: Equipment, from: number): number => weightStep(equipment, from, 1);
 const down = (equipment: Equipment, from: number): number => weightStep(equipment, from, -1);

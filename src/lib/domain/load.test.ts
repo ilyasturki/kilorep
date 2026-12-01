@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest';
 
-import type { BodyweightEntry } from '$lib/domain/bodyweight';
-import type { Exercise } from '$lib/domain/exercise';
-import { bodyweightOn, bodyweightShareOf, carriedFrom } from '$lib/domain/load';
+import type { BodyweightEntry } from '#lib/domain/bodyweight.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { bodyweightOn, bodyweightShareOf, carriedFrom } from '#lib/domain/load.ts';
 
 const log: BodyweightEntry[] = [
 	{ date: '2026-03-01', kg: 78 },

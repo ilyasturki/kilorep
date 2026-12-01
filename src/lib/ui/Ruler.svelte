@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { parseEntry, settle } from '$lib/domain/workout';
-	import { tapTick } from '$lib/ui/feedback';
-	import { easeFling, landing, STALE_MS } from '$lib/ui/fling';
-	import { keyboardUp, visiblePane, watchVisiblePane } from '$lib/ui/keyboard';
+	import { parseEntry, settle } from '#lib/domain/workout.ts';
+	import { tapTick } from '#lib/ui/feedback.ts';
+	import { easeFling, landing, STALE_MS } from '#lib/ui/fling.ts';
+	import { keyboardUp, visiblePane, watchVisiblePane } from '#lib/ui/keyboard.ts';
 
 	type Props = {
 		value: number;

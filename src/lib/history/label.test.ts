@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalog, catalogById } from '$lib/catalog';
+import { catalog, catalogById } from '#lib/catalog.ts';
 import {
 	completedSetCount,
 	exerciseCount,
@@ -10,8 +10,8 @@ import {
 	lastedLabel,
 	trainedWhen,
 	workoutTitle
-} from '$lib/history/label';
-import type { Workout, WorkoutSet } from '$lib/domain/workout';
+} from '#lib/history/label.ts';
+import type { Workout, WorkoutSet } from '#lib/domain/workout.ts';
 
 const [first, second] = catalog;
 

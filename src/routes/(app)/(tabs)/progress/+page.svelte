@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { dateFormat, decimal, numberFormat } from '$lib/format/locale';
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { rollingAverage, localDateOf, weeklyRate, windowed } from '$lib/domain/bodyweight';
-	import { loadFactor } from '$lib/domain/exercise';
-	import { carriedFrom, carriedOn } from '$lib/domain/load';
+	import { dateFormat, decimal, numberFormat } from '#lib/format/locale.ts';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { rollingAverage, localDateOf, weeklyRate, windowed } from '#lib/domain/bodyweight.ts';
+	import { loadFactor } from '#lib/domain/exercise.ts';
+	import { carriedFrom, carriedOn } from '#lib/domain/load.ts';
 	import {
 		estTrend,
 		mainLifts,
@@ -11,17 +11,17 @@
 		recentPrs,
 		rollingConsistency,
 		weeklyWork
-	} from '$lib/domain/progress';
-	import { setLabel } from '$lib/exercises/label';
-	import { openedFrom } from '$lib/nav/bar.svelte';
-	import Sparkline from '$lib/progress/Sparkline.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Tooltip from '$lib/ui/Tooltip.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import ChartBar from '$lib/ui/icons/ChartBar.svelte';
-	import { press } from '$lib/ui/press';
+	} from '#lib/domain/progress.ts';
+	import { setLabel } from '#lib/exercises/label.ts';
+	import { openedFrom } from '#lib/nav/bar.svelte.ts';
+	import Sparkline from '#lib/progress/Sparkline.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Tooltip from '#lib/ui/Tooltip.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import ChartBar from '#lib/ui/icons/ChartBar.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	import type { PageProps } from './$types';
 

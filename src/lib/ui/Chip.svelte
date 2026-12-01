@@ -26,7 +26,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { ToggleGroup } from 'bits-ui';
-	import { press } from '$lib/ui/press';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		value: string;

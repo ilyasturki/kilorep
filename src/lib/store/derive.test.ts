@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { catalog, catalogById } from '$lib/catalog';
-import { withCustoms } from '$lib/domain/custom';
-import { rawPr } from '$lib/domain/stats';
-import type { WorkoutEntry, WorkoutExercise, WorkoutSet } from '$lib/domain/workout';
+import { catalog, catalogById } from '#lib/catalog.ts';
+import { withCustoms } from '#lib/domain/custom.ts';
+import { rawPr } from '#lib/domain/stats.ts';
+import type { WorkoutEntry, WorkoutExercise, WorkoutSet } from '#lib/domain/workout.ts';
 
 import type { FinishedWorkout } from './derive.ts';
 import {

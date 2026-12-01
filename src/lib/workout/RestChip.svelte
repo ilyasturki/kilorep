@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { Popover } from 'bits-ui';
 
-	import { REST_NUDGE_SECONDS } from '$lib/domain/rest';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import { coarsePointer } from '$lib/ui/pointer';
-	import { press } from '$lib/ui/press';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import BellSlash from '$lib/ui/icons/BellSlash.svelte';
-	import Timer from '$lib/ui/icons/Timer.svelte';
-	import { restTimer } from '$lib/workout/rest.svelte';
+	import { REST_NUDGE_SECONDS } from '#lib/domain/rest.ts';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import { coarsePointer } from '#lib/ui/pointer.ts';
+	import { press } from '#lib/ui/press.ts';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import BellSlash from '#lib/ui/icons/BellSlash.svelte';
+	import Timer from '#lib/ui/icons/Timer.svelte';
+	import { restTimer } from '#lib/workout/rest.svelte.ts';
 
 	let open = $state(false);
 

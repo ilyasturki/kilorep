@@ -1,4 +1,4 @@
-import { FOLDED } from '$lib/catalog';
+import { FOLDED } from '#lib/catalog.ts';
 
 const GRIP = 'grip';
 

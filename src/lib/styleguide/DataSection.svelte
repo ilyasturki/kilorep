@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { catalogById } from '$lib/catalog';
-	import { rollingAverage } from '$lib/domain/bodyweight';
-	import EstimatedMax from '$lib/exercises/EstimatedMax.svelte';
-	import ExerciseIllustration from '$lib/exercises/ExerciseIllustration.svelte';
-	import LoadCalculator from '$lib/exercises/LoadCalculator.svelte';
-	import Sparkline from '$lib/progress/Sparkline.svelte';
-	import Card from '$lib/styleguide/Card.svelte';
-	import Spec from '$lib/styleguide/Spec.svelte';
-	import { caption } from '$lib/styleguide/chrome';
+	import { catalogById } from '#lib/catalog.ts';
+	import { rollingAverage } from '#lib/domain/bodyweight.ts';
+	import EstimatedMax from '#lib/exercises/EstimatedMax.svelte';
+	import ExerciseIllustration from '#lib/exercises/ExerciseIllustration.svelte';
+	import LoadCalculator from '#lib/exercises/LoadCalculator.svelte';
+	import Sparkline from '#lib/progress/Sparkline.svelte';
+	import Card from '#lib/styleguide/Card.svelte';
+	import Spec from '#lib/styleguide/Spec.svelte';
+	import { caption } from '#lib/styleguide/chrome.ts';
 	import {
 		bench,
 		benchSessions,
 		bodyweightSeries,
 		NOW,
 		trendPoints
-	} from '$lib/styleguide/fixtures';
-	import TrendChart from '$lib/weight/TrendChart.svelte';
+	} from '#lib/styleguide/fixtures.ts';
+	import TrendChart from '#lib/weight/TrendChart.svelte';
 
 	const dots = bodyweightSeries();
 	const line = rollingAverage(dots);

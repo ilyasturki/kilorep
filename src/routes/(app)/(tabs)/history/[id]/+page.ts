@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 
-import { getStore } from '$lib/store/store';
-import { offerStands } from '$lib/templates/offer';
+import { getStore } from '#lib/store/store.ts';
+import { offerStands } from '#lib/templates/offer.ts';
 
 import type { PageLoad } from './$types';
 

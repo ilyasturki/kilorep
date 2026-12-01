@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Entries } from './entries';
 
-import { behindOf, entriesAfter, HISTORY_INDEX, stepOf } from './entries';
+import { behindOf, entriesAfter, HISTORY_INDEX, HISTORY_METADATA, stepOf } from './entries';
 
 describe('stepOf', () => {
 	it('counts a link, a goto or a form that moved the index up as a push', () => {
@@ -75,15 +75,18 @@ describe('behindOf', () => {
 });
 
 describe('HISTORY_INDEX', () => {
-	it('is the key SvelteKit stamps on every history entry it writes', () => {
-		const [constants] = Object.values(
-			import.meta.glob<string>('/node_modules/@sveltejs/kit/src/runtime/client/constants.js', {
-				query: '?raw',
-				import: 'default',
-				eager: true
-			})
+	it('is the counter SvelteKit stamps on every history entry it writes', () => {
+		const sources = import.meta.glob<string>(
+			[
+				'/node_modules/@sveltejs/kit/src/runtime/client/constants.js',
+				'/node_modules/@sveltejs/kit/src/runtime/client/client.js'
+			],
+			{ query: '?raw', import: 'default', eager: true }
 		);
+		const constants = sources['/node_modules/@sveltejs/kit/src/runtime/client/constants.js'];
+		const client = sources['/node_modules/@sveltejs/kit/src/runtime/client/client.js'];
 
-		expect(constants).toContain(`HISTORY_INDEX = '${HISTORY_INDEX}'`);
+		expect(constants).toContain(`HISTORY_METADATA_KEY = '${HISTORY_METADATA}'`);
+		expect(client).toContain(`${HISTORY_INDEX}: (current_history_index += `);
 	});
 });

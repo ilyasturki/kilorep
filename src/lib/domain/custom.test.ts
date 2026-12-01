@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalog } from '$lib/catalog';
+import { catalog } from '#lib/catalog.ts';
 import {
 	CUSTOM_DEFAULT_GRIP,
 	customExerciseId,
@@ -11,10 +11,10 @@ import {
 	sameName,
 	settleDraft,
 	withCustoms
-} from '$lib/domain/custom';
-import type { CustomExercisePreference, PreferenceRow } from '$lib/domain/custom';
-import { gripLabel, gripsOf, settleGrip } from '$lib/domain/grip';
-import { noteId } from '$lib/domain/preference';
+} from '#lib/domain/custom.ts';
+import type { CustomExercisePreference, PreferenceRow } from '#lib/domain/custom.ts';
+import { gripLabel, gripsOf, settleGrip } from '#lib/domain/grip.ts';
+import { noteId } from '#lib/domain/preference.ts';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 

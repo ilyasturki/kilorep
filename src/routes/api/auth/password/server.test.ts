@@ -7,21 +7,21 @@ import {
 	issueToken,
 	resolveGoogleIdentity,
 	verifyLogin
-} from '$lib/server/auth/accounts';
-import type { Credential } from '$lib/server/auth/session';
-import { resolveCredential } from '$lib/server/auth/session';
-import { resetLoginThrottle } from '$lib/server/auth/throttle';
-import type { Database } from '$lib/server/db/client';
-import { createDatabase } from '$lib/server/db/client';
-import { runMigrations } from '$lib/server/db/migrate';
-import type { AuthToken, User } from '$lib/server/db/schema';
-import { authTokens } from '$lib/server/db/schema';
+} from '#lib/server/auth/accounts.ts';
+import type { Credential } from '#lib/server/auth/session.ts';
+import { resolveCredential } from '#lib/server/auth/session.ts';
+import { resetLoginThrottle } from '#lib/server/auth/throttle.ts';
+import type { Database } from '#lib/server/db/client.ts';
+import { createDatabase } from '#lib/server/db/client.ts';
+import { runMigrations } from '#lib/server/db/migrate.ts';
+import type { AuthToken, User } from '#lib/server/db/schema.ts';
+import { authTokens } from '#lib/server/db/schema.ts';
 
 import { POST as changePassword } from './+server.ts';
 
 const current = vi.hoisted(() => ({ db: null as Database | null }));
 
-vi.mock('$lib/server/db/client', async (importOriginal) => {
+vi.mock('#lib/server/db/client.ts', async (importOriginal) => {
 	const actual = await importOriginal<{ createDatabase: typeof createDatabase }>();
 
 	return { createDatabase: actual.createDatabase, getDatabase: (): Database | null => current.db };

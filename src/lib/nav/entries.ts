@@ -1,5 +1,6 @@
-// SvelteKit's own counter in `history.state`: a push moves it up by one, a replace leaves it.
-export const HISTORY_INDEX = 'sveltekit:history';
+// SvelteKit's own stamp in `history.state`, holding a counter a push moves up by one and a replace leaves.
+export const HISTORY_METADATA = 'sveltekit:metadata';
+export const HISTORY_INDEX = 'historyIndex';
 
 export type EnterReason = 'navigate' | 'reload' | 'back_forward' | 'prerender';
 

@@ -1,21 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { goto } from '$app/navigation';
-import { closeTopOverlay, hasOpenOverlay, registerOverlay } from '$lib/ui/overlays';
+import { closeTopOverlay, hasOpenOverlay, registerOverlay } from '#lib/ui/overlays.ts';
 
 import { stack } from './stack.svelte';
 
 import { backDecision, closesOverlay, follow, goBack, leave, leaveFor, retreatingTo } from './go';
 
-vi.mock('$lib/ui/icons/Barbell.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/BarbellFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/ChartBar.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/ChartBarFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Gauge.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/GaugeFill.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Gear.svelte', () => ({ default: {} }));
-vi.mock('$lib/ui/icons/Stack.svelte', () => ({ default: {} }));
-vi.mock('$lib/workout/active.svelte', () => ({ activeWorkout: { session: null } }));
+vi.mock('#lib/ui/icons/Barbell.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/BarbellFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/ChartBar.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/ChartBarFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Gauge.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/GaugeFill.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Gear.svelte', () => ({ default: {} }));
+vi.mock('#lib/ui/icons/Stack.svelte', () => ({ default: {} }));
+vi.mock('#lib/workout/active.svelte.ts', () => ({ activeWorkout: { session: null } }));
 vi.mock('./stack.svelte', () => ({ stack: { behind: null, at: null } }));
 
 const seen: string[] = [];
@@ -69,7 +69,7 @@ describe('a back press', () => {
 		await goBack();
 
 		expect(back).not.toHaveBeenCalled();
-		expect(goto).toHaveBeenCalledWith('/history', { replaceState: true });
+		expect(goto).toHaveBeenCalledWith('/history', { replace: true });
 		expect(seen).toEqual(['goto /history retreating=true']);
 		expect(retreatingTo('/history')).toBe(false);
 	});
@@ -120,7 +120,7 @@ describe('a jump whose source is spent', () => {
 
 		await leaveFor('/train/live');
 
-		expect(goto).toHaveBeenCalledWith('/train/live', { replaceState: true });
+		expect(goto).toHaveBeenCalledWith('/train/live', { replace: true });
 	});
 
 	it('ignores an overlay still closing, which a confirm that deletes always is', async () => {
@@ -145,7 +145,7 @@ describe('a jump whose source is spent', () => {
 
 		await leave('/plan/templates');
 
-		expect(goto).toHaveBeenCalledWith('/plan/templates', { replaceState: true });
+		expect(goto).toHaveBeenCalledWith('/plan/templates', { replace: true });
 	});
 });
 

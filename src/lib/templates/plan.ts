@@ -1,4 +1,4 @@
-import type { Exercise } from '$lib/domain/exercise';
+import type { Exercise } from '#lib/domain/exercise.ts';
 import {
 	MAX_REST_SECONDS,
 	MIN_REST_SECONDS,
@@ -6,11 +6,11 @@ import {
 	restSecondsFor,
 	roundLeg,
 	snapRestSeconds
-} from '$lib/domain/rest';
-import type { RestSettings } from '$lib/domain/rest';
-import type { NextUp } from '$lib/domain/rotation';
-import type { Template, TemplateExercise } from '$lib/domain/template';
-import { entryTitle, unknownExercise } from '$lib/workout/groups';
+} from '#lib/domain/rest.ts';
+import type { RestSettings } from '#lib/domain/rest.ts';
+import type { NextUp } from '#lib/domain/rotation.ts';
+import type { Template, TemplateExercise } from '#lib/domain/template.ts';
+import { entryTitle, unknownExercise } from '#lib/workout/groups.ts';
 
 export type Planned = {
 	id: string;

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { exerciseHref, foldedHref } from '$lib/exercises/link';
+import { exerciseHref, foldedHref } from '#lib/exercises/link.ts';
 
 describe('exerciseHref', () => {
 	test('a plain address when nothing rides along', () => {

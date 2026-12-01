@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { catalog } from '$lib/catalog';
-	import type { CustomDraft } from '$lib/domain/custom';
-	import { sameName } from '$lib/domain/custom';
-	import { EQUIPMENT, MUSCLES } from '$lib/domain/exercise';
-	import type { Equipment, LoadMode, Muscle } from '$lib/domain/exercise';
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Chip from '$lib/ui/Chip.svelte';
-	import ChipGroup from '$lib/ui/ChipGroup.svelte';
-	import Input from '$lib/ui/Input.svelte';
-	import Select from '$lib/ui/Select.svelte';
+	import { catalog } from '#lib/catalog.ts';
+	import type { CustomDraft } from '#lib/domain/custom.ts';
+	import { sameName } from '#lib/domain/custom.ts';
+	import { EQUIPMENT, MUSCLES } from '#lib/domain/exercise.ts';
+	import type { Equipment, LoadMode, Muscle } from '#lib/domain/exercise.ts';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Chip from '#lib/ui/Chip.svelte';
+	import ChipGroup from '#lib/ui/ChipGroup.svelte';
+	import Input from '#lib/ui/Input.svelte';
+	import Select from '#lib/ui/Select.svelte';
 
 	type Props = {
 		/** The exercise being edited, or null for a new one. */

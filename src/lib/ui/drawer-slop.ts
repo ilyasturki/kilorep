@@ -1,4 +1,4 @@
-import { SLOP } from '$lib/ui/press';
+import { SLOP } from '#lib/ui/press.ts';
 
 type Handlers = {
 	onpointerdown: (event: PointerEvent) => void;

@@ -1,4 +1,4 @@
-import type { Credential } from '$lib/server/auth/session';
+import type { Credential } from '#lib/server/auth/session.ts';
 
 declare global {
 	interface ImportMetaEnv {

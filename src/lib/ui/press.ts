@@ -1,7 +1,7 @@
 import type { Attachment } from 'svelte/attachments';
-import { tapHold } from '$lib/ui/feedback';
-import { coarsePointer } from '$lib/ui/pointer';
-import { Ripple } from '$lib/ui/ripple';
+import { tapHold } from '#lib/ui/feedback.ts';
+import { coarsePointer } from '#lib/ui/pointer.ts';
+import { Ripple } from '#lib/ui/ripple.ts';
 
 // Must match dragOrder.svelte.ts: one hold length and one slop across all gestures.
 export const HOLD_MS = 500;

@@ -7,20 +7,20 @@
 </script>
 
 <script lang="ts">
-	import { sameName } from '$lib/domain/custom';
-	import { matchRange, searchExercises } from '$lib/domain/search';
-	import type { Equipment, Exercise } from '$lib/domain/exercise';
-	import { countOf, sections } from '$lib/exercises/browse';
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import ExerciseIllustration from '$lib/exercises/ExerciseIllustration.svelte';
-	import { lastSetLabel, lastSinceLabel, setLabel } from '$lib/exercises/label';
-	import type { Heaviest, LastPerformed } from '$lib/store/derive';
-	import AddRow from '$lib/ui/AddRow.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import MagnifyingGlass from '$lib/ui/icons/MagnifyingGlass.svelte';
-	import Plus from '$lib/ui/icons/Plus.svelte';
-	import { press } from '$lib/ui/press';
+	import { sameName } from '#lib/domain/custom.ts';
+	import { matchRange, searchExercises } from '#lib/domain/search.ts';
+	import type { Equipment, Exercise } from '#lib/domain/exercise.ts';
+	import { countOf, sections } from '#lib/exercises/browse.ts';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import ExerciseIllustration from '#lib/exercises/ExerciseIllustration.svelte';
+	import { lastSetLabel, lastSinceLabel, setLabel } from '#lib/exercises/label.ts';
+	import type { Heaviest, LastPerformed } from '#lib/store/derive.ts';
+	import AddRow from '#lib/ui/AddRow.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import MagnifyingGlass from '#lib/ui/icons/MagnifyingGlass.svelte';
+	import Plus from '#lib/ui/icons/Plus.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		query: string;

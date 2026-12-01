@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import ClockCounterClockwise from '$lib/ui/icons/ClockCounterClockwise.svelte';
-	import Eye from '$lib/ui/icons/Eye.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import ClockCounterClockwise from '#lib/ui/icons/ClockCounterClockwise.svelte';
+	import Eye from '#lib/ui/icons/Eye.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
 
 	type Props = {
 		open?: boolean;

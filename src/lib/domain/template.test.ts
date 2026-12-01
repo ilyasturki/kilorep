@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { MAX_REST_SECONDS, MIN_REST_SECONDS, defaultRestSettings } from '$lib/domain/rest';
+import { catalogById } from '#lib/catalog.ts';
+import { MAX_REST_SECONDS, MIN_REST_SECONDS, defaultRestSettings } from '#lib/domain/rest.ts';
 import {
 	addExercise,
 	addExerciseTo,
@@ -35,9 +35,9 @@ import {
 	startFrom,
 	supersetWith,
 	templateFrom
-} from '$lib/domain/template';
-import type { Template, TemplateMark } from '$lib/domain/template';
-import { freshWorkout } from '$lib/domain/fixture';
+} from '#lib/domain/template.ts';
+import type { Template, TemplateMark } from '#lib/domain/template.ts';
+import { freshWorkout } from '#lib/domain/fixture.ts';
 
 let n = 0;
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { dateFormat, decimal } from '$lib/format/locale';
-	import type { BodyweightEntry } from '$lib/domain/bodyweight';
+	import { dateFormat, decimal } from '#lib/format/locale.ts';
+	import type { BodyweightEntry } from '#lib/domain/bodyweight.ts';
 
 	type Props = {
 		dots: BodyweightEntry[];

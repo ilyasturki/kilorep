@@ -6,7 +6,7 @@ import {
 	formatMonthMeta,
 	formatRangeStats,
 	formatSheetDay
-} from '$lib/weight/label';
+} from '#lib/weight/label.ts';
 
 const today = '2026-08-05';
 

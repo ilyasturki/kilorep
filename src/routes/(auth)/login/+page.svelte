@@ -2,13 +2,13 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import { googleStartUrl, login } from '$lib/api/auth';
-	import { ApiError } from '$lib/api/client';
-	import { resolveRedirect } from '$lib/api/redirect';
-	import favicon from '$lib/assets/favicon.svg';
-	import Button from '$lib/ui/Button.svelte';
-	import Input from '$lib/ui/Input.svelte';
-	import GoogleLogo from '$lib/ui/icons/GoogleLogo.svelte';
+	import { googleStartUrl, login } from '#lib/api/auth.ts';
+	import { ApiError } from '#lib/api/client.ts';
+	import { resolveRedirect } from '#lib/api/redirect.ts';
+	import favicon from '#lib/assets/favicon.svg';
+	import Button from '#lib/ui/Button.svelte';
+	import Input from '#lib/ui/Input.svelte';
+	import GoogleLogo from '#lib/ui/icons/GoogleLogo.svelte';
 
 	import type { PageProps } from './$types';
 
@@ -31,7 +31,7 @@
 	);
 
 	function fold(open: boolean): string {
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 
 		url.searchParams.delete('error');
 		if (open) {
@@ -66,7 +66,7 @@
 			return;
 		}
 
-		await goto(destination, { invalidateAll: true, replaceState: true });
+		await goto(destination, { refreshAll: true, replace: true });
 	}
 </script>
 

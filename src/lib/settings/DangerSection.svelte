@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { deleteAccount } from '$lib/api/auth';
-	import { ApiError } from '$lib/api/client';
-	import Section from '$lib/settings/Section.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Input from '$lib/ui/Input.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
+	import { deleteAccount } from '#lib/api/auth.ts';
+	import { ApiError } from '#lib/api/client.ts';
+	import Section from '#lib/settings/Section.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Input from '#lib/ui/Input.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 
-	import type { Account } from '$lib/api/auth';
+	import type { Account } from '#lib/api/auth.ts';
 
 	type Props = {
 		user: Account;

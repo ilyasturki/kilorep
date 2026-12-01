@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { goto, invalidate, invalidateAll } from '$app/navigation';
+	import { goto, invalidate, refreshAll } from '$app/navigation';
 
-	import { logout } from '$lib/api/auth';
-	import HandoverSheet from '$lib/app/HandoverSheet.svelte';
-	import { wireSyncTriggers } from '$lib/app/triggers';
-	import AppBar from '$lib/nav/AppBar.svelte';
-	import { createAppBarSlot } from '$lib/nav/bar.svelte';
-	import { slideNavigation } from '$lib/nav/transitions';
-	import { getStore } from '$lib/store/store';
-	import { RECORDS_DEP, onPulled } from '$lib/sync/client';
-	import { activeWorkout } from '$lib/workout/active.svelte';
+	import { logout } from '#lib/api/auth.ts';
+	import HandoverSheet from '#lib/app/HandoverSheet.svelte';
+	import { wireSyncTriggers } from '#lib/app/triggers.ts';
+	import AppBar from '#lib/nav/AppBar.svelte';
+	import { createAppBarSlot } from '#lib/nav/bar.svelte.ts';
+	import { slideNavigation } from '#lib/nav/transitions.ts';
+	import { getStore } from '#lib/store/store.ts';
+	import { RECORDS_DEP, onPulled } from '#lib/sync/client.ts';
+	import { activeWorkout } from '#lib/workout/active.svelte.ts';
 
 	import type { LayoutProps } from './$types';
 
@@ -20,7 +20,7 @@
 	slideNavigation();
 
 	// Through a `$derived` so the id is compared rather than the load's result: every
-	// `invalidateAll` hands back a fresh `data`, and re-wiring on each one would cancel
+	// `refreshAll` hands back a fresh `data`, and re-wiring on each one would cancel
 	// the debounced sync of the write that caused it.
 	const account = $derived(data.user?.id ?? null);
 
@@ -56,7 +56,7 @@
 			await store.adopt(id);
 		}
 
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	// Cancelling leaves the browser as it was found, which means leaving the account that
@@ -68,7 +68,7 @@
 			/* empty */
 		}
 
-		await goto('/login', { invalidateAll: true, replaceState: true });
+		await goto('/login', { refreshAll: true, replace: true });
 	}
 </script>
 

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 
-	import type { CustomDraft } from '$lib/domain/custom';
-	import CustomExerciseForm from '$lib/exercises/CustomExerciseForm.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
+	import type { CustomDraft } from '#lib/domain/custom.ts';
+	import CustomExerciseForm from '#lib/exercises/CustomExerciseForm.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 
 	type Props = {
 		open?: boolean;

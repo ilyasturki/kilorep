@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ClassValue, HTMLTextareaAttributes } from 'svelte/elements';
-	import Field from '$lib/ui/Field.svelte';
+	import Field from '#lib/ui/Field.svelte';
 
 	type Props = Omit<HTMLTextareaAttributes, 'value' | 'class'> & {
 		label: string;

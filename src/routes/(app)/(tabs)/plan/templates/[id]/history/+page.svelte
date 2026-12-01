@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { formatWhen, trainedWhen, workoutMeta } from '$lib/history/label';
+	import { formatWhen, trainedWhen, workoutMeta } from '#lib/history/label.ts';
 	import { page } from '$app/state';
 
-	import { fillAppBar, openedFrom } from '$lib/nav/bar.svelte';
-	import { addressOf } from '$lib/nav/entries';
-	import { templateTitle } from '$lib/templates/plan';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import ClockCounterClockwise from '$lib/ui/icons/ClockCounterClockwise.svelte';
+	import { fillAppBar, openedFrom } from '#lib/nav/bar.svelte.ts';
+	import { addressOf } from '#lib/nav/entries.ts';
+	import { templateTitle } from '#lib/templates/plan.ts';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import ClockCounterClockwise from '#lib/ui/icons/ClockCounterClockwise.svelte';
 
 	import type { PageProps } from './$types';
 

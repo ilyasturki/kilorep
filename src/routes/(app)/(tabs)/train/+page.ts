@@ -1,7 +1,7 @@
-import { historyFrom, lastGripsFrom } from '$lib/store/derive';
-import { getStore } from '$lib/store/store';
-import { RECORDS_DEP } from '$lib/sync/client';
-import { activeWorkout, SESSION_DEP } from '$lib/workout/active.svelte';
+import { historyFrom, lastGripsFrom } from '#lib/store/derive.ts';
+import { getStore } from '#lib/store/store.ts';
+import { RECORDS_DEP } from '#lib/sync/client.ts';
+import { activeWorkout, SESSION_DEP } from '#lib/workout/active.svelte.ts';
 
 import type { PageLoad } from './$types';
 

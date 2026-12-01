@@ -1,13 +1,13 @@
 import { and, eq, isNull } from 'drizzle-orm';
 
-import { catalog as shipped } from '$lib/catalog';
-import type { BodyweightEntry } from '$lib/domain/bodyweight';
-import type { Catalog } from '$lib/domain/custom';
-import { withCustoms } from '$lib/domain/custom';
-import type { Exercise } from '$lib/domain/exercise';
-import { loadFactor } from '$lib/domain/exercise';
-import type { Carried } from '$lib/domain/load';
-import { carriedFrom } from '$lib/domain/load';
+import { catalog as shipped } from '#lib/catalog.ts';
+import type { BodyweightEntry } from '#lib/domain/bodyweight.ts';
+import type { Catalog } from '#lib/domain/custom.ts';
+import { withCustoms } from '#lib/domain/custom.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { loadFactor } from '#lib/domain/exercise.ts';
+import type { Carried } from '#lib/domain/load.ts';
+import { carriedFrom } from '#lib/domain/load.ts';
 import {
 	NOTE_PREFIX,
 	REST_DEFAULT_ID,
@@ -17,17 +17,17 @@ import {
 	isRestOverridePreference,
 	planRestTemplate,
 	restOverrideExercise
-} from '$lib/domain/preference';
-import { defaultRestSettings } from '$lib/domain/rest';
-import type { RestSettings } from '$lib/domain/rest';
-import { lastDoneByTemplate } from '$lib/domain/rotation';
-import type { PastSession } from '$lib/domain/stats';
-import type { Template } from '$lib/domain/template';
-import { byRank } from '$lib/domain/template';
-import type { FinishedWorkout, LastPerformed } from '$lib/store/derive';
-import { lastPerformedFrom, sessionsByExercise } from '$lib/store/derive';
-import { foldTemplate, foldWorkout } from '$lib/store/fold';
-import type { RecordKind } from '$lib/sync/protocol';
+} from '#lib/domain/preference.ts';
+import { defaultRestSettings } from '#lib/domain/rest.ts';
+import type { RestSettings } from '#lib/domain/rest.ts';
+import { lastDoneByTemplate } from '#lib/domain/rotation.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import type { Template } from '#lib/domain/template.ts';
+import { byRank } from '#lib/domain/template.ts';
+import type { FinishedWorkout, LastPerformed } from '#lib/store/derive.ts';
+import { lastPerformedFrom, sessionsByExercise } from '#lib/store/derive.ts';
+import { foldTemplate, foldWorkout } from '#lib/store/fold.ts';
+import type { RecordKind } from '#lib/sync/protocol.ts';
 
 import type { Database } from '../db/client.ts';
 import { records } from '../db/schema.ts';

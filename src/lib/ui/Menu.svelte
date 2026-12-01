@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { DropdownMenu } from 'bits-ui';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import { coarsePointer } from '$lib/ui/pointer';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import { coarsePointer } from '#lib/ui/pointer.ts';
 
 	type Props = {
 		open?: boolean;

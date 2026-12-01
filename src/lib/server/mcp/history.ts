@@ -1,13 +1,13 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/server';
 
-import type { Drift } from '$lib/domain/drift';
-import { driftFrom, hasSetDrift } from '$lib/domain/drift';
-import { gripLabel } from '$lib/domain/grip';
-import { lastedOf, momentOf, retime } from '$lib/domain/retime';
-import type { Workout, WorkoutEntry } from '$lib/domain/workout';
-import { completedSetCount, exerciseCount, workoutTitle } from '$lib/history/label';
-import type { FinishedWorkout } from '$lib/store/derive';
+import type { Drift } from '#lib/domain/drift.ts';
+import { driftFrom, hasSetDrift } from '#lib/domain/drift.ts';
+import { gripLabel } from '#lib/domain/grip.ts';
+import { lastedOf, momentOf, retime } from '#lib/domain/retime.ts';
+import type { Workout, WorkoutEntry } from '#lib/domain/workout.ts';
+import { completedSetCount, exerciseCount, workoutTitle } from '#lib/history/label.ts';
+import type { FinishedWorkout } from '#lib/store/derive.ts';
 
 import type { Tools } from './context.ts';
 import {

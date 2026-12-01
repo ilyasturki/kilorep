@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 
 import pkg from './package.json' with { type: 'json' };
+import { CAPACITOR_ORIGINS } from './src/lib/server/capacitor-origins.ts';
 
 const isAppBuild = process.env.BUILD_TARGET === 'app';
 
@@ -50,7 +51,10 @@ export default defineConfig({
 					filename.split(/[/\\]/u).includes('node_modules') ? undefined : true
 			},
 
-			adapter
+			adapter,
+
+			// An APK already installed signs out and revokes with no body, and so no Content-Type.
+			csrf: { trustedOrigins: CAPACITOR_ORIGINS }
 		})
 	]
 });

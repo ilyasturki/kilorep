@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
 
-	import { fillAppBar } from '$lib/nav/bar.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import Info from '$lib/ui/icons/Info.svelte';
+	import { fillAppBar } from '#lib/nav/bar.svelte.ts';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import Info from '#lib/ui/icons/Info.svelte';
 
 	const title = $derived(page.status === 404 ? 'Not found' : 'Something went wrong');
 

@@ -1,5 +1,5 @@
-import { MUSCLES } from '$lib/domain/exercise';
-import type { Exercise, Muscle } from '$lib/domain/exercise';
+import { MUSCLES } from '#lib/domain/exercise.ts';
+import type { Exercise, Muscle } from '#lib/domain/exercise.ts';
 
 export type Family = { parent: Exercise; variants: Exercise[] };
 

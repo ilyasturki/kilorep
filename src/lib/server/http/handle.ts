@@ -1,5 +1,4 @@
-import { json } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
 import {
 	GOOGLE_CALLBACK_PATH,
@@ -70,13 +69,16 @@ export function createHandle(database: () => Database): Handle {
 			credential = resolveCredential(database(), secret);
 		} catch (error) {
 			console.error('could not resolve a credential:', error);
-			return applyCors(json({ message: 'database unavailable' }, { status: 503 }), origin);
+			return applyCors(Response.json({ message: 'database unavailable' }, { status: 503 }), origin);
 		}
 
 		event.locals.credential = credential;
 
 		if (credential === null && !PUBLIC_API_PATHS.has(pathname)) {
-			return applyCors(json({ message: 'authentication required' }, { status: 401 }), origin);
+			return applyCors(
+				Response.json({ message: 'authentication required' }, { status: 401 }),
+				origin
+			);
 		}
 
 		return applyCors(await resolve(event), origin);

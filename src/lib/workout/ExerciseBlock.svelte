@@ -1,23 +1,23 @@
 <script lang="ts">
-	import { decimal } from '$lib/format/locale';
+	import { decimal } from '#lib/format/locale.ts';
 	import { slide } from 'svelte/transition';
 
-	import { exertionLabel } from '$lib/domain/exertion';
-	import { canCommit, prefillFor } from '$lib/domain/workout';
-	import { gripLabel } from '$lib/domain/grip';
-	import { exertionScale } from '$lib/settings/exertion.svelte';
-	import type { History, SetCursor } from '$lib/domain/workout';
-	import { setFigures } from '$lib/exercises/label';
-	import AddRow from '$lib/ui/AddRow.svelte';
-	import Badge from '$lib/ui/Badge.svelte';
-	import { smallMs } from '$lib/ui/motion';
-	import { press } from '$lib/ui/press';
-	import type { LastNotes } from '$lib/store/derive';
-	import { legLetter, setNote, statusOf } from '$lib/workout/groups';
-	import type { Group } from '$lib/workout/groups';
-	import RowsPlusBottom from '$lib/ui/icons/RowsPlusBottom.svelte';
-	import StackPlus from '$lib/ui/icons/StackPlus.svelte';
-	import SwipeRow from '$lib/workout/SwipeRow.svelte';
+	import { exertionLabel } from '#lib/domain/exertion.ts';
+	import { canCommit, prefillFor } from '#lib/domain/workout.ts';
+	import { gripLabel } from '#lib/domain/grip.ts';
+	import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+	import type { History, SetCursor } from '#lib/domain/workout.ts';
+	import { setFigures } from '#lib/exercises/label.ts';
+	import AddRow from '#lib/ui/AddRow.svelte';
+	import Badge from '#lib/ui/Badge.svelte';
+	import { smallMs } from '#lib/ui/motion.ts';
+	import { press } from '#lib/ui/press.ts';
+	import type { LastNotes } from '#lib/store/derive.ts';
+	import { legLetter, setNote, statusOf } from '#lib/workout/groups.ts';
+	import type { Group } from '#lib/workout/groups.ts';
+	import RowsPlusBottom from '#lib/ui/icons/RowsPlusBottom.svelte';
+	import StackPlus from '#lib/ui/icons/StackPlus.svelte';
+	import SwipeRow from '#lib/workout/SwipeRow.svelte';
 
 	type Props = {
 		/** One leg, or a superset's legs in lifting order. */

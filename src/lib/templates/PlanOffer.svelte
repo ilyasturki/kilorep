@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { dateFormat } from '$lib/format/locale';
-	import { planOffer } from '$lib/domain/drift';
-	import type { Exercise } from '$lib/domain/exercise';
-	import type { Template } from '$lib/domain/template';
-	import type { Workout } from '$lib/domain/workout';
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { changesLine, swapLabel } from '$lib/templates/offer';
-	import { templateTitle } from '$lib/templates/plan';
-	import Button from '$lib/ui/Button.svelte';
-	import Switch from '$lib/ui/Switch.svelte';
+	import { dateFormat } from '#lib/format/locale.ts';
+	import { planOffer } from '#lib/domain/drift.ts';
+	import type { Exercise } from '#lib/domain/exercise.ts';
+	import type { Template } from '#lib/domain/template.ts';
+	import type { Workout } from '#lib/domain/workout.ts';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { changesLine, swapLabel } from '#lib/templates/offer.ts';
+	import { templateTitle } from '#lib/templates/plan.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Switch from '#lib/ui/Switch.svelte';
 
 	type Props = {
 		workout: Workout;

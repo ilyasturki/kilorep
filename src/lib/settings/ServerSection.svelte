@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 
-	import { logout, signInDevice } from '$lib/api/auth';
+	import { logout, signInDevice } from '#lib/api/auth.ts';
 	import {
 		ApiError,
 		DEFAULT_SERVER,
@@ -10,20 +10,20 @@
 		lastServer,
 		setApiBase,
 		setLastServer
-	} from '$lib/api/client';
-	import { signInWithGoogle } from '$lib/api/google-device';
-	import HandoverSheet from '$lib/app/HandoverSheet.svelte';
-	import Section from '$lib/settings/Section.svelte';
-	import SyncRow from '$lib/settings/SyncRow.svelte';
-	import { getStore } from '$lib/store/store';
-	import Button from '$lib/ui/Button.svelte';
-	import Input from '$lib/ui/Input.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import GoogleLogo from '$lib/ui/icons/GoogleLogo.svelte';
-	import { activeWorkout } from '$lib/workout/active.svelte';
+	} from '#lib/api/client.ts';
+	import { signInWithGoogle } from '#lib/api/google-device.ts';
+	import HandoverSheet from '#lib/app/HandoverSheet.svelte';
+	import Section from '#lib/settings/Section.svelte';
+	import SyncRow from '#lib/settings/SyncRow.svelte';
+	import { getStore } from '#lib/store/store.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Input from '#lib/ui/Input.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import GoogleLogo from '#lib/ui/icons/GoogleLogo.svelte';
+	import { activeWorkout } from '#lib/workout/active.svelte.ts';
 
-	import type { Account } from '$lib/api/auth';
+	import type { Account } from '#lib/api/auth.ts';
 
 	type Props = {
 		user: Account | null;
@@ -76,7 +76,7 @@
 		address = base;
 		addressOpen = false;
 
-		await invalidateAll();
+		await refreshAll();
 		connectPending = false;
 	}
 
@@ -84,7 +84,7 @@
 		setApiBase(null);
 		server = null;
 
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	// `server === null` means the address is the sign-in's own doing, so a failure
@@ -135,7 +135,7 @@
 
 		server = apiBase();
 
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	function reportSignIn(error: unknown): void {
@@ -201,7 +201,7 @@
 
 		server = apiBase();
 
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	async function abandon() {
@@ -216,7 +216,7 @@
 
 		standDown();
 
-		await invalidateAll();
+		await refreshAll();
 	}
 </script>
 

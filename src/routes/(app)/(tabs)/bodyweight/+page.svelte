@@ -1,32 +1,32 @@
 <script lang="ts">
-	import { dateFormat, decimal } from '$lib/format/locale';
+	import { dateFormat, decimal } from '#lib/format/locale.ts';
 	import type { DateValue } from '@internationalized/date';
 	import { parseDate } from '@internationalized/date';
 
-	import type { BodyweightEntry, ChartRange } from '$lib/domain/bodyweight';
+	import type { BodyweightEntry, ChartRange } from '#lib/domain/bodyweight.ts';
 	import {
 		inRange,
 		localDateOf,
 		rangeStart,
 		rangeStats,
 		rollingAverage
-	} from '$lib/domain/bodyweight';
-	import { syncSoon } from '$lib/sync/client';
-	import EntryRowMenu from '$lib/weight/EntryRowMenu.svelte';
-	import { formatRangeStats, formatSheetDay } from '$lib/weight/label';
-	import LogList from '$lib/weight/LogList.svelte';
-	import TrendChart from '$lib/weight/TrendChart.svelte';
-	import AddRow from '$lib/ui/AddRow.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import DatePicker from '$lib/ui/DatePicker.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import Segmented from '$lib/ui/Segmented.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
-	import StepperField from '$lib/ui/StepperField.svelte';
-	import Gauge from '$lib/ui/icons/Gauge.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
-	import { press } from '$lib/ui/press';
+	} from '#lib/domain/bodyweight.ts';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import EntryRowMenu from '#lib/weight/EntryRowMenu.svelte';
+	import { formatRangeStats, formatSheetDay } from '#lib/weight/label.ts';
+	import LogList from '#lib/weight/LogList.svelte';
+	import TrendChart from '#lib/weight/TrendChart.svelte';
+	import AddRow from '#lib/ui/AddRow.svelte';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import DatePicker from '#lib/ui/DatePicker.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import Segmented from '#lib/ui/Segmented.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import StepperField from '#lib/ui/StepperField.svelte';
+	import Gauge from '#lib/ui/icons/Gauge.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	import type { PageProps } from './$types';
 

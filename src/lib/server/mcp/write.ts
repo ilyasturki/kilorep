@@ -1,4 +1,4 @@
-import type { RecordKind, WireRecord } from '$lib/sync/protocol';
+import type { RecordKind, WireRecord } from '#lib/sync/protocol.ts';
 
 import type { Database } from '../db/client.ts';
 import { WRITER } from '../db/client.ts';

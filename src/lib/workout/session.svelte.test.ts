@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { freshWorkout } from '$lib/domain/fixture';
-import { commitSet, cursorFor } from '$lib/domain/workout';
+import { freshWorkout } from '#lib/domain/fixture.ts';
+import { commitSet, cursorFor } from '#lib/domain/workout.ts';
 
 import { WorkoutSession } from './session.svelte.ts';
 

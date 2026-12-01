@@ -1,8 +1,8 @@
-import { interleave, legCursors } from '$lib/domain/workout';
-import type { Exercise } from '$lib/domain/exercise';
-import { gripLabel, settleGrip } from '$lib/domain/grip';
-import type { SetCursor, Workout, WorkoutSet } from '$lib/domain/workout';
-import type { SetStatus } from '$lib/ui/SetMark.svelte';
+import { interleave, legCursors } from '#lib/domain/workout.ts';
+import type { Exercise } from '#lib/domain/exercise.ts';
+import { gripLabel, settleGrip } from '#lib/domain/grip.ts';
+import type { SetCursor, Workout, WorkoutSet } from '#lib/domain/workout.ts';
+import type { SetStatus } from '#lib/ui/SetMark.svelte';
 
 /**
  * What this set says that its exercise does not.

@@ -1,6 +1,6 @@
 <script lang="ts" module>
-	import { shown } from '$lib/format/locale';
-	import type { SetStatus } from '$lib/ui/SetMark.svelte';
+	import { shown } from '#lib/format/locale.ts';
+	import type { SetStatus } from '#lib/ui/SetMark.svelte';
 
 	const styles: Record<SetStatus, { shell: string; numerals: string; times: string }> = {
 		warmup: {
@@ -32,9 +32,9 @@
 
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import SetMark from '$lib/ui/SetMark.svelte';
-	import More from '$lib/ui/icons/More.svelte';
-	import { press } from '$lib/ui/press';
+	import SetMark from '#lib/ui/SetMark.svelte';
+	import More from '#lib/ui/icons/More.svelte';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		status: SetStatus;

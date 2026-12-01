@@ -23,22 +23,22 @@
 	import { flip } from 'svelte/animate';
 	import { prefersReducedMotion } from 'svelte/motion';
 
-	import { gripLabel } from '$lib/domain/grip';
-	import { MAX_PLANNED_SETS, PLANNED_REPS } from '$lib/domain/template';
-	import { loadModeNote } from '$lib/exercises/label';
-	import { exerciseHref } from '$lib/exercises/link';
-	import { restSettings } from '$lib/settings/rest.svelte';
-	import { entryRest, planShape, roundsLabel } from '$lib/templates/plan';
-	import type { Planned, PlannedEntry } from '$lib/templates/plan';
-	import PlanRestField from '$lib/templates/PlanRestField.svelte';
-	import { DragOrder, SETTLE } from '$lib/ui/dragOrder.svelte';
-	import ArrowsMerge from '$lib/ui/icons/ArrowsMerge.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import DotsSixVertical from '$lib/ui/icons/DotsSixVertical.svelte';
-	import More from '$lib/ui/icons/More.svelte';
-	import StackPlus from '$lib/ui/icons/StackPlus.svelte';
-	import { press } from '$lib/ui/press';
-	import { legLetter } from '$lib/workout/groups';
+	import { gripLabel } from '#lib/domain/grip.ts';
+	import { MAX_PLANNED_SETS, PLANNED_REPS } from '#lib/domain/template.ts';
+	import { loadModeNote } from '#lib/exercises/label.ts';
+	import { exerciseHref } from '#lib/exercises/link.ts';
+	import { restSettings } from '#lib/settings/rest.svelte.ts';
+	import { entryRest, planShape, roundsLabel } from '#lib/templates/plan.ts';
+	import type { Planned, PlannedEntry } from '#lib/templates/plan.ts';
+	import PlanRestField from '#lib/templates/PlanRestField.svelte';
+	import { DragOrder, SETTLE } from '#lib/ui/dragOrder.svelte.ts';
+	import ArrowsMerge from '#lib/ui/icons/ArrowsMerge.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import DotsSixVertical from '#lib/ui/icons/DotsSixVertical.svelte';
+	import More from '#lib/ui/icons/More.svelte';
+	import StackPlus from '#lib/ui/icons/StackPlus.svelte';
+	import { press } from '#lib/ui/press.ts';
+	import { legLetter } from '#lib/workout/groups.ts';
 
 	type Props = {
 		entries: PlannedEntry[];

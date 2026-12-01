@@ -1,10 +1,10 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, test } from 'vitest';
 
-import { catalogById } from '$lib/catalog';
-import { addDays, localDateOf } from '$lib/domain/bodyweight';
-import { gripLabel } from '$lib/domain/grip';
-import type { WireRecord } from '$lib/sync/protocol';
+import { catalogById } from '#lib/catalog.ts';
+import { addDays, localDateOf } from '#lib/domain/bodyweight.ts';
+import { gripLabel } from '#lib/domain/grip.ts';
+import type { WireRecord } from '#lib/sync/protocol.ts';
 
 import { createUser } from '../auth/accounts.ts';
 import type { Database } from '../db/client.ts';

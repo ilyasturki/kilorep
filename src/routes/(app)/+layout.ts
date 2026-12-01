@@ -1,16 +1,16 @@
 import { redirect } from '@sveltejs/kit';
 
-import { session } from '$lib/api/auth';
-import { ApiError, NO_SERVER, deviceToken } from '$lib/api/client';
-import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-import { exertionScale } from '$lib/settings/exertion.svelte';
-import { restSettings } from '$lib/settings/rest.svelte';
-import { historyFrom, lastGripsFrom } from '$lib/store/derive';
-import type { Store } from '$lib/store/store';
-import { getStore } from '$lib/store/store';
-import { syncPromptly } from '$lib/sync/client';
-import { activeWorkout } from '$lib/workout/active.svelte';
-import { restTimer } from '$lib/workout/rest.svelte';
+import { session } from '#lib/api/auth.ts';
+import { ApiError, NO_SERVER, deviceToken } from '#lib/api/client.ts';
+import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+import { exertionScale } from '#lib/settings/exertion.svelte.ts';
+import { restSettings } from '#lib/settings/rest.svelte.ts';
+import { historyFrom, lastGripsFrom } from '#lib/store/derive.ts';
+import type { Store } from '#lib/store/store.ts';
+import { getStore } from '#lib/store/store.ts';
+import { syncPromptly } from '#lib/sync/client.ts';
+import { activeWorkout } from '#lib/workout/active.svelte.ts';
+import { restTimer } from '#lib/workout/rest.svelte.ts';
 
 import type { LayoutLoad } from './$types';
 

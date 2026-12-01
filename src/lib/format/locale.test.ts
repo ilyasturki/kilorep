@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { parseEntry } from '$lib/domain/workout';
+import { parseEntry } from '#lib/domain/workout.ts';
 
 import { LOCALE, dateFormat, decimal, deviceLocale, numberFormat, shown } from './locale.ts';
 

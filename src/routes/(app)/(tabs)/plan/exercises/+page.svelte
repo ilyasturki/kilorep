@@ -1,21 +1,21 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 
-	import type { CustomDraft } from '$lib/domain/custom';
-	import type { Equipment } from '$lib/domain/exercise';
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import CustomExerciseSheet from '$lib/exercises/CustomExerciseSheet.svelte';
-	import ExerciseLedger from '$lib/exercises/ExerciseLedger.svelte';
-	import type { LedgerSort } from '$lib/exercises/ExerciseLedger.svelte';
-	import ExerciseList from '$lib/exercises/ExerciseList.svelte';
-	import { fillAppBar } from '$lib/nav/bar.svelte';
-	import PlanTabs from '$lib/nav/PlanTabs.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import SearchField from '$lib/ui/SearchField.svelte';
-	import CaretDown from '$lib/ui/icons/CaretDown.svelte';
-	import { deskViewport } from '$lib/ui/viewport';
+	import type { CustomDraft } from '#lib/domain/custom.ts';
+	import type { Equipment } from '#lib/domain/exercise.ts';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import CustomExerciseSheet from '#lib/exercises/CustomExerciseSheet.svelte';
+	import ExerciseLedger from '#lib/exercises/ExerciseLedger.svelte';
+	import type { LedgerSort } from '#lib/exercises/ExerciseLedger.svelte';
+	import ExerciseList from '#lib/exercises/ExerciseList.svelte';
+	import { fillAppBar } from '#lib/nav/bar.svelte.ts';
+	import PlanTabs from '#lib/nav/PlanTabs.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import SearchField from '#lib/ui/SearchField.svelte';
+	import CaretDown from '#lib/ui/icons/CaretDown.svelte';
+	import { deskViewport } from '#lib/ui/viewport.ts';
 
 	import type { PageProps, Snapshot } from './$types';
 

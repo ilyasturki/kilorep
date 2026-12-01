@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 
-import { lastDoneByTemplate, nextUp } from '$lib/domain/rotation';
+import { lastDoneByTemplate, nextUp } from '#lib/domain/rotation.ts';
 
-import type { Template } from '$lib/domain/template';
-import type { Workout } from '$lib/domain/workout';
+import type { Template } from '#lib/domain/template.ts';
+import type { Workout } from '#lib/domain/workout.ts';
 
 function plan(id: string): Template {
 	return { id, name: id, createdAt: 0, entries: [] };

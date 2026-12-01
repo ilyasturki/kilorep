@@ -83,7 +83,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
-	import { press } from '$lib/ui/press';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = HTMLButtonAttributes &
 		Pick<HTMLAnchorAttributes, 'href' | 'target' | 'rel'> & {

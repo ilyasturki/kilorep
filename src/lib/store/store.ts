@@ -1,13 +1,13 @@
-import { catalog as shipped } from '$lib/catalog';
-import type { BodyweightEntry, ChartRange } from '$lib/domain/bodyweight';
-import { bodyweightId } from '$lib/domain/bodyweight';
+import { catalog as shipped } from '#lib/catalog.ts';
+import type { BodyweightEntry, ChartRange } from '#lib/domain/bodyweight.ts';
+import { bodyweightId } from '#lib/domain/bodyweight.ts';
 import type {
 	Catalog,
 	CustomDraft,
 	CustomExercisePreference,
 	CustomGripPreference,
 	PreferenceRow
-} from '$lib/domain/custom';
+} from '#lib/domain/custom.ts';
 import {
 	CUSTOM_GRIP_PREFIX,
 	customExerciseId,
@@ -16,8 +16,8 @@ import {
 	isCustomGripPreference,
 	settleDraft,
 	withCustoms
-} from '$lib/domain/custom';
-import type { ExertionScale } from '$lib/domain/exertion';
+} from '#lib/domain/custom.ts';
+import type { ExertionScale } from '#lib/domain/exertion.ts';
 import type {
 	ExertionScalePreference,
 	NotePreference,
@@ -26,7 +26,7 @@ import type {
 	RestDefaultPreference,
 	RestOverridePreference,
 	WeightRangePreference
-} from '$lib/domain/preference';
+} from '#lib/domain/preference.ts';
 import {
 	EXERTION_SCALE_ID,
 	MAIN_VARIANT_PREFIX,
@@ -45,14 +45,14 @@ import {
 	planOfferId,
 	restOverrideExercise,
 	restOverrideId
-} from '$lib/domain/preference';
-import { defaultRestSettings, settleRestSeconds } from '$lib/domain/rest';
-import type { RestSettings } from '$lib/domain/rest';
-import type { PastSession } from '$lib/domain/stats';
-import type { Template } from '$lib/domain/template';
-import { byRank } from '$lib/domain/template';
-import type { History, Workout } from '$lib/domain/workout';
-import type { RecordKind, SyncAck, WireRecord } from '$lib/sync/protocol';
+} from '#lib/domain/preference.ts';
+import { defaultRestSettings, settleRestSeconds } from '#lib/domain/rest.ts';
+import type { RestSettings } from '#lib/domain/rest.ts';
+import type { PastSession } from '#lib/domain/stats.ts';
+import type { Template } from '#lib/domain/template.ts';
+import { byRank } from '#lib/domain/template.ts';
+import type { History, Workout } from '#lib/domain/workout.ts';
+import type { RecordKind, SyncAck, WireRecord } from '#lib/sync/protocol.ts';
 
 import type { KilorepDatabase, StoredRecord } from './db.ts';
 import { openDatabase } from './db.ts';

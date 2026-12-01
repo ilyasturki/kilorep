@@ -13,7 +13,7 @@ import {
 	rollingAverage,
 	weeklyRate,
 	windowed
-} from '$lib/domain/bodyweight';
+} from '#lib/domain/bodyweight.ts';
 
 describe('bodyweightId', () => {
 	test('one day mints one id, so re-logging is an overwrite by construction', () => {

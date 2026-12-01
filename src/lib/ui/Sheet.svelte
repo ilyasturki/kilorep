@@ -2,11 +2,11 @@
 	import type { Snippet } from 'svelte';
 	import { Dialog } from 'bits-ui';
 	import { Drawer } from 'vaul-svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import { drawerSlop } from '$lib/ui/drawer-slop';
-	import { dockSheet } from '$lib/ui/keyboard';
-	import { registerOverlay } from '$lib/ui/overlays';
-	import { wideViewport } from '$lib/ui/viewport';
+	import Button from '#lib/ui/Button.svelte';
+	import { drawerSlop } from '#lib/ui/drawer-slop.ts';
+	import { dockSheet } from '#lib/ui/keyboard.ts';
+	import { registerOverlay } from '#lib/ui/overlays.ts';
+	import { wideViewport } from '#lib/ui/viewport.ts';
 
 	type Props = {
 		open?: boolean;

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { caption } from '$lib/styleguide/chrome';
+	import { caption } from '#lib/styleguide/chrome.ts';
 
 	/**
 	 * The narrowest phone the app is designed against.

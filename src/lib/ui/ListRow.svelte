@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
-	import { press } from '$lib/ui/press';
+	import { press } from '#lib/ui/press.ts';
 
 	type Props = {
 		title: string;

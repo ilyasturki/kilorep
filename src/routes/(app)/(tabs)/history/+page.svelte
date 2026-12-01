@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { formatWhen, workoutMeta, workoutTitle } from '$lib/history/label';
-	import type { Workout } from '$lib/domain/workout';
-	import { launchRepeat, repeatBlocked } from '$lib/history/repeat';
-	import WorkoutRowMenu from '$lib/history/WorkoutRowMenu.svelte';
-	import { fillAppBar } from '$lib/nav/bar.svelte';
-	import { syncSoon } from '$lib/sync/client';
-	import { activeWorkout } from '$lib/workout/active.svelte';
-	import AlertDialog from '$lib/ui/AlertDialog.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import ClockCounterClockwise from '$lib/ui/icons/ClockCounterClockwise.svelte';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { formatWhen, workoutMeta, workoutTitle } from '#lib/history/label.ts';
+	import type { Workout } from '#lib/domain/workout.ts';
+	import { launchRepeat, repeatBlocked } from '#lib/history/repeat.ts';
+	import WorkoutRowMenu from '#lib/history/WorkoutRowMenu.svelte';
+	import { fillAppBar } from '#lib/nav/bar.svelte.ts';
+	import { syncSoon } from '#lib/sync/client.ts';
+	import { activeWorkout } from '#lib/workout/active.svelte.ts';
+	import AlertDialog from '#lib/ui/AlertDialog.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import ClockCounterClockwise from '#lib/ui/icons/ClockCounterClockwise.svelte';
 
 	import type { PageProps } from './$types';
 
@@ -65,7 +65,7 @@
 			syncSoon(data.user.id);
 		}
 
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	fillAppBar(() => ({ title: 'History' }));

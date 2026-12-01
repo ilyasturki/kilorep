@@ -2,12 +2,12 @@ import 'fake-indexeddb/auto';
 
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { timeOf } from '$lib/domain/retime';
-import type { WorkoutSet } from '$lib/domain/workout';
-import { RecordEditor } from '$lib/history/editor.svelte';
-import { openDatabase } from '$lib/store/db';
-import type { FinishedWorkout } from '$lib/store/derive';
-import { Store } from '$lib/store/store';
+import { timeOf } from '#lib/domain/retime.ts';
+import type { WorkoutSet } from '#lib/domain/workout.ts';
+import { RecordEditor } from '#lib/history/editor.svelte.ts';
+import { openDatabase } from '#lib/store/db.ts';
+import type { FinishedWorkout } from '#lib/store/derive.ts';
+import { Store } from '#lib/store/store.ts';
 
 const MINUTE = 60_000;
 

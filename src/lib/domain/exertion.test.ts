@@ -13,7 +13,7 @@ import {
 	shownMax,
 	shownMin,
 	storedExertion
-} from '$lib/domain/exertion';
+} from '#lib/domain/exertion.ts';
 
 describe('settleExertion', () => {
 	test('rounds to the half step the chips and the arms both move in', () => {

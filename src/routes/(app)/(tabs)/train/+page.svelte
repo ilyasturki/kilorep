@@ -1,28 +1,28 @@
 <script lang="ts">
-	import { afterNavigate, goto, replaceState } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import { exerciseCatalog } from '$lib/exercises/catalog.svelte';
-	import { lastDoneByTemplate, nextUp } from '$lib/domain/rotation';
-	import { drawableMark, startable, startFrom } from '$lib/domain/template';
-	import { cursors, firstUncompleted } from '$lib/domain/workout';
-	import { elapsedLabel, trainedWhen } from '$lib/history/label';
-	import { openedFrom } from '$lib/nav/bar.svelte';
-	import { restamp } from '$lib/nav/stack.svelte';
-	import { restSettings } from '$lib/settings/rest.svelte';
-	import { planLine, planMeta, rotationLine, templateTitle } from '$lib/templates/plan';
-	import TemplateMark from '$lib/templates/TemplateMark.svelte';
-	import { activeWorkout } from '$lib/workout/active.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import EmptyState from '$lib/ui/EmptyState.svelte';
-	import ListRow from '$lib/ui/ListRow.svelte';
-	import Cards from '$lib/ui/icons/Cards.svelte';
-	import ClockCounterClockwise from '$lib/ui/icons/ClockCounterClockwise.svelte';
-	import Play from '$lib/ui/icons/Play.svelte';
-	import Plus from '$lib/ui/icons/Plus.svelte';
-	import Stack from '$lib/ui/icons/Stack.svelte';
+	import { exerciseCatalog } from '#lib/exercises/catalog.svelte.ts';
+	import { lastDoneByTemplate, nextUp } from '#lib/domain/rotation.ts';
+	import { drawableMark, startable, startFrom } from '#lib/domain/template.ts';
+	import { cursors, firstUncompleted } from '#lib/domain/workout.ts';
+	import { elapsedLabel, trainedWhen } from '#lib/history/label.ts';
+	import { openedFrom } from '#lib/nav/bar.svelte.ts';
+	import { restamp } from '#lib/nav/stack.svelte.ts';
+	import { restSettings } from '#lib/settings/rest.svelte.ts';
+	import { planLine, planMeta, rotationLine, templateTitle } from '#lib/templates/plan.ts';
+	import TemplateMark from '#lib/templates/TemplateMark.svelte';
+	import { activeWorkout } from '#lib/workout/active.svelte.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import ListRow from '#lib/ui/ListRow.svelte';
+	import Cards from '#lib/ui/icons/Cards.svelte';
+	import ClockCounterClockwise from '#lib/ui/icons/ClockCounterClockwise.svelte';
+	import Play from '#lib/ui/icons/Play.svelte';
+	import Plus from '#lib/ui/icons/Plus.svelte';
+	import Stack from '#lib/ui/icons/Stack.svelte';
 
-	import type { Template } from '$lib/domain/template';
+	import type { Template } from '#lib/domain/template.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -89,6 +89,22 @@
 		return trainedWhen(lastDone[template.id] ?? null, now);
 	}
 
+	async function startFromShortcut(): Promise<void> {
+		const settled = new URL(page.url.href);
+
+		settled.searchParams.delete('start');
+		await goto(settled, { shallow: true, replace: true, state: page.state });
+		restamp();
+
+		if (running !== null) {
+			await goto('/train/live');
+
+			return;
+		}
+
+		await (next === null ? startEmpty() : startTemplate(next.plan));
+	}
+
 	// The launcher's Train shortcut, arriving as a request to press the START below rather
 	// than as its own way of starting one — the plan it picks, the empty fallback and the
 	// snapshot it takes are this screen's, unduplicated.
@@ -101,26 +117,18 @@
 	// into resuming it.
 	//
 	// `afterNavigate`, not `$effect`: on a cold load the effect fires before the router is
-	// up, and `replaceState` throws there. This callback runs once the navigation — the
+	// up, and a shallow `goto` throws there. This callback runs once the navigation — the
 	// initial one included — has settled, which is the earliest a `goto` is worth anything.
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') {
+			return;
+		}
+
 		if (page.url.searchParams.get('start') !== 'next') {
 			return;
 		}
 
-		const settled = new URL(page.url);
-
-		settled.searchParams.delete('start');
-		replaceState(settled, page.state);
-		restamp();
-
-		if (running !== null) {
-			void goto('/train/live');
-
-			return;
-		}
-
-		void (next === null ? startEmpty() : startTemplate(next.plan));
+		void startFromShortcut();
 	});
 </script>
 

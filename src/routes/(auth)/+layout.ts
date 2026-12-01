@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 
-import { googleEnabled, session } from '$lib/api/auth';
-import { resolveRedirect } from '$lib/api/redirect';
+import { googleEnabled, session } from '#lib/api/auth.ts';
+import { resolveRedirect } from '#lib/api/redirect.ts';
 
 import type { LayoutLoad } from './$types';
 

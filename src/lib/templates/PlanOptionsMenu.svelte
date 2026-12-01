@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { hasGrips } from '$lib/domain/grip';
-	import { exerciseHref } from '$lib/exercises/link';
-	import GripField from '$lib/workout/GripField.svelte';
-	import type { Planned } from '$lib/templates/plan';
-	import Menu from '$lib/ui/Menu.svelte';
-	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import Switch from '$lib/ui/Switch.svelte';
-	import ArrowElbowDownRight from '$lib/ui/icons/ArrowElbowDownRight.svelte';
-	import ArrowsDownUp from '$lib/ui/icons/ArrowsDownUp.svelte';
-	import ArrowsLeftRight from '$lib/ui/icons/ArrowsLeftRight.svelte';
-	import ArrowsMerge from '$lib/ui/icons/ArrowsMerge.svelte';
-	import ArrowsSplit from '$lib/ui/icons/ArrowsSplit.svelte';
-	import Eye from '$lib/ui/icons/Eye.svelte';
-	import Trash from '$lib/ui/icons/Trash.svelte';
+	import { hasGrips } from '#lib/domain/grip.ts';
+	import { exerciseHref } from '#lib/exercises/link.ts';
+	import GripField from '#lib/workout/GripField.svelte';
+	import type { Planned } from '#lib/templates/plan.ts';
+	import Menu from '#lib/ui/Menu.svelte';
+	import MenuItem from '#lib/ui/MenuItem.svelte';
+	import Switch from '#lib/ui/Switch.svelte';
+	import ArrowElbowDownRight from '#lib/ui/icons/ArrowElbowDownRight.svelte';
+	import ArrowsDownUp from '#lib/ui/icons/ArrowsDownUp.svelte';
+	import ArrowsLeftRight from '#lib/ui/icons/ArrowsLeftRight.svelte';
+	import ArrowsMerge from '#lib/ui/icons/ArrowsMerge.svelte';
+	import ArrowsSplit from '#lib/ui/icons/ArrowsSplit.svelte';
+	import Eye from '#lib/ui/icons/Eye.svelte';
+	import Trash from '#lib/ui/icons/Trash.svelte';
 
 	type Act = (() => void) | undefined;
 
