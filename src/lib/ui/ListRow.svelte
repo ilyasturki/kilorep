@@ -83,8 +83,9 @@
 				{#if match !== null}
 					{title.slice(0, match.start)}<mark
 						class="bg-transparent text-inherit underline decoration-2 underline-offset-2"
-						>{title.slice(match.start, match.end)}</mark
-					>{title.slice(match.end)}
+					>
+						{title.slice(match.start, match.end)}
+					</mark>{title.slice(match.end)}
 				{:else}
 					{title}
 				{/if}

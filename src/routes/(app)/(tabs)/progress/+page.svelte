@@ -259,9 +259,9 @@
 									{/snippet}
 									{#snippet trailing()}
 										<span class={WINDOW}>{day.format(pr.date)}</span>
-										<span class="tabular-nums"
-											>{setLabel(exerciseCatalog.current.byId[pr.exerciseId], pr.set)}</span
-										>
+										<span class="tabular-nums">
+											{setLabel(exerciseCatalog.current.byId[pr.exerciseId], pr.set)}
+										</span>
 									{/snippet}
 								</ListRow>
 							{/each}
@@ -295,9 +295,9 @@
 												{/snippet}
 												{#snippet trailing()}
 													<span class={WINDOW}>{day.format(pr.date)}</span>
-													<span class="tabular-nums"
-														>{setLabel(exerciseCatalog.current.byId[pr.exerciseId], pr.set)}</span
-													>
+													<span class="tabular-nums">
+														{setLabel(exerciseCatalog.current.byId[pr.exerciseId], pr.set)}
+													</span>
 												{/snippet}
 											</ListRow>
 										{/each}
@@ -345,9 +345,9 @@
 					<span class="flex items-end justify-between gap-4 px-1 pb-1">
 						<span class="flex flex-col gap-1">
 							<span class={HEADLINE}>
-								{habit.last7}<span class={UNIT}
-									>&nbsp;{habit.last7 === 1 ? 'session' : 'sessions'}</span
-								>
+								{habit.last7}<span class={UNIT}>
+									&nbsp;{habit.last7 === 1 ? 'session' : 'sessions'}
+								</span>
 							</span>
 
 							<span class={SUB}>
@@ -383,8 +383,9 @@
 					{:else}
 						<div class="flex flex-col gap-1 px-1">
 							<span class={HEADLINE}>
-								{totalSets}<span class={UNIT}>&nbsp;working {totalSets === 1 ? 'set' : 'sets'}</span
-								>
+								{totalSets}<span class={UNIT}>
+									&nbsp;working {totalSets === 1 ? 'set' : 'sets'}
+								</span>
 							</span>
 						</div>
 

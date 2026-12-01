@@ -114,8 +114,10 @@
 			<h2 class="truncate text-base font-extrabold text-ink">
 				<a
 					href={exerciseHref(leg.meta.id, settleGrip(leg.meta, leg.grip), from)}
-					class="rounded-md focus-ring hover:underline">{leg.meta.name}</a
+					class="rounded-md focus-ring hover:underline"
 				>
+					{leg.meta.name}
+				</a>
 			</h2>
 			{#if note}
 				<p class="truncate text-sm font-bold text-ink-faint">{note}</p>
@@ -234,9 +236,9 @@
 			/>
 
 			<span class="{cell} {dim}">{shown(set.plannedReps)}</span>
-			<span class="{cell} {dim}"
-				>{set.rpe === null ? '–' : decimal(shownExertion(set.rpe, scale))}</span
-			>
+			<span class="{cell} {dim}">
+				{set.rpe === null ? '–' : decimal(shownExertion(set.rpe, scale))}
+			</span>
 
 			{#if said !== null}
 				<span class="col-span-4 col-start-2 pb-1.5 text-right text-sm font-bold text-ink-faint">

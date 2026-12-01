@@ -86,9 +86,11 @@
 				     drawn larger than the thing actually lifted is the screen naming the wrong one
 				     as the headline. -->
 				<span class="text-md font-extrabold tracking-numeral text-ink tabular-nums">
-					{loadLabel(Math.round(current.est * 2) / 2)}<span class="text-sm font-bold text-ink-faint"
-						>&nbsp;kg</span
+					{loadLabel(Math.round(current.est * 2) / 2)}<span
+						class="text-sm font-bold text-ink-faint"
 					>
+						&nbsp;kg
+					</span>
 				</span>
 
 				{#if points.length > 1}

@@ -542,9 +542,9 @@
 					<div class="flex flex-col gap-1">
 						<span class={caption}>status="active"</span>
 						<SetRow status="active" index={3} weight={85} reps={8} onoptions={openMenu}>
-							{#snippet right()}<span class="font-extrabold tracking-wider text-accent-text"
-									>NOW</span
-								>{/snippet}
+							{#snippet right()}<span class="font-extrabold tracking-wider text-accent-text">
+									NOW
+								</span>{/snippet}
 						</SetRow>
 					</div>
 					<div class="flex flex-col gap-1">
@@ -654,12 +654,12 @@
 					{/each}
 				</div>
 				<span class={caption}>grip lifts at once · hold 500ms anywhere · Escape cancels</span>
-				<span class={caption}
-					>the sunken block is the landing · the ends give a little and spring back</span
-				>
-				<span class={caption}
-					>PlanLedger and LiveLedger drive it — see them under Plan and Workout</span
-				>
+				<span class={caption}>
+					the sunken block is the landing · the ends give a little and spring back
+				</span>
+				<span class={caption}>
+					PlanLedger and LiveLedger drive it — see them under Plan and Workout
+				</span>
 			</Card>
 
 			<Card name="AddRow">
@@ -719,9 +719,9 @@
 						</button>
 					</div>
 				</div>
-				<span class={caption}
-					>the ⋯ is the anchor — the menu opens against the row it belongs to</span
-				>
+				<span class={caption}>
+					the ⋯ is the anchor — the menu opens against the row it belongs to
+				</span>
 			</Card>
 
 			<Card name="AlertDialog">

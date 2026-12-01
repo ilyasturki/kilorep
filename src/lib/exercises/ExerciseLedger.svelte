@@ -115,8 +115,9 @@
 				{#if match !== null}
 					{exercise.name.slice(0, match.start)}<mark
 						class="bg-transparent text-inherit underline decoration-2 underline-offset-2"
-						>{exercise.name.slice(match.start, match.end)}</mark
-					>{exercise.name.slice(match.end)}
+					>
+						{exercise.name.slice(match.start, match.end)}
+					</mark>{exercise.name.slice(match.end)}
 				{:else}
 					{exercise.name}
 				{/if}
