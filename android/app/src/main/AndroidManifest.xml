@@ -3,7 +3,7 @@
 
     <!--
         The opt-in to the ahead-of-time back API. Default-on only from API 35, and minSdk is
-        24: on a 33/34 device the parser still defaults it to false, so the line is what the
+        26: on a 33/34 device the parser still defaults it to false, so the line is what the
         back animation rests on there rather than decoration.
 
         Saying yes here is not the same as taking every press. What the app actually wants

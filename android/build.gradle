@@ -7,7 +7,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'com.android.tools.build:gradle:9.4.1'
 
         // Capacitor's template puts `com.google.gms:google-services` here and a
         // matching `apply plugin` in app/build.gradle. Both are removed and stay

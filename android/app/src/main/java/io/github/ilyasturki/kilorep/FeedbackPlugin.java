@@ -52,7 +52,7 @@ public class FeedbackPlugin extends Plugin {
 
     /**
      * `CONFIRM` is API 30; below that `VIRTUAL_KEY` is the closest thing the platform
-     * has to "that landed", and it exists everywhere back to minSdk 24.
+     * has to "that landed", and it exists everywhere back to minSdk 26.
      */
     private int effectFor(String kind) {
         if ("hold".equals(kind)) {
