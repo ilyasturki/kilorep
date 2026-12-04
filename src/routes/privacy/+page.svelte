@@ -28,7 +28,8 @@
 			title: 'Cookies and tracking',
 			body: [
 				'There is one cookie, kr_session, set when you sign in on the web and used to keep you signed in.',
-				'The website counts visits with Umami, which runs on the same server as Kilorep and sets no cookie. It records the page, the site you came from, your browser, your type of device and your country, never your IP address. The Android app sends it nothing.'
+				'The website counts visits with Umami, which runs on the same server as Kilorep and sets no cookie. It records the page, the site you came from, your browser, your type of device and your country, never your IP address. The Android app sends it nothing.',
+				'The server also records a few usage events, such as an account created or a workout saved, tied to a random account identifier and never to your email or IP address, to count how the app is used.'
 			]
 		},
 		{

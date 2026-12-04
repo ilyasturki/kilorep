@@ -5,7 +5,16 @@ import { createServer } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 
-import { APP_DIR, APP_PORT, APP_URL, DATABASE_PATH, WEB_PORT, WEB_URL } from './env.ts';
+import {
+	APP_DIR,
+	APP_PORT,
+	APP_URL,
+	DATABASE_PATH,
+	UMAMI_PORT,
+	UMAMI_URL,
+	WEB_PORT,
+	WEB_URL
+} from './env.ts';
 
 function build(script: string): void {
 	const { status, stdout, stderr } = spawnSync('bun', ['run', script], { encoding: 'utf8' });
@@ -25,7 +34,8 @@ Object.assign(process.env, {
 	HOST: 'localhost',
 	PORT: String(WEB_PORT),
 	DATABASE_PATH,
-	CORS_ORIGINS: APP_URL
+	CORS_ORIGINS: APP_URL,
+	UMAMI_API_URL: UMAMI_URL
 });
 
 const web = spawn('node', ['build/server/index.js'], { stdio: 'inherit' });
@@ -82,3 +92,28 @@ async function respond(request: IncomingMessage, response: ServerResponse): Prom
 createServer((request, response) => {
 	void respond(request, response);
 }).listen(APP_PORT, 'localhost');
+
+type Collected = { userAgent: string | undefined; body: unknown };
+
+const collected: Collected[] = [];
+
+// Umami as the server sees it: POST /api/send is recorded, GET /events reads the record back.
+createServer((request, response) => {
+	if (request.method === 'GET') {
+		response.writeHead(200, { 'content-type': 'application/json' });
+		response.end(JSON.stringify(collected));
+		return;
+	}
+
+	let body = '';
+	request.on('data', (chunk: Buffer) => {
+		body += chunk.toString('utf8');
+	});
+	request.on('end', () => {
+		if (request.url === '/api/send') {
+			collected.push({ userAgent: request.headers['user-agent'], body: JSON.parse(body) });
+		}
+
+		response.writeHead(200).end();
+	});
+}).listen(UMAMI_PORT, 'localhost');

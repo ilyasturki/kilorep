@@ -2,6 +2,7 @@ import { and, eq, gt } from 'drizzle-orm';
 
 import type { SyncAck, SyncRequest, SyncResponse, WireRecord } from '#lib/sync/protocol.ts';
 
+import { trackCreated } from '../track.ts';
 import type { Database } from './client.ts';
 import { WRITER } from './client.ts';
 import type { RecordRow } from './schema.ts';
@@ -42,7 +43,7 @@ export function rowFor(tx: Executor, userId: string, id: string): RecordRow | un
 		.get();
 }
 
-export type PushOutcome = { stored: boolean; existing: RecordRow | undefined };
+export type PushOutcome = { stored: boolean; existing: RecordRow | undefined; created: boolean };
 
 /**
  * One record through the last-write-wins gate, stamped with a fresh seq when it takes.
@@ -54,22 +55,28 @@ export function applyPush(tx: Executor, userId: string, pushed: WireRecord): Pus
 	const existing = rowFor(tx, userId, pushed.id);
 
 	if (!wins(pushed, existing)) {
-		return { stored: false, existing };
+		return { stored: false, existing, created: false };
 	}
 
 	upsert(tx, userId, claimSeq(tx, userId), pushed);
 
-	return { stored: true, existing };
+	return { stored: true, existing, created: existing === undefined && pushed.deletedAt === null };
 }
 
 export function syncExchange(db: Database, userId: string, request: SyncRequest): SyncResponse {
-	return db.transaction((tx) => {
+	const created: WireRecord[] = [];
+
+	const response = db.transaction((tx) => {
 		const acks: SyncAck[] = [];
 		const taken = new Set<string>();
 		const out = new Map<string, WireRecord>();
 
 		for (const pushed of request.push) {
-			const { stored, existing } = applyPush(tx, userId, pushed);
+			const { stored, existing, created: isNew } = applyPush(tx, userId, pushed);
+
+			if (isNew) {
+				created.push(pushed);
+			}
 
 			if (stored) {
 				acks.push({ id: pushed.id, updatedAt: pushed.updatedAt });
@@ -98,4 +105,8 @@ export function syncExchange(db: Database, userId: string, request: SyncRequest)
 
 		return { acks, records: [...out.values()], watermark };
 	}, WRITER);
+
+	trackCreated(userId, created);
+
+	return response;
 }

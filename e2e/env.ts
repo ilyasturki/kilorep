@@ -9,6 +9,10 @@ export const WEB_URL = `http://localhost:${WEB_PORT}`;
 
 export const APP_URL = `http://localhost:${APP_PORT}`;
 
+export const UMAMI_PORT = WEB_PORT + 2;
+
+export const UMAMI_URL = `http://localhost:${UMAMI_PORT}`;
+
 export const APP_DIR = 'build/e2e-app';
 
 // Named once by the runner; its workers and the server inherit it, so a run shares one database.

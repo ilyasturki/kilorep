@@ -10,6 +10,7 @@ import { registrationOpen } from '#lib/server/config.ts';
 import { getDatabase } from '#lib/server/db/client.ts';
 import { requireGoogleClient } from '#lib/server/http/guards.ts';
 import { notify } from '#lib/server/notify.ts';
+import { track } from '#lib/server/track.ts';
 import { DEVICE_REDIRECT } from '#lib/api/routes.ts';
 import { resolveRedirect } from '#lib/api/redirect.ts';
 
@@ -81,11 +82,14 @@ export const GET: RequestHandler = async ({ url, cookies, locals }) => {
 	}
 
 	if (resolution.outcome === 'created') {
+		const surface = challenge === undefined ? 'web' : 'app';
+
 		notify({
 			title: 'New user',
-			message: `Signed up with Google from the ${challenge === undefined ? 'web' : 'app'}`,
+			message: `Signed up with Google from the ${surface}`,
 			tags: ['tada']
 		});
+		track('signup', resolution.user.id, { method: 'google', client: surface });
 	}
 
 	if (challenge !== undefined) {

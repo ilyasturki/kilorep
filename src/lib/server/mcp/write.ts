@@ -4,6 +4,7 @@ import type { Database } from '../db/client.ts';
 import { WRITER } from '../db/client.ts';
 import type { Executor } from '../db/seq.ts';
 import { applyPush, rowFor } from '../db/sync.ts';
+import { trackCreated } from '../track.ts';
 
 /**
  * What the caller believes it is writing over.
@@ -38,7 +39,12 @@ function refuse(reason: string, storedUpdatedAt: number | null): WriteOutcome {
  * Split out from `writeRecord` so that several of them can share one, and so the rule that
  * decides whether a write is allowed is the same rule whether one record moves or five do.
  */
-function attempt(tx: Executor, userId: string, request: WriteRequest): WriteOutcome {
+function attempt(
+	tx: Executor,
+	userId: string,
+	request: WriteRequest,
+	created: WireRecord[]
+): WriteOutcome {
 	const existing = rowFor(tx, userId, request.id);
 	const live = existing !== undefined && existing.deletedAt === null;
 	const storedUpdatedAt = existing === undefined ? null : existing.updatedAt;
@@ -71,10 +77,14 @@ function attempt(tx: Executor, userId: string, request: WriteRequest): WriteOutc
 		payload: request.payload
 	};
 
-	const { stored } = applyPush(tx, userId, record);
+	const outcome = applyPush(tx, userId, record);
 
-	if (!stored) {
+	if (!outcome.stored) {
 		return refuse('the write was refused', storedUpdatedAt);
+	}
+
+	if (outcome.created) {
+		created.push(record);
 	}
 
 	// Read inside the transaction rather than from a cached view: a caller that overwrites
@@ -95,7 +105,12 @@ function attempt(tx: Executor, userId: string, request: WriteRequest): WriteOutc
  * so losing the write to a future timestamp would be a silent no-op rather than safety.
  */
 export function writeRecord(db: Database, userId: string, request: WriteRequest): WriteOutcome {
-	return db.transaction((tx) => attempt(tx, userId, request), WRITER);
+	const created: WireRecord[] = [];
+	const outcome = db.transaction((tx) => attempt(tx, userId, request, created), WRITER);
+
+	trackCreated(userId, created);
+
+	return outcome;
 }
 
 export type BatchOutcome =
@@ -115,11 +130,12 @@ export type BatchOutcome =
 export function writeRecords(db: Database, userId: string, requests: WriteRequest[]): BatchOutcome {
 	// The throw is only what rolls the transaction back; the refusal itself rides out here.
 	const refusals: Extract<WriteOutcome, { ok: false }>[] = [];
+	const created: WireRecord[] = [];
 
 	try {
-		return db.transaction((tx) => {
+		const batch = db.transaction((tx): BatchOutcome => {
 			for (const request of requests) {
-				const outcome = attempt(tx, userId, request);
+				const outcome = attempt(tx, userId, request, created);
 
 				if (!outcome.ok) {
 					refusals.push(outcome);
@@ -130,6 +146,10 @@ export function writeRecords(db: Database, userId: string, requests: WriteReques
 
 			return { ok: true };
 		}, WRITER);
+
+		trackCreated(userId, created);
+
+		return batch;
 	} catch (error) {
 		if (refusals.length === 0) {
 			throw error;

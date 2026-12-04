@@ -1,4 +1,4 @@
-const WEBSITE_ID = 'bb835f3f-3987-40a3-8ce9-f4588ed5d637';
+import { UMAMI_WEBSITE_ID } from '#lib/umami.ts';
 
 // `data-domains`: a build served from any other host, a preview included, sends nothing.
 export function loadAnalytics(): void {
@@ -9,7 +9,7 @@ export function loadAnalytics(): void {
 	const script = document.createElement('script');
 	script.src = 'https://analytics.ilyasturki.com/script.js';
 	script.defer = true;
-	script.dataset.websiteId = WEBSITE_ID;
+	script.dataset.websiteId = UMAMI_WEBSITE_ID;
 	script.dataset.domains = 'kilorep.com,kilorep.ilyasturki.com';
 	document.head.append(script);
 }

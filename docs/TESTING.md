@@ -197,8 +197,9 @@ a fresh database in a temp directory, migrated on boot and thrown away after
 the run. The app bundle is built into `build/e2e-app` with `DEFAULT_SERVER`
 pointed at that server — never into `build/app`, which `cap sync` would ship —
 and served beside it. The server listens on `E2E_PORT` (default 4400), the app
-bundle on the port after it; a session running beside another picks its own
-pair. A server already on the port fails the run rather than being reused: a
+bundle on the port after it, and a stand-in Umami on the one after that, which
+records what the server's `UMAMI_API_URL` receives and reads it back on `GET
+/events`; a session running beside another picks its own three ports. A server already on the port fails the run rather than being reused: a
 stale build from another worktree is never what gets tested. The builds take
 seconds, so there is no option to skip them.
 
