@@ -86,7 +86,7 @@ export const GET: RequestHandler = async ({ url, cookies, locals }) => {
 
 		notify({
 			title: 'New user',
-			message: `Signed up with Google from the ${surface}`,
+			message: `Signed up with Google from the ${surface}: ${resolution.user.email}`,
 			tags: ['tada']
 		});
 		track('signup', resolution.user.id, { method: 'google', client: surface });
